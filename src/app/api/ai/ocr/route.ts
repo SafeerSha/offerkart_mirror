@@ -59,9 +59,10 @@ const extractionSchema = {
 
 // --- Helper: Exponential Backoff Retry Generator ---
 const GEMINI_MODELS = [
-    'gemini-3.1-flash-lite',
-    'gemini-3.5-flash-lite',
-    'gemini-3.8-flash'
+    'gemini-3.8-flash',
+    'gemini-4-hydrogen',
+    'gemini-4-carbon',
+    'gemini-4-neon'
 ];
 
 interface GeminiApiError {
@@ -146,22 +147,31 @@ async function generateContentWithRetry(
                     err.message?.toLowerCase().includes('rate') ||
                     err.message?.toLowerCase().includes('resource_exhausted');
 
+                const isTransient =
+                    err.status === 500 ||
+                    err.status === 502 ||
+                    err.status === 503 ||
+                    err.status === 504 ||
+                    err.message?.toLowerCase().includes('unavailable') ||
+                    err.message?.toLowerCase().includes('overloaded') ||
+                    err.message?.toLowerCase().includes('timeout');
+
                 if (isRateLimit) {
                     lastRateLimitError = error;
                 }
 
-                if (isRateLimit && attempt < maxRetries) {
+                if ((isRateLimit || isTransient) && attempt < maxRetries) {
                     const delayMs = Math.pow(2, attempt) * 1000;
-                    logger.warn(`[OCR API] Gemini 429 Rate Limit hit. Retrying attempt ${attempt}/${maxRetries} after ${delayMs}ms...`);
+                    logger.warn(`[OCR API] Gemini ${isRateLimit ? '429 Rate Limit' : 'transient'} error. Retrying attempt ${attempt}/${maxRetries} after ${delayMs}ms...`);
                     await new Promise((resolve) => setTimeout(resolve, delayMs));
-                } else if (!isRateLimit) {
+                } else if (!isRateLimit && !isTransient) {
                     if (err.status === 404 || err.message?.includes('404') || err.message?.toLowerCase().includes('not found')) {
                         logger.warn(`[OCR API] Model ${modelName} not found (404). Skipping to next model...`);
                         break;
                     }
                     throw error;
                 } else {
-                    logger.warn(`[OCR API] Model ${modelName} exhausted retries due to 429 rate limit. Trying next model if available...`);
+                    logger.warn(`[OCR API] Model ${modelName} exhausted retries. Trying next model if available...`);
                     break;
                 }
             }
@@ -292,14 +302,45 @@ export async function POST(req: NextRequest) {
             err.message?.toLowerCase().includes('resource_exhausted')
         ) {
             return NextResponse.json(
-                { error: 'Gemini API rate limit exceeded. Please wait 1 minute before trying again.' },
+                { error: 'Gemini API rate limit exceeded. Please wait 1 minute before trying again.', code: 'AI_RATE_LIMIT' },
                 { status: 429 }
+            );
+        }
+
+        const upstreamStatus = err.status || err.statusCode;
+        const msgLower = (err.message || '').toLowerCase();
+
+        if (upstreamStatus === 401 || upstreamStatus === 403 || msgLower.includes('api key') || msgLower.includes('permission')) {
+            return NextResponse.json(
+                { error: 'AI service authentication or permission error.', code: 'AI_AUTH_ERROR' },
+                { status: 502 }
+            );
+        }
+
+        if (upstreamStatus === 404 || msgLower.includes('not found')) {
+            return NextResponse.json(
+                { error: 'Configured AI model was not found.', code: 'AI_MODEL_NOT_FOUND' },
+                { status: 502 }
+            );
+        }
+
+        if (upstreamStatus === 400 || msgLower.includes('invalid argument')) {
+            return NextResponse.json(
+                { error: 'AI rejected the image or request format.', code: 'AI_BAD_REQUEST' },
+                { status: 400 }
+            );
+        }
+
+        if (upstreamStatus === 503 || upstreamStatus === 504 || msgLower.includes('unavailable') || msgLower.includes('overloaded') || msgLower.includes('timeout')) {
+            return NextResponse.json(
+                { error: 'AI service is temporarily unavailable. Please try again.', code: 'AI_UNAVAILABLE' },
+                { status: 503 }
             );
         }
 
         const isProd = process.env.NODE_ENV === "production";
         return NextResponse.json(
-            { error: isProd ? 'Internal server error during image extraction.' : (err.message || 'Internal server error during image extraction.') },
+            { error: isProd ? 'Internal server error during image extraction.' : (err.message || 'Internal server error during image extraction.'), code: 'AI_ERROR' },
             { status: 500 }
         );
     }
