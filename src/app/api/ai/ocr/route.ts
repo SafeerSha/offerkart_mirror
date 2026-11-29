@@ -57,12 +57,12 @@ const extractionSchema = {
     ],
 };
 
-// --- Helper: Exponential Backoff Retry Generator ---
+// --- Helper: Fast-Fallback Retry Generator ---
 const GEMINI_MODELS = [
     'gemini-3.8-flash',
-    'gemini-4-hydrogen',
-    'gemini-4-carbon',
-    'gemini-4-neon'
+    'gemini-3.5-flash-lite',
+    'gemini-3.1-flash-lite',
+    'gemini-2.5-flash-lite'
 ];
 
 interface GeminiApiError {
@@ -82,10 +82,11 @@ async function generateContentWithRetry(
     ai: GoogleGenAI,
     params: Omit<Parameters<GoogleGenAI['models']['generateContent']>[0], 'model'>,
     imageDimensions?: { sentWidth?: number; sentHeight?: number },
-    maxRetries = 3
+    maxRetries = 2
 ) {
     let lastError: unknown = null;
     let lastRateLimitError: unknown = null;
+    let lastTransientError: unknown = null;
 
     for (const modelName of GEMINI_MODELS) {
         let attempt = 0;
@@ -159,12 +160,21 @@ async function generateContentWithRetry(
                 if (isRateLimit) {
                     lastRateLimitError = error;
                 }
+                if (isTransient) {
+                    lastTransientError = error;
+                }
 
-                if ((isRateLimit || isTransient) && attempt < maxRetries) {
-                    const delayMs = Math.pow(2, attempt) * 1000;
-                    logger.warn(`[OCR API] Gemini ${isRateLimit ? '429 Rate Limit' : 'transient'} error. Retrying attempt ${attempt}/${maxRetries} after ${delayMs}ms...`);
+                // On 503/transient overload, immediately fall back to the next model instead of sleeping
+                if (isTransient) {
+                    logger.warn(`[OCR API] Model ${modelName} returned transient/503 error. Switching to next model...`);
+                    break;
+                }
+
+                if (isRateLimit && attempt < maxRetries) {
+                    const delayMs = 800;
+                    logger.warn(`[OCR API] Gemini 429 Rate Limit. Retrying attempt ${attempt}/${maxRetries} after ${delayMs}ms...`);
                     await new Promise((resolve) => setTimeout(resolve, delayMs));
-                } else if (!isRateLimit && !isTransient) {
+                } else if (!isRateLimit) {
                     if (err.status === 404 || err.message?.includes('404') || err.message?.toLowerCase().includes('not found')) {
                         logger.warn(`[OCR API] Model ${modelName} not found (404). Skipping to next model...`);
                         break;
@@ -178,7 +188,7 @@ async function generateContentWithRetry(
         }
     }
 
-    throw lastRateLimitError || lastError;
+    throw lastRateLimitError || lastTransientError || lastError;
 }
 
 export async function POST(req: NextRequest) {
