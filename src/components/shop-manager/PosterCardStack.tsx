@@ -208,9 +208,9 @@ export const PosterCardStack = forwardRef<
         onPhaseChange?.(phase);
     }, [phase, onPhaseChange]);
 
-    // Prevent accidental page reloads if user has uploaded posters
+    // Prevent accidental page reloads in create-offer if user has uploaded posters
     useEffect(() => {
-        if (posters.length === 0) return;
+        if (posters.length === 0 || editorReturnTo === "edit-offer") return;
 
         const handleBeforeUnload = (e: BeforeUnloadEvent) => {
             e.preventDefault();
@@ -220,7 +220,7 @@ export const PosterCardStack = forwardRef<
 
         window.addEventListener('beforeunload', handleBeforeUnload);
         return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-    }, [posters.length]);
+    }, [posters.length, editorReturnTo]);
 
     // Note: We avoid cleaning up PDF object URLs on unmount here because
     // we need them to persist across navigation to the editor page.

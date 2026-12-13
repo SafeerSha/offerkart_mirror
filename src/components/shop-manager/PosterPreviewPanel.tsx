@@ -142,6 +142,7 @@ export function PosterPreviewPanel({
                     <div className="flex-1 sm:flex-initial">
                         {hasMarking ? (
                             <PremiumButton
+                                type="button"
                                 onClick={() => onEditMarking(currentIndex)}
                                 leftIcon={FileEdit}
                                 isLoading={isPreparing}
@@ -152,6 +153,7 @@ export function PosterPreviewPanel({
                             </PremiumButton>
                         ) : (
                             <PremiumButton
+                                type="button"
                                 onClick={() => onAddMarking(currentIndex)}
                                 leftIcon={MousePointerClick}
                                 isLoading={isPreparing}
