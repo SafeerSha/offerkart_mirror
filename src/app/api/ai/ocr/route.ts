@@ -3,7 +3,9 @@ import { getServerSession } from 'next-auth';
 import { GoogleGenAI, Type } from '@google/genai';
 import { authOptions } from '@/lib/auth';
 import { PRODUCT_EXTRACTION_PROMPT } from '@/lib/ai/prompts';
-import { logger } from '@/lib/logger';
+import { createStructuredLogger, logger } from '@/lib/logger';
+
+const ocrLog = createStructuredLogger('OCR API');
 
 // --- Rate Limiting (in-memory, use Redis in production) ---
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
@@ -59,10 +61,10 @@ const extractionSchema = {
 
 // --- Helper: Fast-Fallback Retry Generator ---
 const GEMINI_MODELS = [
-    'gemini-3.8-flash',
     'gemini-3.5-flash-lite',
     'gemini-3.1-flash-lite',
-    'gemini-2.5-flash-lite'
+    'gemini-2.5-flash-lite',
+    'gemini-3.8-flash'
 ];
 
 interface GeminiApiError {
@@ -82,7 +84,8 @@ async function generateContentWithRetry(
     ai: GoogleGenAI,
     params: Omit<Parameters<GoogleGenAI['models']['generateContent']>[0], 'model'>,
     imageDimensions?: { sentWidth?: number; sentHeight?: number },
-    maxRetries = 2
+    maxRetries = 2,
+    requestId?: string
 ) {
     let lastError: unknown = null;
     let lastRateLimitError: unknown = null;
@@ -139,7 +142,16 @@ async function generateContentWithRetry(
                 const err = toGeminiError(error);
                 const duration = Date.now() - startTime;
                 const durationSec = (duration / 1000).toFixed(2);
-                console.error(`❌ [Gemini AI OCR API] Call Failed | Model: ${modelName} | Attempt ${attempt} | Time Elapsed: ${duration}ms (${durationSec}s):`, err.message || error);
+                ocrLog.warn('Model attempt failed', {
+                    requestId,
+                    model: modelName,
+                    attempt,
+                    durationMs: duration,
+                    durationSec,
+                    status: err.status ?? err.statusCode,
+                    errorName: error instanceof Error ? error.name : undefined,
+                    message: err.message || String(error),
+                });
 
                 const isRateLimit =
                     err.status === 429 ||
@@ -192,12 +204,15 @@ async function generateContentWithRetry(
 }
 
 export async function POST(req: NextRequest) {
+    const requestId = `ocr_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    const reqStart = Date.now();
     try {
         // 1. Auth check
         const session = await getServerSession(authOptions);
         if (!session) {
+            ocrLog.warn('Unauthorized OCR request', { requestId });
             return NextResponse.json(
-                { error: 'Unauthorized. Please log in to use this feature.' },
+                { error: 'Unauthorized. Please log in to use this feature.', requestId },
                 { status: 401 }
             );
         }
@@ -257,6 +272,14 @@ export async function POST(req: NextRequest) {
         // 5. Call Gemini with retry & exponential backoff
         const ai = new GoogleGenAI({ apiKey });
 
+        ocrLog.info('Starting Gemini OCR extraction', {
+            requestId,
+            mimeType,
+            payloadBytes: fileData.length,
+            imageDimensions,
+            models: GEMINI_MODELS,
+        });
+
         const { response, modelUsed, executionTimeMs, usage } = await generateContentWithRetry(
             ai,
             {
@@ -278,8 +301,18 @@ export async function POST(req: NextRequest) {
                     temperature: 0.1,
                 },
             },
-            imageDimensions
+            imageDimensions,
+            2,
+            requestId
         );
+
+        ocrLog.info('OCR extraction succeeded', {
+            requestId,
+            modelUsed,
+            executionTimeMs,
+            totalDurationMs: Date.now() - reqStart,
+            usage,
+        });
 
         const jsonText = response.text || '{}';
 
@@ -302,55 +335,64 @@ export async function POST(req: NextRequest) {
             usage,
         });
     } catch (error: unknown) {
-        logger.error('[OCR API] Error:', error);
         const err = toGeminiError(error);
+        const upstreamStatus = err.status || err.statusCode;
+        const msgLower = (err.message || '').toLowerCase();
+
+        ocrLog.error(
+            'OCR extraction failed',
+            error instanceof Error ? error : new Error(err.message || 'Unknown OCR error'),
+            {
+                requestId,
+                upstreamStatus,
+                message: err.message,
+                totalDurationMs: Date.now() - reqStart,
+            }
+        );
 
         if (
             err.status === 429 ||
             err.statusCode === 429 ||
             err.message?.includes('429') ||
-            err.message?.toLowerCase().includes('resource_exhausted')
+            msgLower.includes('resource_exhausted')
         ) {
             return NextResponse.json(
-                { error: 'Gemini API rate limit exceeded. Please wait 1 minute before trying again.', code: 'AI_RATE_LIMIT' },
+                { error: 'Gemini API rate limit exceeded. Please wait 1 minute before trying again.', code: 'AI_RATE_LIMIT', requestId },
                 { status: 429 }
             );
         }
 
-        const upstreamStatus = err.status || err.statusCode;
-        const msgLower = (err.message || '').toLowerCase();
-
         if (upstreamStatus === 401 || upstreamStatus === 403 || msgLower.includes('api key') || msgLower.includes('permission')) {
             return NextResponse.json(
-                { error: 'AI service authentication or permission error.', code: 'AI_AUTH_ERROR' },
+                { error: 'AI service authentication or permission error.', code: 'AI_AUTH_ERROR', requestId },
                 { status: 502 }
             );
         }
 
         if (upstreamStatus === 404 || msgLower.includes('not found')) {
             return NextResponse.json(
-                { error: 'Configured AI model was not found.', code: 'AI_MODEL_NOT_FOUND' },
+                { error: 'Configured AI model was not found.', code: 'AI_MODEL_NOT_FOUND', requestId },
                 { status: 502 }
             );
         }
 
         if (upstreamStatus === 400 || msgLower.includes('invalid argument')) {
             return NextResponse.json(
-                { error: 'AI rejected the image or request format.', code: 'AI_BAD_REQUEST' },
+                { error: 'AI rejected the image or request format.', code: 'AI_BAD_REQUEST', requestId },
                 { status: 400 }
             );
         }
 
         if (upstreamStatus === 503 || upstreamStatus === 504 || msgLower.includes('unavailable') || msgLower.includes('overloaded') || msgLower.includes('timeout')) {
             return NextResponse.json(
-                { error: 'AI service is temporarily unavailable. Please try again.', code: 'AI_UNAVAILABLE' },
+                { error: 'AI service is temporarily unavailable. Please try again.', code: 'AI_UNAVAILABLE', requestId },
                 { status: 503 }
             );
         }
 
         const isProd = process.env.NODE_ENV === "production";
         return NextResponse.json(
-            { error: isProd ? 'Internal server error during image extraction.' : (err.message || 'Internal server error during image extraction.'), code: 'AI_ERROR' },
+            { error: isProd ? 'Internal server error during image extraction.' : (err.message || 'Internal server error during image extraction.'), code: 'AI_ERROR', requestId },
             { status: 500 }
         );
     }

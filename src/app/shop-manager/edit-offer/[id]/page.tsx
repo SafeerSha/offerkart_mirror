@@ -106,6 +106,26 @@ function EditOfferContent() {
 
     const safeSelectedPosterIndex = Math.min(selectedPosterIndex, Math.max(0, posters.length - 1));
 
+    const navigateToPosterEditor = async (index: number) => {
+        const target = posters[index];
+        if (!target) return;
+
+        const editorFormatted = posters.map((item, idx) => ({
+            id: item.id,
+            posterSrc: item.previewUrl,
+            file: item.file,
+            markedItems: item.type === "marked_poster" ? (item.markedItems || []) : [],
+            type: idx === index || item.type === "marked_poster" ? "mark_products" : "promotion_only",
+            title: title || "",
+        }));
+
+        const returnUrl = `/shop-manager/edit-offer/${offerId}?resume=true`;
+        await storage.setItem("currentEditingPosters", editorFormatted);
+        await storage.setItem("currentEditingPoster", editorFormatted[index]);
+        await storage.setItem("edit_offer_return", returnUrl);
+        router.push(`/shop-manager/create-offer/editor?from=preview&index=${index}&returnTo=edit-offer`);
+    };
+
     // ── Load offer from local storage, list API, or detail API ────────────────
     useEffect(() => {
         const load = async () => {
@@ -704,30 +724,15 @@ function EditOfferContent() {
                                                 index: index,
                                                 onClose: () => setPreviewState(null),
                                                 onEditMarking: (idx) => {
-                                                    const p = posters[idx];
-                                                    if (p) {
-                                                        storage.setItem("currentEditingPosters", posters);
-                                                        storage.setItem("edit_offer_return", `/shop-manager/edit-offer/${offerId}?resume=true`);
-                                                        router.push(`/shop-manager/create-offer/editor?posterId=${p.id}&returnUrl=${encodeURIComponent(`/shop-manager/edit-offer/${offerId}?resume=true`)}`);
-                                                    }
+                                                    void navigateToPosterEditor(idx);
                                                 },
                                                 onAddMarking: (idx) => {
-                                                    const p = posters[idx];
-                                                    if (p) {
-                                                        storage.setItem("currentEditingPosters", posters);
-                                                        storage.setItem("edit_offer_return", `/shop-manager/edit-offer/${offerId}?resume=true`);
-                                                        router.push(`/shop-manager/create-offer/editor?posterId=${p.id}&returnUrl=${encodeURIComponent(`/shop-manager/edit-offer/${offerId}?resume=true`)}`);
-                                                    }
+                                                    void navigateToPosterEditor(idx);
                                                 }
                                             });
                                         }}
                                         onEditMarking={(index) => {
-                                            const p = posters[index];
-                                            if (p) {
-                                                storage.setItem("currentEditingPosters", posters);
-                                                storage.setItem("edit_offer_return", `/shop-manager/edit-offer/${offerId}?resume=true`);
-                                                router.push(`/shop-manager/create-offer/editor?posterId=${p.id}&returnUrl=${encodeURIComponent(`/shop-manager/edit-offer/${offerId}?resume=true`)}`);
-                                            }
+                                            void navigateToPosterEditor(index);
                                         }}
                                     />
                                 </div>
@@ -763,30 +768,15 @@ function EditOfferContent() {
                                                     index: index,
                                                     onClose: () => setPreviewState(null),
                                                     onEditMarking: (idx) => {
-                                                        const p = posters[idx];
-                                                        if (p) {
-                                                            storage.setItem("currentEditingPosters", posters);
-                                                            storage.setItem("edit_offer_return", `/shop-manager/edit-offer/${offerId}?resume=true`);
-                                                            router.push(`/shop-manager/create-offer/editor?posterId=${p.id}&returnUrl=${encodeURIComponent(`/shop-manager/edit-offer/${offerId}?resume=true`)}`);
-                                                        }
+                                                        void navigateToPosterEditor(idx);
                                                     },
                                                     onAddMarking: (idx) => {
-                                                        const p = posters[idx];
-                                                        if (p) {
-                                                            storage.setItem("currentEditingPosters", posters);
-                                                            storage.setItem("edit_offer_return", `/shop-manager/edit-offer/${offerId}?resume=true`);
-                                                            router.push(`/shop-manager/create-offer/editor?posterId=${p.id}&returnUrl=${encodeURIComponent(`/shop-manager/edit-offer/${offerId}?resume=true`)}`);
-                                                        }
+                                                        void navigateToPosterEditor(idx);
                                                     }
                                                 });
                                             }}
                                             onEditMarking={(index) => {
-                                                const p = posters[index];
-                                                if (p) {
-                                                    storage.setItem("currentEditingPosters", posters);
-                                                    storage.setItem("edit_offer_return", `/shop-manager/edit-offer/${offerId}?resume=true`);
-                                                    router.push(`/shop-manager/create-offer/editor?posterId=${p.id}&returnUrl=${encodeURIComponent(`/shop-manager/edit-offer/${offerId}?resume=true`)}`);
-                                                }
+                                                void navigateToPosterEditor(index);
                                             }}
                                         />
                                     </div>

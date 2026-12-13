@@ -35,57 +35,7 @@ import { storage } from "@/lib/storage";
 import { MarkedItem } from "@/lib/types/offer";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { MarkedItem as MarkedItemType } from "@/lib/types/offer";
-
-// --- Image Preprocessing for OCR ---
-/**
- * Preprocesses an image to improve OCR accuracy
- * - Converts to grayscale
- * - Increases contrast
- * - Applies thresholding for cleaner text extraction
- */
-async function preprocessImageForOCR(
-    canvas: HTMLCanvasElement,
-    ctx: CanvasRenderingContext2D
-): Promise<string> {
-    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const data = imageData.data;
-
-    // Single pass: compute min/max gray without spreading into Math.min/max
-    // (spreading millions of values blows the JS call stack for large images)
-    let minGray = 255;
-    let maxGray = 0;
-    for (let i = 0; i < data.length; i += 4) {
-        const gray = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
-        if (gray < minGray) minGray = gray;
-        if (gray > maxGray) maxGray = gray;
-    }
-    const range = maxGray - minGray || 1;
-
-    // Apply grayscale and contrast enhancement
-    for (let i = 0; i < data.length; i += 4) {
-        const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-
-        // Normalize to full range (contrast stretch)
-        let normalized = ((gray - minGray) / range) * 255;
-
-        // Apply slight gamma correction for better dynamic range
-        normalized = Math.pow(normalized / 255, 0.8) * 255;
-
-        // Preserve some gray for anti-aliasing, but strengthen contrast
-        if (normalized < 60) {
-            normalized = normalized * 0.7; // Darken shadows
-        } else if (normalized > 200) {
-            normalized = normalized * 0.9 + 25; // Brighten highlights
-        }
-
-        data[i] = normalized;     // R
-        data[i + 1] = normalized; // G
-        data[i + 2] = normalized; // B
-    }
-
-    ctx.putImageData(imageData, 0, 0);
-    return canvas.toDataURL('image/png', 1.0);
-}
+import { extractProductFromImage } from "@/lib/ai/aiClient";
 
 // --- Types ---
 
@@ -239,7 +189,7 @@ function HotspotEditorContent() {
                 // Recreate Blob URLs in case of page reload where old blobs are dead
                 const restoredMultiData = multiData.map((p: any) => ({
                     ...p,
-                    posterSrc: p.file ? URL.createObjectURL(p.file) : p.posterSrc
+                    posterSrc: p.file ? URL.createObjectURL(p.file) : (p.posterSrc || p.previewUrl || '')
                 }));
                 setAllPosters(restoredMultiData);
 
@@ -268,7 +218,7 @@ function HotspotEditorContent() {
             } else if (singleData) {
                 const restoredSingle = {
                     ...singleData,
-                    posterSrc: singleData.file ? URL.createObjectURL(singleData.file) : singleData.posterSrc
+                    posterSrc: singleData.file ? URL.createObjectURL(singleData.file) : (singleData.posterSrc || singleData.previewUrl || '')
                 };
                 setPosterData(restoredSingle);
                 if (restoredSingle.title) setOfferTitle(restoredSingle.title);
@@ -442,99 +392,56 @@ function HotspotEditorContent() {
             }
 
             ctx.drawImage(drawableImage, x * scaleX, y * scaleY, sw, sh, 0, 0, sw, sh);
-            const croppedDataUrl = canvas.toDataURL();
+            const croppedDataUrl = canvas.toDataURL('image/png');
 
-            // Pass 1: OCR on preprocessed (contrast-enhanced) crop — good for dark text on light BG
-            const processedDataUrl = await preprocessImageForOCR(canvas, ctx);
+            // --- Gemini AI Vision Extraction ---
+            const result = await extractProductFromImage(croppedDataUrl, 'image/png');
 
-            // Pass 2: OCR on color-inverted crop — recovers white-on-red/dark price badges
-            const invertCanvas = document.createElement('canvas');
-            invertCanvas.width = sw;
-            invertCanvas.height = sh;
-            const invertCtx = invertCanvas.getContext('2d', { willReadFrequently: true })!;
-            ctx.drawImage(drawableImage, x * scaleX, y * scaleY, sw, sh, 0, 0, sw, sh);
-            const invertData = ctx.getImageData(0, 0, sw, sh);
-            for (let i = 0; i < invertData.data.length; i += 4) {
-                invertData.data[i] = 255 - invertData.data[i];
-                invertData.data[i + 1] = 255 - invertData.data[i + 1];
-                invertData.data[i + 2] = 255 - invertData.data[i + 2];
+            if (result.success && result.data) {
+                const d = result.data;
+                const displayName = d.brand && d.productName
+                    ? `${d.brand} ${d.productName}`
+                    : d.productName || d.brand || 'Marked Product';
+
+                let validMainCategory = '';
+                let validSubcategories: string[] = [];
+
+                if (d.mainCategory && mainCategories.includes(d.mainCategory)) {
+                    validMainCategory = d.mainCategory;
+
+                    if (Array.isArray(d.subcategories)) {
+                        validSubcategories = d.subcategories.filter((sub: string) =>
+                            categoryHierarchy[validMainCategory]?.includes(sub)
+                        );
+                    }
+                }
+
+                const updatedItem: MarkedItemType = {
+                    ...tempItem,
+                    name: displayName,
+                    description: d.description || '',
+                    productImage: croppedDataUrl,
+                    oldPrice: d.oldPrice || 0,
+                    offerPrice: d.offerPrice || 0,
+                    mainCategory: validMainCategory,
+                    subcategories: validSubcategories,
+                };
+
+                setPosterData(prev => ({
+                    ...prev,
+                    markedItems: prev.markedItems.map(item => item.id === id ? updatedItem : item)
+                }));
+
+                toast.success(`Extracted: ${displayName}`);
+                handleEditItem(updatedItem);
+            } else {
+                console.warn('[Editor] Gemini extraction failed:', result.error);
+                toast.error(result.error || 'AI extraction failed. Please enter details manually.');
+                handleEditItem({ ...tempItem, productImage: croppedDataUrl });
             }
-            invertCtx.putImageData(invertData, 0, 0);
-            const invertedDataUrl = invertCanvas.toDataURL('image/png');
-
-            // Run OCR — no char whitelist so the LSTM model operates freely
-            const { createWorker } = await import('tesseract.js');
-            const worker = await createWorker('ara+eng', 1, {
-                logger: m => console.log('OCR Progress:', m),
-            });
-            // DO NOT set tessedit_char_whitelist — invalid Unicode range syntax breaks digit recognition
-            const [{ data: { text: ocrPass1, confidence } }, { data: { text: ocrPass2 } }] = await Promise.all([
-                worker.recognize(processedDataUrl),
-                worker.recognize(invertedDataUrl),
-            ]);
-            await worker.terminate();
-
-            // Merge both passes — gives the best chance of catching text on any background
-            const ocrText = `${ocrPass1}\n${ocrPass2}`;
-            console.log('OCR Confidence:', confidence, '\nPass1:', ocrPass1, '\nPass2:', ocrPass2);
-
-            // Parse OCR text into structured fields
-            // Smart Product Name Filter: require at least 2 letters/Arabic characters, ignore pure digits/noise like "3" or "69"
-            const nameCandidates = ocrPass1.split('\n').map(l => l.trim()).filter(l => {
-                if (l.length < 3) return false;
-                if (!/[a-zA-Z\u0600-\u06FF]{2,}/.test(l)) return false;
-                const stripped = l.replace(/[0-9.,%$#@!*()\-_=+/?\\|:[\]{}'"~`₹]/g, '').trim().toLowerCase();
-                if (['qr', 'rs', 'inr', 'aed', 'sar', 'ريال', 'درهم', 'جنيه', 'ر.ق', 'ر.س'].includes(stripped)) return false;
-                return true;
-            });
-            const extractedName = nameCandidates[0] || ocrPass1.split('\n').map(l => l.trim()).find(l => l.length > 2 && /[a-zA-Z\u0600-\u06FF]/.test(l)) || 'Marked Product';
-            const extractedDescription = ocrPass1.trim() || ocrText.trim();
-            let extractedOldPrice = 0;
-            let extractedOfferPrice = 0;
-
-            // Smart Price Extraction: mask numbers attached to units/specifications (e.g. 7pcs, 7 حبات) so they aren't taken as prices
-            const cleanedTextForPrices = ocrText.replace(/\b(\d+(?:\.\d+)?)\s*(?:pcs?|pieces?|sets?|حبات|حبة|قطع|قطعة|ml|g|kg|l|ltr|cm|mm|inch|pack)\b/gi, '');
-            const priceRegex = /(?:₹|Rs\.?|INR)?\s*(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)/g;
-            const rawPriceNumbers: number[] = [];
-            let m: RegExpExecArray | null;
-            while ((m = priceRegex.exec(cleanedTextForPrices)) !== null) {
-                const val = parseFloat(m[1].replace(/,/g, ''));
-                if (!isNaN(val) && val > 0 && val < 1_000_000) rawPriceNumbers.push(val);
-            }
-            const prices = [...new Set(rawPriceNumbers)].sort((a, b) => b - a);
-            const maxPrice = prices.length > 0 ? prices[0] : 0;
-            const validPrices = prices.filter(p => {
-                if (p === maxPrice) return true;
-                if (maxPrice > 20 && p < Math.max(10, maxPrice * 0.15)) return false;
-                return true;
-            });
-
-            if (validPrices.length >= 2) {
-                extractedOldPrice = validPrices[0];
-                extractedOfferPrice = validPrices[1];
-            } else if (validPrices.length === 1) {
-                extractedOfferPrice = validPrices[0];
-                extractedOldPrice = validPrices[0];
-            }
-
-            const updatedItem: MarkedItemType = {
-                ...tempItem,
-                name: extractedName,
-                description: extractedDescription,
-                productImage: croppedDataUrl,
-                oldPrice: extractedOldPrice,
-                offerPrice: extractedOfferPrice
-            };
-
-            setPosterData(prev => ({
-                ...prev,
-                markedItems: prev.markedItems.map(item => item.id === id ? updatedItem : item)
-            }));
-
-            handleEditItem(updatedItem);
         } catch (err) {
             console.error('OCR Error:', err);
-            toast.error('OCR extraction failed. Please enter details manually.');
+            toast.error('AI extraction failed. Please enter details manually.');
             handleEditItem(tempItem);
         } finally {
             setIsProcessing(false);
