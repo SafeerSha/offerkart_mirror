@@ -300,7 +300,6 @@ export async function POST(req: NextRequest) {
                     responseSchema: extractionSchema,
                     temperature: 0.1,
                     maxOutputTokens: 300,
-                    thinkingConfig: { thinkingBudget: 0 },
                 },
             },
             imageDimensions,
