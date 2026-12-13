@@ -138,6 +138,7 @@ function HotspotEditorContent() {
     // Refs
     const containerRef = useRef<HTMLDivElement>(null);
     const imgRef = useRef<HTMLImageElement>(null);
+    const proxyImageCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
     const productFileInputRef = useRef<HTMLInputElement>(null);
     const cropperImgRef = useRef<HTMLImageElement>(null);
     const cropperContainerRef = useRef<HTMLDivElement>(null);
@@ -370,32 +371,38 @@ function HotspotEditorContent() {
             canvas.width = sw;
             canvas.height = sh;
 
-            // Load image through proxy to avoid canvas taint from cross-origin S3 URLs
+            // Load image through proxy (cached per posterSrc) to avoid canvas taint from cross-origin S3 URLs
             const posterSrc = posterData.posterSrc;
             let drawableImage: HTMLImageElement;
-            try {
-                const proxyUrl = `/api/proxy-image?url=${encodeURIComponent(posterSrc)}`;
-                const blobRes = await fetch(proxyUrl);
-                if (!blobRes.ok) throw new Error(`Proxy fetch failed: ${blobRes.status}`);
-                const blob = await blobRes.blob();
-                const objectUrl = URL.createObjectURL(blob);
-                drawableImage = await new Promise<HTMLImageElement>((resolve, reject) => {
-                    const proxyImg = new window.Image();
-                    proxyImg.onload = () => resolve(proxyImg);
-                    proxyImg.onerror = reject;
-                    proxyImg.src = objectUrl;
-                });
-                URL.revokeObjectURL(objectUrl);
-            } catch (proxyErr) {
-                console.warn('Proxy load failed, falling back to direct img element:', proxyErr);
-                drawableImage = img;
+            const cachedImg = proxyImageCacheRef.current.get(posterSrc);
+            if (cachedImg) {
+                drawableImage = cachedImg;
+            } else {
+                try {
+                    const proxyUrl = `/api/proxy-image?url=${encodeURIComponent(posterSrc)}`;
+                    const blobRes = await fetch(proxyUrl);
+                    if (!blobRes.ok) throw new Error(`Proxy fetch failed: ${blobRes.status}`);
+                    const blob = await blobRes.blob();
+                    const objectUrl = URL.createObjectURL(blob);
+                    drawableImage = await new Promise<HTMLImageElement>((resolve, reject) => {
+                        const proxyImg = new window.Image();
+                        proxyImg.onload = () => resolve(proxyImg);
+                        proxyImg.onerror = reject;
+                        proxyImg.src = objectUrl;
+                    });
+                    URL.revokeObjectURL(objectUrl);
+                    proxyImageCacheRef.current.set(posterSrc, drawableImage);
+                } catch (proxyErr) {
+                    console.warn('Proxy load failed, falling back to direct img element:', proxyErr);
+                    drawableImage = img;
+                }
             }
 
             ctx.drawImage(drawableImage, x * scaleX, y * scaleY, sw, sh, 0, 0, sw, sh);
-            const croppedDataUrl = canvas.toDataURL('image/png');
+            const croppedDataUrl = canvas.toDataURL('image/jpeg', 0.9);
 
             // --- Gemini AI Vision Extraction ---
-            const result = await extractProductFromImage(croppedDataUrl, 'image/png');
+            const result = await extractProductFromImage(croppedDataUrl, 'image/jpeg');
 
             if (result.success && result.data) {
                 const d = result.data;
