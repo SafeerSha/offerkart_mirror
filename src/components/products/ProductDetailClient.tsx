@@ -18,6 +18,7 @@ import { useSession } from "next-auth/react";
 import { config } from "@/lib/config";
 import { getVisitorId } from "@/lib/visitorId";
 import { useSimilarProducts } from "@/hooks/useApi";
+import { toast } from "sonner";
 
 interface Product {
     id: any;
@@ -260,11 +261,13 @@ export default function ProductDetailClient({ product, similarProducts: initialS
                             <Heart className={`w-5 h-5 ${isFavorite ? "fill-current" : ""}`} />
                         </button> */}
                         <button
+                            type="button"
+                            aria-label="Share product link"
                             onClick={() => {
                                 navigator.clipboard.writeText(window.location.href);
-                                alert(t("catalog.linkCopied"));
+                                toast.success(t("catalog.linkCopied"));
                             }}
-                            className="p-3 rounded-full bg-white text-gray-400 border border-gray-100 hover:text-orange-500 transition-all shadow-sm"
+                            className="p-3 rounded-full bg-white dark:bg-card text-gray-500 dark:text-slate-400 border border-gray-100 dark:border-border hover:text-orange-500 transition-all shadow-sm"
                         >
                             <Share2 className="w-5 h-5" />
                         </button>

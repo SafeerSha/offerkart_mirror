@@ -252,7 +252,7 @@ const OfferCard = ({
             onTouchStart={(e) => e.stopPropagation()}
             disabled={toggleFavorite.isPending}
             className={cn(
-              "p-1 rounded-full flex items-center justify-center transition-all pointer-events-auto group/fav cursor-pointer focus:outline-none",
+              "p-1 rounded-full flex items-center justify-center transition-all pointer-events-auto group/fav cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500",
               toggleFavorite.isPending && "opacity-70 cursor-not-allowed"
             )}
             title={isFavorite ? "Remove from favorites" : "Save to favorites"}
@@ -274,7 +274,7 @@ const OfferCard = ({
           "absolute inset-0 flex items-center justify-center transition-all duration-500 pointer-events-none",
           isHovered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
         )}>
-          <span className="px-4 py-2 rounded-full text-[8px] sm:text-xs font-bold  tracking-wider bg-white/90 dark:bg-slate-900/90 text-orange-600 dark:text-orange-400 shadow-xl backdrop-blur-md border border-white/40 dark:border-white/10 transform hover:scale-105 transition-transform duration-300">
+          <span className="px-4 py-2 rounded-full text-[10px] sm:text-xs font-bold tracking-wider bg-white/90 dark:bg-slate-900/90 text-orange-600 dark:text-orange-400 shadow-xl backdrop-blur-md border border-white/40 dark:border-white/10 transform hover:scale-105 transition-transform duration-300">
             View Details
           </span>
         </div>
@@ -282,7 +282,7 @@ const OfferCard = ({
 
       {/* Content Info with white background */}
       <div className="bg-white dark:bg-[#1c2018] px-2 pb-2 pt-2 sm:px-3 sm:pb-3 sm:pt-3 flex flex-col items-start gap-1">
-        <h4 className="w-full text-sm sm:text-base md:text-md font-bold text-slate-800 dark:text-slate-100 leading-snug group-hover:text-orange-500 transition-colors truncate">
+        <h4 className="w-full text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-snug group-hover:text-orange-500 transition-colors truncate">
           {offerDisplayName}
         </h4>
 

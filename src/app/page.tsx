@@ -62,7 +62,7 @@ export default async function HomePage() {
       </section>
 
       {/* Premium Choice Section */}
-      <section className="py-16 md:py-20 relative overflow-hidden bg-white">
+      <section className="py-16 md:py-20 relative overflow-hidden bg-background">
         {/* Decorative Background Ornaments */}
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-secondary/5 rounded-full blur-[100px] translate-y-1/2 pointer-events-none" />
@@ -111,7 +111,7 @@ export default async function HomePage() {
             ].map((feature, idx) => (
               <div
                 key={idx}
-                className="group relative p-10 rounded-[3rem] bg-white border border-slate-100 shadow-[0_20px_50px_rgba(0,0,0,0.05)] hover:shadow-[0_40px_80px_rgba(0,0,0,0.1)] transition-all duration-700 hover:-translate-y-4 text-center animate-fade-in"
+                className="group relative p-10 rounded-[3rem] bg-card border border-border/60 shadow-[0_20px_50px_rgba(0,0,0,0.05)] hover:shadow-[0_40px_80px_rgba(0,0,0,0.1)] transition-all duration-700 hover:-translate-y-4 text-center animate-fade-in"
                 style={{ animationDelay: feature.delay }}
               >
                 {/* Internal Glow on Hover */}

@@ -120,7 +120,7 @@ const LocationModal = ({
 
     const handleDetectLocation = () => {
         if (typeof navigator === "undefined" || !navigator.geolocation) {
-            alert("Geolocation is not supported by your browser.");
+            toast.error("Geolocation is not supported by your browser.");
             return;
         }
 
@@ -142,14 +142,14 @@ const LocationModal = ({
                             handleSearch("");
 
                         } else {
-                            alert("Could not determine location name from coordinates.");
+                            toast.error("Could not determine location name from coordinates.");
                         }
                     } else {
-                        alert("Failed to retrieve location details.");
+                        toast.error("Failed to retrieve location details.");
                     }
                 } catch (error) {
                     console.error("Error auto-detecting location:", error);
-                    alert("Error retrieving location details.");
+                    toast.error("Error retrieving location details.");
                 } finally {
                     setDetectingLocation(false);
                 }
@@ -164,7 +164,7 @@ const LocationModal = ({
                 } else if (error.code === error.TIMEOUT) {
                     msg = "Location request timed out.";
                 }
-                alert(msg);
+                toast.error(msg);
                 setDetectingLocation(false);
             },
             { timeout: 8000, enableHighAccuracy: true }
