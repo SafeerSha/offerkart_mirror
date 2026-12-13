@@ -213,11 +213,11 @@ const ProductCard = ({
                 <div className="absolute top-1.5 left-1.5 right-1.5 flex justify-between items-start pointer-events-none z-30">
                     <div className="flex items-center gap-1 flex-wrap max-w-[calc(100%-2.25rem)]">
                         {displaySaving > 0 ? (
-                            <span className="h-4 px-1.5 rounded-full text-[8px] font-bold bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-sm inline-flex items-center tracking-tight whitespace-nowrap shrink-0 border border-transparent leading-none box-border">
+                            <span className="h-5 px-2 rounded-full text-[10px] font-bold bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-sm inline-flex items-center tracking-tight whitespace-nowrap shrink-0 border border-transparent leading-none box-border">
                                 <span className="leading-none">Save {displaySaving}%</span>
                             </span>
                         ) : discount ? (
-                            <span className="h-4 px-1.5 rounded-full text-[8px] font-bold bg-orange-500 text-white shadow-sm inline-flex items-center tracking-tight whitespace-nowrap shrink-0 border border-transparent leading-none box-border">
+                            <span className="h-5 px-2 rounded-full text-[10px] font-bold bg-orange-500 text-white shadow-sm inline-flex items-center tracking-tight whitespace-nowrap shrink-0 border border-transparent leading-none box-border">
                                 <span className="leading-none">{discount.toLowerCase().startsWith("save") ? `Save ${discount.replace(/^save\s*/i, "")}` : `Save ${discount.replace(/%$/, "")}%`}</span>
                             </span>
                         ) : null}
@@ -225,7 +225,7 @@ const ProductCard = ({
                         {daysLeftText && (
                             <span
                                 className={cn(
-                                    "h-4 px-1.5 rounded-full text-[8px] font-bold shadow-sm inline-flex items-center gap-0.5 tracking-tight whitespace-nowrap shrink-0 backdrop-blur-md border leading-none box-border transition-all",
+                                    "h-5 px-2 rounded-full text-[10px] font-bold shadow-sm inline-flex items-center gap-1 tracking-tight whitespace-nowrap shrink-0 backdrop-blur-md border leading-none box-border transition-all",
                                     isUrgent
                                         ? "bg-rose-600/90 text-white border-rose-400/40"
                                         : isExpiringSoon
@@ -253,7 +253,7 @@ const ProductCard = ({
                         onTouchStart={(e) => e.stopPropagation()}
                         disabled={toggleFavorite.isPending}
                         className={cn(
-                            "p-1 rounded-full flex items-center justify-center transition-all pointer-events-auto group/fav cursor-pointer focus:outline-none shrink-0",
+                            "p-1 rounded-full flex items-center justify-center transition-all pointer-events-auto group/fav cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 shrink-0",
                             toggleFavorite.isPending && "opacity-70 cursor-not-allowed"
                         )}
                         title={isFavorite ? "Remove from favorites" : "Save to favorites"}
@@ -271,10 +271,10 @@ const ProductCard = ({
                     </button>
                 </div>
 
-                {/* Category tag */}
+                {/* Category tag (bottom-left so it never overlaps top-left discount/urgency pills) */}
                 {Boolean(displayCategoryName) && displayCategoryName?.toLowerCase() !== "product" && (
-                    <div className="absolute top-3 left-3 pointer-events-none z-10">
-                        <span className="px-2 py-0.5 rounded-md text-[8px] sm:text-[9px] font-black uppercase tracking-wider bg-black/60 dark:bg-black/80 text-white backdrop-blur-sm border border-white/10">
+                    <div className="absolute bottom-2 left-2 pointer-events-none z-10">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-black/65 dark:bg-black/80 text-white backdrop-blur-sm border border-white/10">
                             {displayCategoryName}
                         </span>
                     </div>
@@ -294,13 +294,13 @@ const ProductCard = ({
             </div>
 
             {/* Content Info */}
-            <div className="px-3 pb-2 pt-3 flex-1 flex flex-col bg-white dark:bg-[#1c2018] rounded-b-[2rem]">
+            <div className="px-3 pb-2.5 pt-3 flex-1 flex flex-col bg-white dark:bg-[#1c2018] rounded-b-xl">
                 <div>
                     {/* Shop details & Distance */}
                     {(resolvedShopName || resolvedDistance != null) && (
                         <div className="flex items-center justify-between gap-1.5 mb-1.5 min-w-0">
                             {resolvedShopName && (
-                                <span className="text-[8px] font-bold text-slate-500 dark:text-slate-400 tracking-wider truncate">
+                                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tracking-wide truncate">
                                     {resolvedShopName}
                                 </span>
                             )}
@@ -320,7 +320,7 @@ const ProductCard = ({
                 <div className="flex items-center justify-between mt-auto pt-1 border-t border-slate-100/60 dark:border-slate-800/40">
                     <div className="flex flex-col">
                         <div className="flex items-baseline gap-1">
-                            <span className="text-md font-black text-slate-950 dark:text-white tracking-tight">
+                            <span className="text-base font-black text-slate-950 dark:text-white tracking-tight">
                                 ₹{resolvedPrice}
                             </span>
                             {!!resolvedOriginalPrice && resolvedOriginalPrice > resolvedPrice && (

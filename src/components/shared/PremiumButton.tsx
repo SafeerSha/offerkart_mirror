@@ -39,7 +39,7 @@ export const PremiumButton = React.forwardRef<HTMLButtonElement, PremiumButtonPr
                     "transition-all duration-300 active:scale-95 disabled:opacity-70",
                     variant === "default" && "gradient-primary text-white border-none",
                     variant === "ghost" && "hover:bg-primary/5",
-                    glow && "hover:glow shadow-lg shadow-primary/20",
+                    glow && "hover-glow shadow-lg shadow-primary/20",
                     className
                 )}
                 disabled={isLoading || props.disabled}

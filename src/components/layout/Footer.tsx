@@ -9,13 +9,13 @@ export default function Footer() {
   return (
     <footer 
       role="contentinfo" 
-      className="relative bg-white text-orange-600 border-t border-orange-500 mt-auto overflow-hidden shadow-xs"
+      className="relative bg-card text-orange-700 dark:text-orange-400 border-t border-orange-500/70 mt-auto overflow-hidden shadow-xs"
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
         <div className="flex flex-row items-center justify-between gap-2 sm:gap-4 text-[11px] sm:text-xs">
           
           {/* Left: Copyright */}
-          <div className="flex items-center shrink-0 text-orange-600">
+          <div className="flex items-center shrink-0 text-orange-700 dark:text-orange-400">
             <p className="font-medium whitespace-nowrap" id="footer-copyright">
               &copy; {currentYear} OfferNearU
               <span className="hidden md:inline font-normal opacity-90">. All rights reserved.</span>
@@ -63,17 +63,17 @@ export default function Footer() {
           </div>
 
           {/* Right: Terms & Privacy */}
-          <div className="flex items-center gap-3 sm:gap-5 text-orange-600 shrink-0 font-medium">
+          <div className="flex items-center gap-3 sm:gap-5 text-orange-700 dark:text-orange-400 shrink-0 font-medium">
             <Link 
               href="/terms" 
-              className="hover:text-orange-700 transition-colors whitespace-nowrap"
+              className="hover:text-orange-800 dark:hover:text-orange-300 transition-colors whitespace-nowrap"
               id="footer-link-terms"
             >
               Terms
             </Link>
             <Link 
               href="/privacy" 
-              className="hover:text-orange-700 transition-colors whitespace-nowrap"
+              className="hover:text-orange-800 dark:hover:text-orange-300 transition-colors whitespace-nowrap"
               id="footer-link-privacy"
             >
               Privacy
