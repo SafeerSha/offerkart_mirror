@@ -299,6 +299,8 @@ export async function POST(req: NextRequest) {
                     responseMimeType: 'application/json',
                     responseSchema: extractionSchema,
                     temperature: 0.1,
+                    maxOutputTokens: 300,
+                    thinkingConfig: { thinkingBudget: 0 },
                 },
             },
             imageDimensions,

@@ -46,7 +46,7 @@ function getCacheKey(base64DataUrl: string): string {
 
 // --- Constants ---
 const REQUEST_TIMEOUT_MS = 90_000;
-const DOWNSCALE_MAX_DIMENSION = 768; // Fits a single Gemini 768×768 tile (258 tokens)
+const DOWNSCALE_MAX_DIMENSION = 512; // Compact single-tile size for faster upload & OCR
 
 // --- Public API ---
 
