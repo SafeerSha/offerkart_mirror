@@ -11,7 +11,7 @@ import Image from "next/image";
 import { toast } from "sonner";
 
 import {
-    Heading, Text, PremiumCard, PremiumButton, AppModal, StatusToggleButton
+    Heading, Text, PremiumCard, PremiumButton, AppModal, StatusToggleButton, PageLoader
 } from "@/components/shared";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 
@@ -29,13 +29,15 @@ import { formatOfferType } from "@/lib/common";
 
 interface SwipeableCardProps {
     children: React.ReactNode;
+    onProducts?: () => void;
     onEdit: () => void;
     onDelete: () => void;
+    productsTitle?: string;
     editTitle?: string;
     deleteTitle?: string;
 }
 
-function SwipeableCard({ children, onEdit, onDelete, editTitle = "Edit", deleteTitle = "Delete" }: SwipeableCardProps) {
+function SwipeableCard({ children, onProducts, onEdit, onDelete, productsTitle = "Manage offer products", editTitle = "Edit", deleteTitle = "Delete" }: SwipeableCardProps) {
     const [startX, setStartX] = useState<number | null>(null);
     const [currentX, setCurrentX] = useState<number | null>(null);
     const [isSwiped, setIsSwiped] = useState(false);
@@ -86,7 +88,7 @@ function SwipeableCard({ children, onEdit, onDelete, editTitle = "Edit", deleteT
                 onClick={handleContentClick}
                 className={cn(
                     "transition-transform duration-300 ease-out select-none w-full relative z-10",
-                    isSwiped ? "-translate-x-[110px]" : "translate-x-0"
+                    isSwiped ? (onProducts ? "-translate-x-[156px]" : "-translate-x-[110px]") : "translate-x-0"
                 )}
             >
                 {children}
@@ -98,6 +100,19 @@ function SwipeableCard({ children, onEdit, onDelete, editTitle = "Edit", deleteT
                     isSwiped ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4"
                 )}
             >
+                {onProducts && (
+                    <button
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            setIsSwiped(false);
+                            onProducts();
+                        }}
+                        className="flex items-center justify-center p-2.5 rounded-xl bg-white border border-orange-200/80 text-orange-600 hover:bg-orange-500 hover:text-white shadow-lg active:scale-95 transition-all pointer-events-auto cursor-pointer"
+                        title={productsTitle}
+                    >
+                        <Package className="w-4 h-4" />
+                    </button>
+                )}
                 <button
                     onClick={(e) => {
                         e.stopPropagation();
@@ -766,8 +781,10 @@ function ShopOffersContent() {
                                                 }}
                                             >
                                                 <SwipeableCard
+                                                    onProducts={!offer.isDraft && (offer.offerId || offer.id) ? () => router.push(`/shop-manager/offers/${offer.offerId || offer.id}/products`) : undefined}
                                                     onEdit={() => (offer.isDraft && offer.type === "BUILDER") ? router.push(`/shop-manager/poster-designer?draftId=${offer.batchId || offer.id}`) : openEditModal(offer)}
                                                     onDelete={() => setOfferToDelete(offer)}
+                                                    productsTitle="Manage offer products"
                                                     editTitle="Edit"
                                                     deleteTitle="Delete"
                                                 >
@@ -874,7 +891,7 @@ function ShopOffersContent() {
                                                                 <span>{getRelativeTime(offer.createdAt || offer.validFrom) ? getRelativeTime(offer.createdAt || offer.validFrom) : "Active"}</span>
                                                             </div>
 
-                                                            <div className="flex flex-row gap-1 items-center">
+                                                            <div className="hidden sm:flex flex-row gap-1 items-center">
                                                                 {!offer.isDraft && (offer.offerId || offer.id) && (
                                                                     <Link
                                                                         href={`/shop-manager/offers/${offer.offerId || offer.id}/products`}
@@ -886,8 +903,8 @@ function ShopOffersContent() {
                                                                         <Package className="w-3 h-3" />
                                                                     </Link>
                                                                 )}
-                                                                <button onClick={() => openEditModal(offer)} className="hidden sm:flex items-center justify-center px-2 py-1 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all shadow-sm cursor-pointer" title="Edit offer"><Pencil className="w-3 h-3" /></button>
-                                                                <button onClick={() => setOfferToDelete(offer)} className="hidden sm:flex items-center justify-center px-2 py-1 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-all shadow-sm cursor-pointer" title="Delete offer"><Trash2 className="w-3 h-3" /></button>
+                                                                <button onClick={() => openEditModal(offer)} className="flex items-center justify-center px-2 py-1 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all shadow-sm cursor-pointer" title="Edit offer"><Pencil className="w-3 h-3" /></button>
+                                                                <button onClick={() => setOfferToDelete(offer)} className="flex items-center justify-center px-2 py-1 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-all shadow-sm cursor-pointer" title="Delete offer"><Trash2 className="w-3 h-3" /></button>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -1091,11 +1108,7 @@ function ShopOffersContent() {
 
 export default function ShopOffersPage() {
     return (
-        <Suspense fallback={
-            <div className="min-h-screen bg-gray-50/50 pt-24 flex items-center justify-center">
-                <Loader2 className="w-8 h-8 text-primary animate-spin" />
-            </div>
-        }>
+        <Suspense fallback={<PageLoader label="Loading offers" />}>
             <ShopOffersContent />
         </Suspense>
     );

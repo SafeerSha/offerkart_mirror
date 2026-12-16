@@ -2,17 +2,19 @@
 
 import { useState, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { Pencil, Trash2 } from "@/lib/icons";
+import { Pencil, Trash2, Package } from "@/lib/icons";
 
 interface SwipeableCardProps {
     children: React.ReactNode;
+    onProducts?: () => void;
     onEdit: () => void;
     onDelete: () => void;
+    productsTitle?: string;
     editTitle?: string;
     deleteTitle?: string;
 }
 
-export function SwipeableCard({ children, onEdit, onDelete, editTitle = "Edit", deleteTitle = "Delete" }: SwipeableCardProps) {
+export function SwipeableCard({ children, onProducts, onEdit, onDelete, productsTitle = "Manage offer products", editTitle = "Edit", deleteTitle = "Delete" }: SwipeableCardProps) {
     const [startX, setStartX] = useState<number | null>(null);
     const [currentX, setCurrentX] = useState<number | null>(null);
     const [isSwiped, setIsSwiped] = useState(false);
@@ -67,7 +69,7 @@ export function SwipeableCard({ children, onEdit, onDelete, editTitle = "Edit", 
                 onClick={handleContentClick}
                 className={cn(
                     "transition-transform duration-300 ease-out select-none w-full relative z-10",
-                    isSwiped ? "-translate-x-[110px]" : "translate-x-0"
+                    isSwiped ? (onProducts ? "-translate-x-[156px]" : "-translate-x-[110px]") : "translate-x-0"
                 )}
             >
                 {children}
@@ -80,6 +82,19 @@ export function SwipeableCard({ children, onEdit, onDelete, editTitle = "Edit", 
                     isSwiped ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4"
                 )}
             >
+                {onProducts && (
+                    <button
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            setIsSwiped(false);
+                            onProducts();
+                        }}
+                        className="flex items-center justify-center p-2.5 rounded-xl bg-white border border-orange-200/80 text-orange-600 hover:bg-orange-500 hover:text-white shadow-lg active:scale-95 transition-all pointer-events-auto"
+                        title={productsTitle}
+                    >
+                        <Package className="w-4 h-4" />
+                    </button>
+                )}
                 <button
                     onClick={(e) => {
                         e.stopPropagation();

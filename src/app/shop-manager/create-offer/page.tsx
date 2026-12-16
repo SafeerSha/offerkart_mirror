@@ -15,7 +15,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import {
     Heading, Subheading, Text, Breadcrumbs, PremiumCard,
     PremiumButton, PremiumInput, PremiumDatePicker,
-    AppModal, MultiSearchableSelect, StatusToggleButton
+    AppModal, MultiSearchableSelect, StatusToggleButton, PageLoader
 } from "@/components/shared";
 
 // Types
@@ -51,7 +51,7 @@ interface Draft {
 
 export default function CreateOfferPage() {
     return (
-        <Suspense fallback={<div className="flex items-center justify-center min-h-[400px]"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>}>
+        <Suspense fallback={<PageLoader label="Loading offer creator" fullScreen={false} />}>
             <CreateOfferContent />
         </Suspense>
     );

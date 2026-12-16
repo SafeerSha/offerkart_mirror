@@ -13,3 +13,4 @@ export { MultiSearchableSelect } from './MultiSearchableSelect';
 export { SearchableSelect } from './SearchableSelect';
 export { default as Breadcrumbs } from './Breadcrumbs';
 export { InstantTooltip } from './InstantTooltip';
+export { PageLoader } from './PageLoader';

@@ -11,7 +11,7 @@ import Image from "next/image";
 import { toast } from "sonner";
 
 import {
-    Heading, Text, PremiumCard, PremiumButton, AppModal, StatusToggleButton
+    Heading, Text, PremiumCard, PremiumButton, AppModal, StatusToggleButton, PageLoader
 } from "@/components/shared";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 
@@ -1064,11 +1064,7 @@ function ShopProductsContent() {
 
 export default function ShopProductsPage() {
     return (
-        <Suspense fallback={
-            <div className="min-h-screen bg-gray-50/50 pt-24 flex items-center justify-center">
-                <Loader2 className="w-8 h-8 text-primary animate-spin" />
-            </div>
-        }>
+        <Suspense fallback={<PageLoader label="Loading products" />}>
             <ShopProductsContent />
         </Suspense>
     );

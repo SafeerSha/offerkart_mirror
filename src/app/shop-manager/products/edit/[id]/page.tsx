@@ -6,7 +6,7 @@ import { useMemo, Suspense } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Loader2 } from "lucide-react";
+import { PageLoader } from "@/components/shared";
 import { toast } from "sonner";
 
 import { ProductForm } from "@/components/shop-manager/ProductForm";
@@ -112,14 +112,7 @@ function EditProductContent() {
     const isLoading = isLoadingShops || (isLoadingDetails && !rawProduct) || (isLoadingProducts && !productsData);
 
     if (isLoading) {
-        return (
-            <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-gray-50/50">
-                <div className="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center border border-orange-500/20">
-                    <Loader2 className="w-8 h-8 text-orange-500 animate-spin" />
-                </div>
-                <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Loading product details...</p>
-            </div>
-        );
+        return <PageLoader label="Loading product details" />;
     }
 
     if (!rawProduct) {
@@ -149,11 +142,7 @@ function EditProductContent() {
 
 export default function EditProductPage() {
     return (
-        <Suspense fallback={
-            <div className="min-h-screen bg-gray-50/50 pt-24 flex items-center justify-center">
-                <Loader2 className="w-8 h-8 text-primary animate-spin" />
-            </div>
-        }>
+        <Suspense fallback={<PageLoader label="Loading product details" />}>
             <EditProductContent />
         </Suspense>
     );

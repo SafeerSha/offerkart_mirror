@@ -14,6 +14,7 @@ import {
     PremiumCard,
     PremiumButton,
     StatusToggleButton,
+    PageLoader,
 } from "@/components/shared";
 import { Subheading } from "@/components/shared/Typography";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
@@ -837,16 +838,7 @@ function OfferProductsContent() {
     };
 
     if (isLoading) {
-        return (
-            <div className="min-h-screen flex flex-col items-center justify-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
-                    <Loader2 className="w-6 h-6 text-primary animate-spin" />
-                </div>
-                <span className="text-xs font-bold uppercase tracking-widest text-zinc-400">
-                    Loading offer products...
-                </span>
-            </div>
-        );
+        return <PageLoader label="Loading offer products" />;
     }
 
     return (
@@ -1208,13 +1200,7 @@ function OfferProductsContent() {
 
 export default function OfferProductsPage() {
     return (
-        <Suspense
-            fallback={
-                <div className="min-h-screen flex items-center justify-center">
-                    <Loader2 className="w-8 h-8 animate-spin text-primary" />
-                </div>
-            }
-        >
+        <Suspense fallback={<PageLoader label="Loading offer products" />}>
             <OfferProductsContent />
         </Suspense>
     );

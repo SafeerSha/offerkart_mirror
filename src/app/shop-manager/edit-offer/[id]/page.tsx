@@ -28,6 +28,7 @@ import { PremiumInput } from "@/components/shared/PremiumInput";
 import { PremiumDatePicker } from "@/components/shared/PremiumDatePicker";
 import { MultiSearchableSelect } from "@/components/shared/MultiSearchableSelect";
 import { StatusToggleButton } from "@/components/shared/StatusToggleButton";
+import { PageLoader } from "@/components/shared/PageLoader";
 import { AppModal } from "@/components/shared/AppModal";
 import { cn, formatDateLocal } from "@/lib/utils";
 import { extractS3Url } from "@/lib/common";
@@ -56,11 +57,7 @@ interface EditPoster {
 // ─── Page wrapper ─────────────────────────────────────────────────────────────
 export default function EditOfferPage() {
     return (
-        <Suspense fallback={
-            <div className="min-h-screen flex items-center justify-center">
-                <Loader2 className="w-10 h-10 text-primary animate-spin" />
-            </div>
-        }>
+        <Suspense fallback={<PageLoader label="Loading offer" />}>
             <EditOfferContent />
         </Suspense>
     );
@@ -622,14 +619,7 @@ function EditOfferContent() {
     };
 
     if (isLoading) {
-        return (
-            <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
-                    <Loader2 className="w-8 h-8 text-primary animate-spin" />
-                </div>
-                <Text className="opacity-50 font-bold uppercase tracking-widest text-[10px]">Loading offer...</Text>
-            </div>
-        );
+        return <PageLoader label="Loading offer" />;
     }
 
     return (

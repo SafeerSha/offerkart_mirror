@@ -80,8 +80,10 @@ export function OffersTab({
                         return (
                             <SwipeableCard
                                 key={id}
+                                onProducts={!offer.isDraft && (offer.offerId || offer.id) ? () => router.push(`/shop-manager/offers/${offer.offerId || offer.id}/products`) : undefined}
                                 onEdit={() => (offer.isDraft && offer.type === "BUILDER") ? router.push(`/shop-manager/poster-designer?draftId=${offer.batchId || offer.id}`) : openEditModal(offer)}
                                 onDelete={() => setOfferToDelete(offer)}
+                                productsTitle="Manage offer products"
                                 editTitle="Edit offer"
                                 deleteTitle="Delete offer"
                             >
@@ -196,7 +198,7 @@ export function OffersTab({
                                             <span>{getRelativeTime(offer.createdAt || offer.validFrom) ? getRelativeTime(offer.createdAt || offer.validFrom) : "Active"}</span>
                                         </div>
 
-                                        <div className="flex flex-row gap-1 items-center">
+                                        <div className="hidden sm:flex flex-row gap-1 items-center">
                                             {!offer.isDraft && (offer.offerId || offer.id) && (
                                                 <Link
                                                     href={`/shop-manager/offers/${offer.offerId || offer.id}/products`}
@@ -208,8 +210,8 @@ export function OffersTab({
                                                     <Package className="w-3 h-3" />
                                                 </Link>
                                             )}
-                                            <button onClick={() => openEditModal(offer)} className="hidden sm:flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all shadow-sm" title="Edit offer"><Pencil className="w-3 h-3" /></button>
-                                            <button onClick={() => setOfferToDelete(offer)} className="hidden sm:flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-all shadow-sm" title="Delete offer"><Trash2 className="w-3 h-3" /></button>
+                                            <button onClick={() => openEditModal(offer)} className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all shadow-sm" title="Edit offer"><Pencil className="w-3 h-3" /></button>
+                                            <button onClick={() => setOfferToDelete(offer)} className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-all shadow-sm" title="Delete offer"><Trash2 className="w-3 h-3" /></button>
                                         </div>
                                     </div>
                                 </div>
