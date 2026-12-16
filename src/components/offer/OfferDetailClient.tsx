@@ -83,26 +83,47 @@ function mapApiOfferToDetail(raw: any): OfferDetail {
 
         let markedItems: MarkedItem[] = [];
         if (Array.isArray(p.markedItems)) {
-            markedItems = p.markedItems.map((item: any) => ({
-                id: String(item.id ?? ""),
-                name: item.name || "",
-                description: item.description || "",
-                productImage: item.productImage || "",
-                currency: item.currency || "₹",
-                oldPrice: item.oldPrice ?? 0,
-                offerPrice: item.offerPrice ?? 0,
-                x: item.x ?? 0,
-                y: item.y ?? 0,
-                width: item.width ?? 0,
-                height: item.height ?? 0,
-                mainCategory: item.mainCategory || "",
-            }));
+            markedItems = p.markedItems.map((item: any) => {
+                const isItemActive =
+                    item.isActive ??
+                    (item.status
+                        ? item.status === "active" || item.status === "ACTIVE"
+                        : item.is_active !== undefined
+                          ? Boolean(item.is_active)
+                          : true);
+                return {
+                    id: String(item.id ?? ""),
+                    isActive: Boolean(isItemActive),
+                    status: item.status || (isItemActive ? "active" : "inactive"),
+                    name: item.name || "",
+                    description: item.description || "",
+                    productImage: item.productImage || "",
+                    currency: item.currency || "₹",
+                    oldPrice: item.oldPrice ?? 0,
+                    offerPrice: item.offerPrice ?? 0,
+                    x: item.x ?? 0,
+                    y: item.y ?? 0,
+                    width: item.width ?? 0,
+                    height: item.height ?? 0,
+                    mainCategory: item.mainCategory || "",
+                };
+            });
         } else if (Array.isArray(p.products)) {
             for (const prod of p.products) {
+                const isProdActive =
+                    prod.isActive ??
+                    (prod.status
+                        ? prod.status === "active" || prod.status === "ACTIVE"
+                        : prod.is_active !== undefined
+                          ? Boolean(prod.is_active)
+                          : true);
+                const prodStatus = prod.status || (isProdActive ? "active" : "inactive");
                 const areas = prod.areas || [];
                 for (const area of areas) {
                     markedItems.push({
                         id: String(prod.id ?? ""),
+                        isActive: Boolean(isProdActive),
+                        status: prodStatus,
                         name: prod.displayName || prod.name || "Product",
                         description: prod.displayDescription || prod.description || "",
                         productImage: prod.imageUrl || prod.productImage || "",
@@ -609,6 +630,12 @@ export default function OfferDetailClient({ offer: initialOffer, similarOffers: 
                                         Poster {posterIndex + 1} of {totalPosters}
                                     </span>
                                 </div>
+                                {(offer.posters?.[posterIndex]?.markedItems?.length ?? 0) > 0 && (
+                                    <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 text-orange-700 dark:text-orange-400 text-xs font-medium border border-orange-500/20 w-fit">
+                                        <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+                                        <span>Tap highlighted items on the flyer to view prices</span>
+                                    </div>
+                                )}
 
                                 <div className="flex flex-row items-center justify-between gap-2 text-[10px]">
                                     <div className="flex flex-row items-center gap-1 font-medium">

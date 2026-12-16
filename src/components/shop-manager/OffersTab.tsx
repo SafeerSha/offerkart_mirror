@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tag, Eye, Clock, Pencil, Trash2, GitBranch, Calendar, Plus, ArrowRight } from "@/lib/icons";
+import { Tag, Eye, Clock, Pencil, Trash2, GitBranch, Calendar, Plus, ArrowRight, Package } from "@/lib/icons";
 import { PremiumButton, StatusToggleButton } from "@/components/shared";
 import { getRelativeTime } from "@/lib/utils";
 import { formatOfferType } from "@/lib/common";
@@ -196,9 +196,20 @@ export function OffersTab({
                                             <span>{getRelativeTime(offer.createdAt || offer.validFrom) ? getRelativeTime(offer.createdAt || offer.validFrom) : "Active"}</span>
                                         </div>
 
-                                        <div className="hidden sm:flex flex-row gap-1 items-center">
-                                            <button onClick={() => openEditModal(offer)} className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all shadow-sm" title="Edit offer"><Pencil className="w-3 h-3" /></button>
-                                            <button onClick={() => setOfferToDelete(offer)} className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-all shadow-sm" title="Delete offer"><Trash2 className="w-3 h-3" /></button>
+                                        <div className="flex flex-row gap-1 items-center">
+                                            {!offer.isDraft && (offer.offerId || offer.id) && (
+                                                <Link
+                                                    href={`/shop-manager/offers/${offer.offerId || offer.id}/products`}
+                                                    onClick={(e) => e.stopPropagation()}
+                                                    className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-orange-600 hover:border-orange-300 hover:bg-orange-50 transition-all shadow-sm"
+                                                    title="Manage offer products"
+                                                    aria-label="Manage offer products"
+                                                >
+                                                    <Package className="w-3 h-3" />
+                                                </Link>
+                                            )}
+                                            <button onClick={() => openEditModal(offer)} className="hidden sm:flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all shadow-sm" title="Edit offer"><Pencil className="w-3 h-3" /></button>
+                                            <button onClick={() => setOfferToDelete(offer)} className="hidden sm:flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-all shadow-sm" title="Delete offer"><Trash2 className="w-3 h-3" /></button>
                                         </div>
                                     </div>
                                 </div>

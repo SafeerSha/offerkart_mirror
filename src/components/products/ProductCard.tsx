@@ -153,6 +153,11 @@ const ProductCard = ({
     const isUrgent = parsedDaysLeft !== null && parsedDaysLeft <= 3;
     const isExpiringSoon = parsedDaysLeft !== null && parsedDaysLeft > 3 && parsedDaysLeft <= 7;
 
+    const isSoldOut =
+        rest.isActive === false ||
+        rest.status === "inactive" ||
+        rest.status === "INACTIVE";
+
     const getDaysLeftText = () => {
         if (parsedDaysLeft === null) return null;
         if (parsedDaysLeft <= 0) return t("catalog.endsToday") || "Ends today";
@@ -195,7 +200,7 @@ const ProductCard = ({
                         alt={resolvedName}
                         fill
                         unoptimized
-                        className="object-contain p-1.5"
+                        className={cn("object-contain p-1.5", isSoldOut && "grayscale opacity-65")}
                     />
                 ) : (
                     <div className="absolute inset-0 flex items-center justify-center bg-slate-50 dark:bg-slate-900/20">
@@ -212,6 +217,11 @@ const ProductCard = ({
                 {/* Top Actions/Badges */}
                 <div className="absolute top-1.5 left-1.5 right-1.5 flex justify-between items-start pointer-events-none z-30">
                     <div className="flex items-center gap-1 flex-wrap max-w-[calc(100%-2.25rem)]">
+                        {isSoldOut && (
+                            <span className="h-5 px-2 rounded-full text-[10px] font-black uppercase tracking-wider bg-rose-600 text-white shadow-sm inline-flex items-center whitespace-nowrap shrink-0 border border-white/20 leading-none box-border">
+                                <span className="leading-none">Sold Out</span>
+                            </span>
+                        )}
                         {displaySaving > 0 ? (
                             <span className="h-5 px-2 rounded-full text-[10px] font-bold bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-sm inline-flex items-center tracking-tight whitespace-nowrap shrink-0 border border-transparent leading-none box-border">
                                 <span className="leading-none">Save {displaySaving}%</span>

@@ -96,7 +96,13 @@ export function MarkedPoster({
                 )}
 
                 {/* Hotspot Overlays */}
-                {markedItems.map((item) => (
+                {markedItems.map((item) => {
+                    const isSoldOut =
+                        item.isActive === false ||
+                        item.status === "inactive" ||
+                        item.status === "INACTIVE";
+
+                    return (
                     <div
                         key={item.id}
                         onClick={(e) => {
@@ -107,10 +113,12 @@ export function MarkedPoster({
                         }}
                         className={cn(
                             "absolute transition-all duration-300 z-10 group rounded-lg",
-                            interactive 
-                                ? (isBlinking
+                            interactive
+                                ? isSoldOut
+                                    ? "bg-zinc-950/45 border-2 border-rose-500/80 cursor-pointer pointer-events-auto backdrop-blur-[1px]"
+                                    : isBlinking
                                     ? "bg-orange-500/[0.20] border-2 border-dashed border-orange-500 animate-pulse shadow-[0_0_15px_rgba(249,115,22,0.4)] cursor-pointer pointer-events-auto"
-                                    : "bg-transparent hover:bg-orange-500/[0.25] border-2 border-dashed border-orange-500/20 hover:border-solid hover:border-orange-500 shadow-[inset_0_0_4px_rgba(249,115,22,0.02)] hover:shadow-[0_0_15px_rgba(249,115,22,0.35)] cursor-pointer pointer-events-auto")
+                                    : "bg-transparent hover:bg-orange-500/[0.25] border-2 border-dashed border-orange-500/20 hover:border-solid hover:border-orange-500 shadow-[inset_0_0_4px_rgba(249,115,22,0.02)] hover:shadow-[0_0_15px_rgba(249,115,22,0.35)] cursor-pointer pointer-events-auto"
                                 : "bg-transparent pointer-events-none"
                         )}
                         style={{
@@ -125,42 +133,58 @@ export function MarkedPoster({
                             {/* Top Left */}
                             <div className={cn(
                                 "absolute top-0 left-0 w-3 h-3 sm:w-4 sm:h-4 border-t-2 border-l-2 transition-all duration-300 rounded-tl-[4px]",
-                                interactive 
-                                    ? (isBlinking
+                                interactive
+                                    ? isSoldOut
+                                        ? "border-rose-500"
+                                        : isBlinking
                                         ? "border-orange-500 animate-pulse"
-                                        : "border-orange-500/35 group-hover:border-orange-500 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105")
+                                        : "border-orange-500/35 group-hover:border-orange-500 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105"
                                     : "border-red-500/50"
                             )} />
                             {/* Top Right */}
                             <div className={cn(
                                 "absolute top-0 right-0 w-3 h-3 sm:w-4 sm:h-4 border-t-2 border-r-2 transition-all duration-300 rounded-tr-[4px]",
-                                interactive 
-                                    ? (isBlinking
+                                interactive
+                                    ? isSoldOut
+                                        ? "border-rose-500"
+                                        : isBlinking
                                         ? "border-orange-500 animate-pulse"
-                                        : "border-orange-500/35 group-hover:border-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105")
+                                        : "border-orange-500/35 group-hover:border-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:scale-105"
                                     : "border-red-500/50"
                             )} />
                             {/* Bottom Left */}
                             <div className={cn(
                                 "absolute bottom-0 left-0 w-3 h-3 sm:w-4 sm:h-4 border-b-2 border-l-2 transition-all duration-300 rounded-bl-[4px]",
-                                interactive 
-                                    ? (isBlinking
+                                interactive
+                                    ? isSoldOut
+                                        ? "border-rose-500"
+                                        : isBlinking
                                         ? "border-orange-500 animate-pulse"
-                                        : "border-orange-500/35 group-hover:border-orange-500 group-hover:-translate-x-0.5 group-hover:translate-y-0.5 group-hover:scale-105")
+                                        : "border-orange-500/35 group-hover:border-orange-500 group-hover:-translate-x-0.5 group-hover:translate-y-0.5 group-hover:scale-105"
                                     : "border-red-500/50"
                             )} />
                             {/* Bottom Right */}
                             <div className={cn(
                                 "absolute bottom-0 right-0 w-3 h-3 sm:w-4 sm:h-4 border-b-2 border-r-2 transition-all duration-300 rounded-br-[4px]",
-                                interactive 
-                                    ? (isBlinking
+                                interactive
+                                    ? isSoldOut
+                                        ? "border-rose-500"
+                                        : isBlinking
                                         ? "border-orange-500 animate-pulse"
-                                        : "border-orange-500/35 group-hover:border-orange-500 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:scale-105")
+                                        : "border-orange-500/35 group-hover:border-orange-500 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:scale-105"
                                     : "border-red-500/50"
                             )} />
                         </div>
 
-                        {interactive && isBlinking && (
+                        {interactive && isSoldOut && (
+                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none p-1">
+                                <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[8px] sm:text-[10px] font-black uppercase tracking-wider shadow-md border border-white/25 whitespace-nowrap">
+                                    Sold Out
+                                </span>
+                            </div>
+                        )}
+
+                        {interactive && !isSoldOut && isBlinking && (
                             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                 <div className="bg-orange-500/90 text-white p-1.5 rounded-full shadow-lg shadow-orange-500/30 animate-bounce scale-75 sm:scale-100 border border-white/20">
                                     <MousePointerClick className="w-3.5 h-3.5" />
@@ -168,7 +192,7 @@ export function MarkedPoster({
                             </div>
                         )}
 
-                        {showNames && !isBlinking && item.name && item.name !== "Processing..." && (
+                        {showNames && !isBlinking && !isSoldOut && item.name && item.name !== "Processing..." && (
                             <div className={cn(
                                 "absolute top-0 left-0 px-1 py-0.5 rounded-br-sm opacity-0 group-hover:opacity-100 transition-opacity",
                                 interactive ? "bg-black text-white" : "bg-red-500 text-white"
@@ -179,7 +203,8 @@ export function MarkedPoster({
                             </div>
                         )}
                     </div>
-                ))}
+                    );
+                })}
                 
                 {/* Image-bound Gradient Overlays for readability */}
                 {showTopGradient && (

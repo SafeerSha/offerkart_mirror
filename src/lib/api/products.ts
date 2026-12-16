@@ -20,9 +20,18 @@ export function mapUserProductToProduct(item: any, latitude?: number | null, lon
 
     const shopName = item.shop_name || item.shopName || item.shop?.shop_name || item.shop?.name || "Store Partner";
     const shopLogo = item.logo_url || item.logo || item.shop?.logo_url || item.shop?.logo || item.shopLogo || item.logoUrl || null;
+    const isProdActive =
+        item.isActive ??
+        (item.status
+            ? item.status === "active" || item.status === "ACTIVE"
+            : item.is_active !== undefined
+              ? Boolean(item.is_active)
+              : true);
 
     return {
         id: item.id ?? item.productId ?? item._id,
+        isActive: Boolean(isProdActive),
+        status: item.status || (isProdActive ? "active" : "inactive"),
         name: item.displayName || item.name || item.title || item.product_name || item.productName || "Unnamed Product",
         shopName,
         distanceKm: resolveShopDistance(item, latitude, longitude),
