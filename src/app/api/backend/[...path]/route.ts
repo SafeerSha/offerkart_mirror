@@ -350,7 +350,10 @@ async function handleProxy(request: NextRequest, context: { params: Promise<{ pa
             try {
                 if (upstreamPath.startsWith("business/product") || upstreamPath.startsWith("business/offerproduct")) {
                     revalidateTag(CACHE_TAGS.PRODUCTS, "max");
+                    revalidateTag(CACHE_TAGS.OFFERS, "max");
+                    revalidateTag(CACHE_TAGS.HOME, "max");
                     revalidatePath("/products");
+                    revalidatePath("/offers");
                     revalidatePath("/");
 
                     const id = extractEntityId(upstreamPath);

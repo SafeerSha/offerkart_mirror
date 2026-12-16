@@ -40,6 +40,8 @@ interface Product {
     offerId?: number | string | null;
     daysLeft?: number | null;
     shopLogo?: string | null;
+    isActive?: boolean;
+    status?: string;
     availableBranches?: {
         id: number | string;
         branch_name: string;
@@ -293,7 +295,7 @@ export default function ProductDetailClient({ product, similarProducts: initialS
                                         alt={product.name}
                                         fill
                                         unoptimized
-                                        className="object-contain p-6 bg-white group-hover/img:scale-105 transition-transform duration-500"
+                                        className={`object-contain p-6 bg-white group-hover/img:scale-105 transition-transform duration-500 ${product.isActive === false || product.status === "inactive" ? "grayscale opacity-65" : ""}`}
                                     />
                                     {/* Zoom Hover Overlay */}
                                     <div className="absolute inset-0 bg-black/0 group-hover/img:bg-black/10 transition-colors flex items-center justify-center opacity-0 group-hover/img:opacity-100 duration-300">
@@ -370,9 +372,16 @@ export default function ProductDetailClient({ product, similarProducts: initialS
 
                             {/* Category & Title */}
                             <div className="space-y-2.5">
-                                <span className="text-[10px] font-black text-orange-600 uppercase tracking-widest bg-orange-50 px-3 py-1 rounded-md border border-orange-100/50">
-                                    {displayCategoryName}
-                                </span>
+                                <div className="flex items-center gap-2 flex-wrap">
+                                    <span className="text-[10px] font-black text-orange-600 uppercase tracking-widest bg-orange-50 px-3 py-1 rounded-md border border-orange-100/50">
+                                        {displayCategoryName}
+                                    </span>
+                                    {(product.isActive === false || product.status === "inactive") && (
+                                        <span className="px-3 py-1 rounded-full bg-rose-600 text-white font-black text-[10px] uppercase tracking-wider shadow-sm">
+                                            Sold Out
+                                        </span>
+                                    )}
+                                </div>
                                 <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight pt-1 break-words">
                                     {product.name}
                                 </h1>
@@ -566,6 +575,48 @@ export default function ProductDetailClient({ product, similarProducts: initialS
                     </div>,
                     document.body
                 )}
+
+                {/* Sticky Mobile Bottom Bar */}
+                <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/95 backdrop-blur-md border-t border-border/80 px-4 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3">
+                    <div className="flex flex-col min-w-0">
+                        <div className="flex items-baseline gap-1.5">
+                            <span className="text-lg font-black text-foreground tracking-tight">
+                                ₹{product.price}
+                            </span>
+                            {!!product.originalPrice && product.originalPrice > product.price && (
+                                <span className="text-xs text-muted-foreground line-through font-semibold">
+                                    ₹{product.originalPrice}
+                                </span>
+                            )}
+                        </div>
+                        {product.shopName && (
+                            <span className="text-[11px] font-medium text-muted-foreground truncate">
+                                {product.shopName}
+                            </span>
+                        )}
+                    </div>
+                    {product.offerId ? (
+                        <Link
+                            href={`/offer/${product.offerId}`}
+                            className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition-colors shadow-sm"
+                        >
+                            <Tag className="w-3.5 h-3.5" />
+                            View Offer
+                        </Link>
+                    ) : (
+                        <button
+                            type="button"
+                            onClick={() => {
+                                navigator.clipboard.writeText(window.location.href);
+                                toast.success(t("catalog.linkCopied"));
+                            }}
+                            className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition-colors shadow-sm"
+                        >
+                            <Share2 className="w-3.5 h-3.5" />
+                            Share Deal
+                        </button>
+                    )}
+                </div>
             </div>
         </div>
     );

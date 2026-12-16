@@ -17,7 +17,7 @@ const steps = [
     id: 1,
     title: "Quick Registration",
     shortTitle: "Registration",
-    brief: "Get your digital storefront up and running in minutes. Simply fill in your business details, upload your logo, and establish your brand identity instantly on OfferKart.",
+    brief: "Get your digital storefront up and running in minutes. Simply fill in your business details, upload your logo, and establish your brand identity instantly on OfferNearU.",
     icon: Zap,
     image: "/tut-1.png",
     mobileImage: "/tut-1-mobile.png",
@@ -47,7 +47,7 @@ const steps = [
     id: 4,
     title: "Go Live & Get Discovered",
     shortTitle: "Go Live",
-    brief: "Publish your shop and instantly appear on the OfferKart public app. Watch in real-time as local customers discover your deals and navigate straight to your doors.",
+    brief: "Publish your shop and instantly appear on the OfferNearU public app. Watch in real-time as local customers discover your deals and navigate straight to your doors.",
     icon: Rocket,
     image: "/tut-4.png",
     mobileImage: "/tut-4-mobile.png",
@@ -141,7 +141,7 @@ export default function ContactAndJourneyPage() {
             Built to Scale <span className="text-gradient">Designed for Growth</span>
           </Heading>
           <Text className="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-            See how local shop owners register their digital storefront, launch targeted offers, and expand customer footfall on OfferKart.
+            See how local shop owners register their digital storefront, launch targeted offers, and expand customer footfall on OfferNearU.
           </Text>
         </motion.div>
       </section>
@@ -153,7 +153,7 @@ export default function ContactAndJourneyPage() {
             <span>Interactive Walkthrough</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
-            See OfferKart in Action
+            See OfferNearU in Action
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 max-w-xl mx-auto mt-1.5">
             Explore the merchant workflow below or jump between chapters to review specific onboarding and promotion tools.

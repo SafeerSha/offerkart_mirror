@@ -564,10 +564,20 @@ function mapUserOfferDetailToOffer(detail: any, listingOffer?: Offer | null): Of
         const markedItems: MarkedItem[] = [];
 
         for (const prod of products) {
+            const isProdActive =
+                prod.isActive ??
+                (prod.status
+                    ? prod.status === "active" || prod.status === "ACTIVE"
+                    : prod.is_active !== undefined
+                      ? Boolean(prod.is_active)
+                      : true);
+            const prodStatus = prod.status || (isProdActive ? "active" : "inactive");
             const areas = prod.areas || [];
             for (const area of areas) {
                 markedItems.push({
                     id: String(prod.id),
+                    isActive: Boolean(isProdActive),
+                    status: prodStatus,
                     name: prod.displayName || "Product",
                     description: prod.displayDescription || "",
                     productImage: prod.imageUrl || "",

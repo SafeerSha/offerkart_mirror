@@ -42,8 +42,8 @@ export default function ShopRegistrationSection() {
                     className="object-cover opacity-80"
                     priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/70 dark:from-black dark:via-black/90 dark:to-black/80" />
-                <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-white/40 dark:from-black/20 dark:to-black/40" />
+                <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/70" />
+                <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-transparent to-background/40" />
             </div>
 
             <div className="container relative z-10 mx-auto px-4 max-w-7xl">

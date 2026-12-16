@@ -195,7 +195,7 @@ const FeaturedCarousel = ({ offers = [] }: FeaturedCarouselProps) => {
                 onMouseEnter={() => setIsAutoPlaying(false)}
                 onMouseLeave={() => setIsAutoPlaying(true)}
                 aria-label="Previous offer"
-                className="rounded-full border-orange-500/40 hover:border-orange-500 hover:bg-orange-50 h-8 w-8 sm:h-10 sm:w-10 group cursor-pointer"
+                className="rounded-full border-orange-500/40 hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-orange-950/30 h-8 w-8 sm:h-10 sm:w-10 group cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-orange-500 group-hover:scale-110 transition-transform" />
               </PremiumButton>
@@ -206,7 +206,7 @@ const FeaturedCarousel = ({ offers = [] }: FeaturedCarouselProps) => {
                 onMouseEnter={() => setIsAutoPlaying(false)}
                 onMouseLeave={() => setIsAutoPlaying(true)}
                 aria-label="Next offer"
-                className="rounded-full border-orange-500/40 hover:border-orange-500 hover:bg-orange-50 h-8 w-8 sm:h-10 sm:w-10 group cursor-pointer"
+                className="rounded-full border-orange-500/40 hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-orange-950/30 h-8 w-8 sm:h-10 sm:w-10 group cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-orange-500 group-hover:scale-110 transition-transform" />
               </PremiumButton>

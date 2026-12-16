@@ -102,18 +102,18 @@ export default function ShopDetailsPage({ params }: { params: Promise<{ id: stri
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-slate-50 pt-44 sm:pt-40 lg:pt-28">
+            <div className="min-h-screen bg-background pt-32 sm:pt-32 lg:pt-24">
                 {/* Hero skeleton */}
-                <div className="relative overflow-hidden bg-white">
+                <div className="relative overflow-hidden bg-card border-b border-border/60">
                     <div className="container mx-auto px-4 py-10">
                         <div className="flex items-start gap-6">
-                            <div className="w-28 h-28 md:w-36 md:h-36 rounded-2xl bg-slate-200 animate-pulse flex-shrink-0" />
+                            <div className="w-28 h-28 md:w-36 md:h-36 rounded-2xl bg-muted animate-pulse flex-shrink-0" />
                             <div className="flex-1 space-y-4 pt-2">
-                                <div className="h-9 w-56 bg-slate-200 rounded-lg animate-pulse" />
-                                <div className="h-5 w-80 bg-slate-200 rounded animate-pulse" />
+                                <div className="h-9 w-56 bg-muted rounded-lg animate-pulse" />
+                                <div className="h-5 w-80 bg-muted rounded animate-pulse" />
                                 <div className="flex gap-3">
-                                    <div className="h-10 w-52 bg-slate-200 rounded-full animate-pulse" />
-                                    <div className="h-10 w-40 bg-slate-200 rounded-full animate-pulse" />
+                                    <div className="h-10 w-52 bg-muted rounded-full animate-pulse" />
+                                    <div className="h-10 w-40 bg-muted rounded-full animate-pulse" />
                                 </div>
                             </div>
                         </div>
@@ -121,10 +121,10 @@ export default function ShopDetailsPage({ params }: { params: Promise<{ id: stri
                 </div>
                 {/* Section skeletons */}
                 <div className="container mx-auto px-4 py-10 space-y-10">
-                    <div className="h-8 w-64 bg-slate-200 rounded-lg animate-pulse" />
+                    <div className="h-8 w-64 bg-muted rounded-lg animate-pulse" />
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                         {Array.from({ length: 3 }).map((_, i) => (
-                            <div key={i} className="h-28 bg-slate-200 rounded-2xl animate-pulse" />
+                            <div key={i} className="h-28 bg-muted rounded-2xl animate-pulse" />
                         ))}
                     </div>
                 </div>
@@ -140,10 +140,10 @@ export default function ShopDetailsPage({ params }: { params: Promise<{ id: stri
     const shopName = shop.shop_name || "Shop";
 
     return (
-        <div className="min-h-screen bg-slate-50 pb-20">
+        <div className="min-h-screen bg-background pb-20">
 
             {/* ─── Hero / Banner ─── */}
-            <div className="relative overflow-hidden bg-gradient-to-r from-amber-50/70 via-orange-50/25 to-amber-50/35 border-b border-orange-100/50 shadow-xs pt-44 sm:pt-40 lg:pt-28 pb-6 lg:pb-8 min-h-0 lg:min-h-[300px] flex items-center">
+            <div className="relative overflow-hidden bg-gradient-to-r from-amber-50/70 via-orange-50/25 to-amber-50/35 dark:from-card dark:via-background dark:to-card border-b border-border/60 shadow-xs pt-32 sm:pt-32 lg:pt-24 pb-6 lg:pb-8 min-h-0 lg:min-h-[300px] flex items-center">
 
                 {/* Storefront banner — seamless 4-edge organic blend (left, right, top, bottom) */}
                 <div
@@ -174,7 +174,7 @@ export default function ShopDetailsPage({ params }: { params: Promise<{ id: stri
                     <div className="flex flex-col md:flex-row items-start gap-6 md:gap-8">
 
                         {/* Shop Logo */}
-                        <div className="w-28 h-28 md:w-36 md:h-36 flex-shrink-0 bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl border border-orange-100 shadow-lg overflow-hidden relative">
+                        <div className="w-28 h-28 md:w-36 md:h-36 flex-shrink-0 bg-card rounded-2xl border border-border/60 shadow-lg overflow-hidden relative">
                             {shop.logo_url && shop.logo_url !== "null" ? (
                                 <Image
                                     src={shop.logo_url}
@@ -191,12 +191,12 @@ export default function ShopDetailsPage({ params }: { params: Promise<{ id: stri
 
                         {/* Shop Info */}
                         <div className="flex-grow space-y-3 min-w-0 max-w-xl">
-                            <h1 className="text-3xl md:text-4xl font-bold text-orange-500 tracking-tight">
+                            <h1 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">
                                 {shopName}
                             </h1>
 
                             {shop.description && (
-                                <p className="text-gray-500 text-base md:text-lg max-w-2xl leading-relaxed">
+                                <p className="text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed">
                                     {shop.description}  
                                 </p>
                             )}
@@ -206,7 +206,7 @@ export default function ShopDetailsPage({ params }: { params: Promise<{ id: stri
                                 {shop.email && (
                                     <a
                                         href={`mailto:${shop.email}`}
-                                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-orange-500 text-white rounded-full text-sm font-medium hover:bg-[#334155] transition-colors shadow-sm"
+                                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-orange-600 text-white rounded-full text-sm font-medium hover:bg-orange-700 transition-colors shadow-sm"
                                     >
                                         <Mail className="w-4 h-4" />
                                         {shop.email}
@@ -215,7 +215,7 @@ export default function ShopDetailsPage({ params }: { params: Promise<{ id: stri
                                 {shop.phone && (
                                     <a
                                         href={`tel:${shop.phone}`}
-                                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-orange-500 text-white rounded-full text-sm font-medium hover:bg-[#334155] transition-colors shadow-sm"
+                                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-orange-600 text-white rounded-full text-sm font-medium hover:bg-orange-700 transition-colors shadow-sm"
                                     >
                                         <Phone className="w-4 h-4" />
                                         {shop.phone}

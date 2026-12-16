@@ -15,9 +15,9 @@ export default function TermsPage() {
   const lastUpdated = "September 2026";
 
   return (
-    <div className="min-h-screen bg-slate-50/50 py-12 md:py-16">
+    <div className="min-h-screen bg-background py-10 md:py-14">
       {/* Spacer for fixed header */}
-      <div className="h-44 sm:h-40 lg:h-28" />
+      <div className="h-28 sm:h-28 lg:h-20" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -33,31 +33,31 @@ export default function TermsPage() {
         </div>
 
         {/* Header Hero */}
-        <div className="bg-white rounded-3xl p-8 md:p-12 border border-slate-200/80 shadow-sm mb-10 relative overflow-hidden">
+        <div className="bg-card rounded-3xl p-8 md:p-12 border border-border/80 shadow-sm mb-10 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
           
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 text-orange-600 text-xs font-semibold mb-4 border border-orange-100">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 text-orange-700 dark:text-orange-400 text-xs font-semibold mb-4 border border-orange-500/20">
             <FileText className="w-4 h-4" />
             Legal Documentation
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight mb-4">
             Terms of Service
           </h1>
 
-          <p className="text-slate-600 text-base leading-relaxed max-w-2xl">
+          <p className="text-muted-foreground text-base leading-relaxed max-w-2xl">
             Welcome to OfferNearU. These Terms of Service (&quot;Terms&quot;) govern your access to and use of the 
             OfferNearU platform, website, and related hyper-local discovery services. Please read them carefully.
           </p>
 
-          <div className="mt-6 pt-6 border-t border-slate-100 flex flex-wrap items-center gap-6 text-xs text-slate-500">
-            <span>Last Updated: <strong className="text-slate-700 font-semibold">{lastUpdated}</strong></span>
-            <span>Applicable to: <strong className="text-slate-700 font-semibold">Consumers &amp; Partner Shops</strong></span>
+          <div className="mt-6 pt-6 border-t border-border/60 flex flex-wrap items-center gap-6 text-xs text-muted-foreground">
+            <span>Last Updated: <strong className="text-foreground font-semibold">{lastUpdated}</strong></span>
+            <span>Applicable to: <strong className="text-foreground font-semibold">Consumers &amp; Partner Shops</strong></span>
           </div>
         </div>
 
         {/* Content Sections */}
-        <div className="bg-white rounded-3xl p-8 md:p-12 border border-slate-200/80 shadow-sm space-y-10 text-slate-700 leading-relaxed text-sm md:text-base">
+        <div className="bg-card rounded-3xl p-8 md:p-12 border border-border/80 shadow-sm space-y-10 text-foreground/85 leading-relaxed text-sm md:text-base">
           
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">

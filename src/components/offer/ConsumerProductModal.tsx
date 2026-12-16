@@ -275,6 +275,11 @@ export const ConsumerProductModal = ({
     if (markedItems.length === 0) return null;
     if (!activeItem) return null;
 
+    const isSoldOut =
+        activeItem.isActive === false ||
+        activeItem.status === "inactive" ||
+        activeItem.status === "INACTIVE";
+
     const discountValue = activeItem.oldPrice && activeItem.offerPrice && activeItem.oldPrice > activeItem.offerPrice
         ? `${Math.round(((activeItem.oldPrice - activeItem.offerPrice) / activeItem.oldPrice) * 100)}% OFF`
         : "Sale";
@@ -321,10 +326,15 @@ export const ConsumerProductModal = ({
                                             src={activeItem.productImage}
                                             alt={activeItem.name}
                                             fill
-                                            className="object-contain transition-transform duration-500 group-hover/img:scale-105"
+                                            className={`object-contain transition-transform duration-500 group-hover/img:scale-105 ${isSoldOut ? "grayscale opacity-65" : ""}`}
                                             sizes="(max-width: 768px) 100vw, 400px"
                                             unoptimized
                                         />
+                                        {isSoldOut && (
+                                            <div className="absolute top-3 left-3 z-20 px-3 py-1 rounded-full bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider shadow-md border border-white/20">
+                                                Sold Out
+                                            </div>
+                                        )}
                                     </div>
                                     {/* Zoom Hover Overlay */}
                                     <div className="absolute inset-0 bg-black/0 group-hover/img:bg-black/10 transition-colors flex items-center justify-center opacity-0 group-hover/img:opacity-100 duration-300">
@@ -401,10 +411,15 @@ export const ConsumerProductModal = ({
                                     </span>
                                 </div>
 
-                                <div className="flex items-center gap-2 pt-1">
+                                <div className="flex items-center gap-2 pt-1 flex-wrap">
                                     <span className="text-[10px] font-black text-orange-500 uppercase tracking-widest bg-orange-500/10 px-2.5 py-1 rounded-md">
                                         {(activeItem as any).subcategory || activeItem.subcategories?.[0] || activeItem.mainCategory || offerCategory || "Product"}
                                     </span>
+                                    {isSoldOut && (
+                                        <span className="bg-rose-600 text-white font-black text-[9px] uppercase tracking-wider py-0.5 px-2.5 rounded-full shadow-sm">
+                                            Sold Out
+                                        </span>
+                                    )}
                                     {activeItem.oldPrice > activeItem.offerPrice && (
                                         <span className="bg-orange-500 text-white font-black text-[9px] uppercase tracking-wider py-0.5 px-2 rounded-full flex items-center shadow-sm">
                                             <Tag className="w-2.5 h-2.5 mr-1" />

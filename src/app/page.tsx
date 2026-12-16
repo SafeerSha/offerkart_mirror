@@ -62,7 +62,7 @@ export default async function HomePage() {
       </section>
 
       {/* Premium Choice Section */}
-      <section className="py-16 md:py-20 relative overflow-hidden bg-background">
+      <section className="py-12 md:py-16 relative overflow-hidden bg-background">
         {/* Decorative Background Ornaments */}
         <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none" />
         <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-secondary/5 rounded-full blur-[100px] translate-y-1/2 pointer-events-none" />
@@ -121,11 +121,11 @@ export default async function HomePage() {
                 )} />
 
                 <div className="relative z-10">
-                  <div className="w-20 h-20 rounded-3xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-8 mx-auto group-hover:scale-110 group-hover:border-primary/20 transition-all duration-500 group-hover:rotate-6 shadow-sm">
+                  <div className="w-20 h-20 rounded-3xl bg-muted/60 border border-border/60 flex items-center justify-center mb-8 mx-auto group-hover:scale-110 group-hover:border-primary/20 transition-all duration-500 group-hover:rotate-6 shadow-sm">
                     <feature.icon className={cn("w-10 h-10", feature.iconColor)} />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4 tracking-tight text-slate-900 group-hover:text-primary transition-colors">{feature.title}</h3>
-                  <p className="text-slate-500 font-medium leading-relaxed group-hover:text-slate-600 transition-colors">
+                  <h3 className="text-2xl font-bold mb-4 tracking-tight text-foreground group-hover:text-primary transition-colors">{feature.title}</h3>
+                  <p className="text-muted-foreground font-medium leading-relaxed group-hover:text-foreground/80 transition-colors">
                     {feature.desc}
                   </p>
                 </div>
