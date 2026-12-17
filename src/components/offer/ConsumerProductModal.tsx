@@ -198,6 +198,12 @@ export const ConsumerProductModal = ({
 
     const activeItem = markedItems.find(item => String(item.id) === String(activeItemId)) || markedItems[0];
     const currentIndex = markedItems.findIndex(item => String(item.id) === String(activeItem?.id));
+    const isSoldOut = Boolean(
+        activeItem &&
+            (activeItem.isActive === false ||
+                activeItem.status === "inactive" ||
+                activeItem.status === "INACTIVE")
+    );
 
     const handlePrev = () => {
         if (markedItems.length <= 1) return;
@@ -230,8 +236,9 @@ export const ConsumerProductModal = ({
     }, [open, currentIndex, markedItems]);
 
     useEffect(() => {
-        if (!open || !activeItem?.id) {
+        if (!open || !activeItem?.id || isSoldOut) {
             setLocations([]);
+            setIsLoadingLocations(false);
             setIsImageZoomed(false);
             return;
         }
@@ -270,15 +277,10 @@ export const ConsumerProductModal = ({
         return () => {
             isMounted = false;
         };
-    }, [open, activeItem?.id, shopName]);
+    }, [open, activeItem?.id, shopName, isSoldOut]);
 
     if (markedItems.length === 0) return null;
     if (!activeItem) return null;
-
-    const isSoldOut =
-        activeItem.isActive === false ||
-        activeItem.status === "inactive" ||
-        activeItem.status === "INACTIVE";
 
     const discountValue = activeItem.oldPrice && activeItem.offerPrice && activeItem.oldPrice > activeItem.offerPrice
         ? `${Math.round(((activeItem.oldPrice - activeItem.offerPrice) / activeItem.oldPrice) * 100)}% OFF`
@@ -453,6 +455,7 @@ export const ConsumerProductModal = ({
                             </div>
 
                             {/* Store Locations Section */}
+                            {!isSoldOut && (
                             <div className="pt-6 border-t border-slate-100 dark:border-zinc-900/60  space-y-3">
                                 <div className="flex items-center gap-2 text-foreground">
                                     <MapPin className="w-4 h-4 text-orange-500" />
@@ -495,6 +498,7 @@ export const ConsumerProductModal = ({
                                     </p>
                                 )}
                             </div>
+                            )}
                         </div>
                     </div>
                 </div>
