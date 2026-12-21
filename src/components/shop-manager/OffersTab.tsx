@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip";
 import { Tag, Eye, Clock, Pencil, Trash2, GitBranch, Calendar, Plus, ArrowRight, Package } from "@/lib/icons";
 import { PremiumButton, StatusToggleButton } from "@/components/shared";
 import { getRelativeTime } from "@/lib/utils";
@@ -77,15 +78,24 @@ export function OffersTab({
                     publishedOffers.slice(0, 8).map((offer, idx) => {
                         const id = offer.offerId || offer.batchId || idx;
                         const offerImage = offer.posters?.[0]?.posterSrc || offer.posterSrc;
+                        const isVerified = offer.isVerified === true;
                         return (
                             <SwipeableCard
                                 key={id}
                                 onProducts={!offer.isDraft && (offer.offerId || offer.id) ? () => router.push(`/shop-manager/offers/${offer.offerId || offer.id}/products`) : undefined}
-                                onEdit={() => (offer.isDraft && offer.type === "BUILDER") ? router.push(`/shop-manager/poster-designer?draftId=${offer.batchId || offer.id}`) : openEditModal(offer)}
+                                onEdit={() => {
+                                    if (isVerified) return;
+                                    if (offer.isDraft && offer.type === "BUILDER") {
+                                        router.push(`/shop-manager/poster-designer?draftId=${offer.batchId || offer.id}`);
+                                    } else {
+                                        openEditModal(offer);
+                                    }
+                                }}
                                 onDelete={() => setOfferToDelete(offer)}
                                 productsTitle="Manage offer products"
-                                editTitle="Edit offer"
+                                editTitle={isVerified ? "Verified offers cannot be edited" : "Edit offer"}
                                 deleteTitle="Delete offer"
+                                editDisabled={isVerified}
                             >
                                 <div className="group relative flex items-start gap-2 p-3 rounded-xl bg-white shadow-md border border-gray-100 hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 overflow-hidden">
                                     <div
@@ -210,7 +220,34 @@ export function OffersTab({
                                                     <Package className="w-3 h-3" />
                                                 </Link>
                                             )}
-                                            <button onClick={() => openEditModal(offer)} className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all shadow-sm" title="Edit offer"><Pencil className="w-3 h-3" /></button>
+                                            {isVerified ? (
+                                                <TooltipProvider delayDuration={100}>
+                                                    <Tooltip>
+                                                        <TooltipTrigger asChild>
+                                                            <span
+                                                                className="inline-flex cursor-not-allowed"
+                                                                tabIndex={0}
+                                                                aria-label="Verified offers cannot be edited"
+                                                                onClick={(e) => e.stopPropagation()}
+                                                            >
+                                                                <button
+                                                                    type="button"
+                                                                    disabled
+                                                                    className="flex items-center justify-center p-1.5 rounded-lg bg-gray-50 border border-gray-200 text-gray-400 opacity-50 pointer-events-none shadow-sm"
+                                                                    aria-label="Verified offers cannot be edited"
+                                                                >
+                                                                    <Pencil className="w-3 h-3" />
+                                                                </button>
+                                                            </span>
+                                                        </TooltipTrigger>
+                                                        <TooltipContent side="top" className="bg-slate-900 text-white border-slate-800 text-[11px] font-medium px-2.5 py-1.5 rounded-lg shadow-lg z-[100]">
+                                                            Verified offers cannot be edited
+                                                        </TooltipContent>
+                                                    </Tooltip>
+                                                </TooltipProvider>
+                                            ) : (
+                                                <button onClick={() => openEditModal(offer)} className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all shadow-sm" title="Edit offer"><Pencil className="w-3 h-3" /></button>
+                                            )}
                                             <button onClick={() => setOfferToDelete(offer)} className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-all shadow-sm" title="Delete offer"><Trash2 className="w-3 h-3" /></button>
                                         </div>
                                     </div>

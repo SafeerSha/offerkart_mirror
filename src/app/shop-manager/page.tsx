@@ -241,6 +241,10 @@ function DashboardContent() {
     };
 
     const openEditModal = (offer: any) => {
+        if (offer?.isVerified === true) {
+            toast.info("Verified offers cannot be edited");
+            return;
+        }
         // If it's a draft and has a batchId, use batchId so it loads correctly from local storage
         const isLocalDraft = offer.isDraft && offer.batchId;
         const id = isLocalDraft ? String(offer.batchId) : String(offer.offerId || offer.id || offer.batchId);
@@ -775,15 +779,15 @@ function DashboardContent() {
                                 <PremiumCard variant="glass" padding="none" className="overflow-hidden">
                                     <div className="p-4 pb-0 border-b border-primary/5">
                                         <div className="flex flex-col xs:flex-row items-start xs:items-center justify-between gap-2 mb-2">
-                                            <TabsList className="bg-primary/5 p-1 gap-1 w-full xs:w-auto">
-                                                <TabsTrigger value="offers" className="flex-1 xs:flex-none data-[state=active]:bg-orange-500 data-[state=active]:text-white gap-2 transition-all">
+                                            <TabsList className="bg-primary/5 p-1 gap-1 w-full xs:w-auto rounded-full">
+                                                <TabsTrigger value="offers" className="flex-1 xs:flex-none rounded-full data-[state=active]:bg-orange-500 data-[state=active]:text-white gap-2 transition-all">
                                                     <Tag className="w-4 h-4" /> Offers
                                                 </TabsTrigger>
-                                                <TabsTrigger value="products" className="flex-1 xs:flex-none data-[state=active]:bg-orange-500 data-[state=active]:text-white gap-2 transition-all">
+                                                <TabsTrigger value="products" className="flex-1 xs:flex-none rounded-full data-[state=active]:bg-orange-500 data-[state=active]:text-white gap-2 transition-all">
                                                     <Package className="w-4 h-4" /> Products
                                                 </TabsTrigger>
                                                 {allDrafts.length > 0 && (
-                                                    <TabsTrigger value="drafts" className="flex-1 xs:flex-none data-[state=active]:bg-orange-500 data-[state=active]:text-white gap-2 transition-all">
+                                                    <TabsTrigger value="drafts" className="flex-1 xs:flex-none rounded-full data-[state=active]:bg-orange-500 data-[state=active]:text-white gap-2 transition-all">
                                                         <Pencil className="w-4 h-4" /> Drafts
                                                     </TabsTrigger>
                                                 )}
