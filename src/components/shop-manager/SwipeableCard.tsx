@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Pencil, Trash2, Package } from "@/lib/icons";
 
@@ -98,10 +99,14 @@ export function SwipeableCard({ children, onProducts, onEdit, onDelete, products
                 )}
                 <button
                     type="button"
-                    disabled={editDisabled}
+                    aria-disabled={editDisabled}
+                    aria-label={editTitle}
                     onClick={(e) => {
                         e.stopPropagation();
-                        if (editDisabled) return;
+                        if (editDisabled) {
+                            toast.info(editTitle || "This item cannot be edited");
+                            return;
+                        }
                         setIsSwiped(false);
                         onEdit();
                     }}

@@ -117,10 +117,14 @@ function SwipeableCard({ children, onProducts, onEdit, onDelete, productsTitle =
                 )}
                 <button
                     type="button"
-                    disabled={editDisabled}
+                    aria-disabled={editDisabled}
+                    aria-label={editTitle}
                     onClick={(e) => {
                         e.stopPropagation();
-                        if (editDisabled) return;
+                        if (editDisabled) {
+                            toast.info(editTitle || "This item cannot be edited");
+                            return;
+                        }
                         setIsSwiped(false);
                         onEdit();
                     }}
