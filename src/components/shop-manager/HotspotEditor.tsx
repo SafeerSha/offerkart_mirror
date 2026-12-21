@@ -99,6 +99,7 @@ export function HotspotEditor({ poster, onSave, onCancel }: HotspotEditorProps) 
     const [mainCategoryOpen, setMainCategoryOpen] = useState(false);
     const [mainCategorySearch, setMainCategorySearch] = useState('');
     const [imgCrossOrigin, setImgCrossOrigin] = useState<"anonymous" | undefined>("anonymous");
+    const [useProxyFallback, setUseProxyFallback] = useState(false);
 
     const [zoomedImageSrc, setZoomedImageSrc] = useState<string | null>(null);
     const [zoomScale, setZoomScale] = useState<number>(1);
@@ -112,7 +113,12 @@ export function HotspotEditor({ poster, onSave, onCancel }: HotspotEditorProps) 
             }
         };
         window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
+        const displayPosterSrc =
+        useProxyFallback && posterData.posterSrc && /^https?:\/\//i.test(posterData.posterSrc)
+            ? `/api/proxy-image?url=${encodeURIComponent(posterData.posterSrc)}`
+            : posterData.posterSrc;
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
     }, [zoomedImageSrc]);
 
     const containerRef = useRef<HTMLDivElement>(null);
@@ -133,6 +139,7 @@ export function HotspotEditor({ poster, onSave, onCancel }: HotspotEditorProps) 
 
         // Reset CORS setting for new images
         setImgCrossOrigin("anonymous");
+        setUseProxyFallback(false);
 
         // ONLY reset image size if the source image actually changes
         // This prevents flickering/disappearing hotspots if the parent re-renders 
@@ -160,7 +167,12 @@ export function HotspotEditor({ poster, onSave, onCancel }: HotspotEditorProps) 
         const observer = new ResizeObserver(updateSize);
         observer.observe(img);
 
-        return () => observer.disconnect();
+        const displayPosterSrc =
+        useProxyFallback && posterData.posterSrc && /^https?:\/\//i.test(posterData.posterSrc)
+            ? `/api/proxy-image?url=${encodeURIComponent(posterData.posterSrc)}`
+            : posterData.posterSrc;
+
+    return () => observer.disconnect();
     }, [posterData.posterSrc]);
 
     const getEventCoords = (e: MouseEvent | TouchEvent): Position => {
@@ -494,6 +506,11 @@ export function HotspotEditor({ poster, onSave, onCancel }: HotspotEditorProps) 
         onSave(posterData.markedItems);
     };
 
+    const displayPosterSrc =
+        useProxyFallback && posterData.posterSrc && /^https?:\/\//i.test(posterData.posterSrc)
+            ? `/api/proxy-image?url=${encodeURIComponent(posterData.posterSrc)}`
+            : posterData.posterSrc;
+
     return (
         <div className="w-full h-full bg-background flex flex-col">
             <main className="flex-1 max-w-7xl mx-auto w-full px-0 sm:px-4 py-2 sm:py-4 relative">
@@ -529,10 +546,10 @@ export function HotspotEditor({ poster, onSave, onCancel }: HotspotEditorProps) 
                                 onTouchMove={handlePointerMove}
                                 onTouchEnd={handlePointerUp}
                             >
-                                {posterData.posterSrc && (
+                                {displayPosterSrc && (
                                     <Image
                                         ref={imgRef}
-                                        src={posterData.posterSrc}
+                                        src={displayPosterSrc}
                                         alt="Poster"
                                         width={1200}
                                         height={1600}
@@ -544,8 +561,12 @@ export function HotspotEditor({ poster, onSave, onCancel }: HotspotEditorProps) 
                                             setImageSize({ width: target.offsetWidth, height: target.offsetHeight });
                                         }}
                                         onError={() => {
-                                            if (imgCrossOrigin === "anonymous") {
-                                                console.warn("CORS load failed, retrying without crossOrigin...");
+                                            if (!useProxyFallback && imgCrossOrigin === "anonymous" && posterData.posterSrc && /^https?:\/\//i.test(posterData.posterSrc)) {
+                                                console.warn("CORS load failed, retrying via /api/proxy-image...");
+                                                setUseProxyFallback(true);
+                                            } else if (imgCrossOrigin === "anonymous") {
+                                                console.warn("Proxy/CORS load failed, retrying without crossOrigin...");
+                                                setUseProxyFallback(false);
                                                 setImgCrossOrigin(undefined);
                                             } else {
                                                 toast.error("Failed to load image. Even without CORS, the image source appears unreachable.");
@@ -1012,7 +1033,12 @@ export function HotspotEditor({ poster, onSave, onCancel }: HotspotEditorProps) 
                                                             ) : dynamicSubcategories.filter((s: any) => s.name.toLowerCase().includes(categorySearch.toLowerCase())).map((subObj: any) => {
                                                                 const sub = subObj.name;
                                                                 const isSelected = formData.subcategories.includes(sub);
-                                                                return (
+                                                                const displayPosterSrc =
+        useProxyFallback && posterData.posterSrc && /^https?:\/\//i.test(posterData.posterSrc)
+            ? `/api/proxy-image?url=${encodeURIComponent(posterData.posterSrc)}`
+            : posterData.posterSrc;
+
+    return (
                                                                     <button
                                                                         key={subObj.id}
                                                                         type="button"

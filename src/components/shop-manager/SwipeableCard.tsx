@@ -2,17 +2,20 @@
 
 import { useState, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { Pencil, Trash2 } from "@/lib/icons";
+import { Pencil, Trash2, Package } from "@/lib/icons";
 
 interface SwipeableCardProps {
     children: React.ReactNode;
+    onProducts?: () => void;
     onEdit: () => void;
     onDelete: () => void;
+    productsTitle?: string;
     editTitle?: string;
     deleteTitle?: string;
+    editDisabled?: boolean;
 }
 
-export function SwipeableCard({ children, onEdit, onDelete, editTitle = "Edit", deleteTitle = "Delete" }: SwipeableCardProps) {
+export function SwipeableCard({ children, onProducts, onEdit, onDelete, productsTitle = "Manage offer products", editTitle = "Edit", deleteTitle = "Delete", editDisabled = false }: SwipeableCardProps) {
     const [startX, setStartX] = useState<number | null>(null);
     const [currentX, setCurrentX] = useState<number | null>(null);
     const [isSwiped, setIsSwiped] = useState(false);
@@ -67,7 +70,7 @@ export function SwipeableCard({ children, onEdit, onDelete, editTitle = "Edit", 
                 onClick={handleContentClick}
                 className={cn(
                     "transition-transform duration-300 ease-out select-none w-full relative z-10",
-                    isSwiped ? "-translate-x-[110px]" : "translate-x-0"
+                    isSwiped ? (onProducts ? "-translate-x-[156px]" : "-translate-x-[110px]") : "translate-x-0"
                 )}
             >
                 {children}
@@ -80,13 +83,34 @@ export function SwipeableCard({ children, onEdit, onDelete, editTitle = "Edit", 
                     isSwiped ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4"
                 )}
             >
+                {onProducts && (
+                    <button
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            setIsSwiped(false);
+                            onProducts();
+                        }}
+                        className="flex items-center justify-center p-2.5 rounded-xl bg-white border border-orange-200/80 text-orange-600 hover:bg-orange-500 hover:text-white shadow-lg active:scale-95 transition-all pointer-events-auto"
+                        title={productsTitle}
+                    >
+                        <Package className="w-4 h-4" />
+                    </button>
+                )}
                 <button
+                    type="button"
+                    disabled={editDisabled}
                     onClick={(e) => {
                         e.stopPropagation();
+                        if (editDisabled) return;
                         setIsSwiped(false);
                         onEdit();
                     }}
-                    className="flex items-center justify-center p-2.5 rounded-xl bg-white border border-primary/10 text-primary hover:bg-primary hover:text-white shadow-lg active:scale-95 transition-all pointer-events-auto"
+                    className={cn(
+                        "flex items-center justify-center p-2.5 rounded-xl border shadow-lg transition-all pointer-events-auto",
+                        editDisabled
+                            ? "bg-gray-100 border-gray-200 text-gray-400 opacity-50 cursor-not-allowed"
+                            : "bg-white border-primary/10 text-primary hover:bg-primary hover:text-white active:scale-95"
+                    )}
                     title={editTitle}
                 >
                     <Pencil className="w-4 h-4" />

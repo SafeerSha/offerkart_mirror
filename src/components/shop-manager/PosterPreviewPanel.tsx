@@ -39,13 +39,15 @@ export function PosterPreviewPanel({
 }: PosterPreviewPanelProps) {
     const [currentIndex, setCurrentIndex] = useState(initialIndex);
     const [showTagsOverlay, setShowTagsOverlay] = useState(false);
+    const [expandedItemKey, setExpandedItemKey] = useState<string | number | null>(null);
 
     const poster = posters[currentIndex];
     const hasMarking = poster?.type === "marked_poster" && (poster.markedItems?.length ?? 0) > 0;
 
-    // Turn off overlay when switching posters
+    // Turn off overlay and reset expanded product when switching posters
     useEffect(() => {
         setShowTagsOverlay(false);
+        setExpandedItemKey(null);
     }, [currentIndex]);
 
     // Sync when initialIndex changes (e.g. clicking a different thumbnail)
@@ -233,7 +235,10 @@ export function PosterPreviewPanel({
                                 <h3 className="font-black text-sm uppercase tracking-tight text-zinc-900">Marked Products ({poster.markedItems!.length})</h3>
                             </div>
                             <button
-                                onClick={() => setShowTagsOverlay(false)}
+                                onClick={() => {
+                                    setShowTagsOverlay(false);
+                                    setExpandedItemKey(null);
+                                }}
                                 className="w-10 h-10 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center transition-colors text-zinc-900"
                             >
                                 <X className="w-5 h-5" />
@@ -241,9 +246,20 @@ export function PosterPreviewPanel({
                         </div>
                         <div className="flex-1 min-h-0 overflow-y-auto px-6 pb-8 custom-scrollbar">
                             <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-4">
-                                {poster.markedItems!.map((item: any, idx) => (
-                                    <TaggedProductAccordion key={item.id} item={item} idx={idx} />
-                                ))}
+                                {poster.markedItems!.map((item: any, idx) => {
+                                    const itemKey = item.id ?? idx;
+                                    return (
+                                        <TaggedProductAccordion
+                                            key={itemKey}
+                                            item={item}
+                                            idx={idx}
+                                            expanded={expandedItemKey === itemKey}
+                                            onToggle={() =>
+                                                setExpandedItemKey((prev) => (prev === itemKey ? null : itemKey))
+                                            }
+                                        />
+                                    );
+                                })}
                             </div>
                         </div>
                     </div>
@@ -300,16 +316,24 @@ export function PosterPreviewPanel({
 }
 
 // Sub-component for accordion tagged product cards
-function TaggedProductAccordion({ item, idx }: { item: any; idx: number }) {
-    const [expanded, setExpanded] = useState(false);
-
+function TaggedProductAccordion({
+    item,
+    idx,
+    expanded,
+    onToggle,
+}: {
+    item: any;
+    idx: number;
+    expanded: boolean;
+    onToggle: () => void;
+}) {
     return (
         <div className={cn(
             "border border-border/50 rounded-xl bg-white text-zinc-900 transition-all shadow-md relative group",
             expanded ? "z-50" : "z-10"
         )}>
             <div
-                onClick={() => setExpanded(!expanded)}
+                onClick={onToggle}
                 className={cn(
                     "flex items-center gap-3 p-3 cursor-pointer hover:bg-muted/30 transition-colors relative z-20",
                     expanded ? "bg-muted/10 rounded-t-xl" : "rounded-xl"

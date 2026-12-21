@@ -217,6 +217,11 @@ function EditOfferContent() {
                 }
 
                 if (offer) {
+                    if (offer.isVerified === true) {
+                        toast.error("Verified offers cannot be edited");
+                        router.replace("/shop-manager/offers");
+                        return;
+                    }
                     // Ultra-resilient title extraction
                     setTitle(offer.title || offer.offerName || offer.offer_name || "");
 
