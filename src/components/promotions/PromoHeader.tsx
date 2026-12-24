@@ -21,9 +21,9 @@ export default function PromoHeader({
       {/* Main Title Section */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-1">
         <div className="max-w-2xl">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground font-sans">
-            Promotional <span className="text-gradient">Showcase</span>
-          </h1>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground font-sans">
+            Promotional <span className="text-gradient">Gallery</span>
+          </h2>
         </div>
       </div>
     </div>

@@ -214,7 +214,7 @@ export default function HeroSection({ children, initialIndustries }: HeroSection
   return (
     <section
       aria-label="Hero discovery section"
-      className="relative isolate min-h-0 lg:min-h-[calc(100dvh-4.5rem)] flex flex-col justify-start lg:justify-between pt-32 sm:pt-36 lg:pt-24 pb-6 overflow-x-clip bg-[#faf5ee] dark:bg-slate-950 border-b border-orange-100/60 dark:border-slate-800/80"
+      className="relative isolate min-h-0 lg:min-h-[calc(100dvh-4.5rem)] flex flex-col justify-start lg:justify-between pt-32 sm:pt-36 lg:pt-24 pb-6 overflow-x-clip bg-[#faf5ee] dark:bg-slate-950 border-b border-border dark:border-slate-800"
     >
       {/* Hero Background Illustration */}
       <div

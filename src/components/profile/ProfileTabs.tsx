@@ -43,7 +43,7 @@ export function ProfileTabs({ initialData }: ProfileTabsProps) {
       {/* ── Left Sidebar Nav (4 cols on lg) ── */}
       <div className="lg:col-span-4 space-y-3">
         {/* Mobile: Pill Switcher */}
-        <div className="flex lg:hidden p-1 bg-muted/60 dark:bg-card border border-border/80 rounded-xl overflow-x-auto shadow-2xs gap-1">
+        <div className="flex lg:hidden p-1 bg-card border border-border rounded-2xl overflow-x-auto shadow-[0_2px_10px_-2px_rgba(34,28,23,0.06)] gap-1">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -53,10 +53,10 @@ export function ProfileTabs({ initialData }: ProfileTabsProps) {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  "flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-semibold sm:font-bold transition-all shrink-0",
+                  "flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs font-semibold transition-all shrink-0 border",
                   isActive
-                    ? "bg-background text-primary shadow-xs"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-primary/10 text-primary border-primary/25 shadow-2xs"
+                    : "text-muted-foreground border-transparent hover:text-foreground hover:bg-secondary/50"
                 )}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -67,7 +67,7 @@ export function ProfileTabs({ initialData }: ProfileTabsProps) {
         </div>
 
         {/* Desktop: Vertical Card Navigation */}
-        <nav className="hidden lg:flex flex-col space-y-2 p-2 rounded-3xl bg-card/80 backdrop-blur-xl border border-border/80 shadow-xs">
+        <nav className="hidden lg:flex flex-col space-y-2 p-2 rounded-3xl bg-card border border-border shadow-[0_2px_10px_-2px_rgba(34,28,23,0.06),0_1px_3px_rgba(34,28,23,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.3)]">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
