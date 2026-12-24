@@ -666,8 +666,8 @@ const Header = () => {
                 ? "grid-rows-[1fr] opacity-100 scale-100 translate-y-0 mt-4 pointer-events-auto"
                 : "grid-rows-[0fr] opacity-0 scale-95 -translate-y-4 mt-0 pointer-events-none"
         )}>
-            <div className="overflow-hidden min-h-0 w-full">
-                <div className="p-3 glass-card rounded-2xl border border-primary/10">
+            <div className="overflow-hidden min-h-0 w-[calc(100%+2rem)] -mx-4 px-4 pt-2 pb-8 -mt-2 -mb-8">
+                <div className="p-3 glass-card rounded-2xl border border-primary/15 shadow-[0_22px_45px_-10px_rgba(34,28,23,0.28),0_10px_20px_-6px_rgba(34,28,23,0.18),0_3px_6px_rgba(34,28,23,0.10),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_24px_48px_-10px_rgba(0,0,0,0.65),0_10px_20px_-6px_rgba(0,0,0,0.45),0_3px_6px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)]">
                     <nav className="flex flex-col gap-3">
                         <div className="flex items-center justify-between px-2 py-1 mb-1 border-b border-primary/5 pb-2.5">
                             <span className="text-sm font-bold uppercase tracking-wider text-orange-500">{currentLanguageName}</span>
@@ -687,48 +687,56 @@ const Header = () => {
                                     Log In
                                 </button>
                             ) : (
-                                <div className="grid grid-cols-3 w-full rounded-full bg-orange-500/10 border border-orange-500/20 overflow-hidden divide-x divide-orange-500/20 shadow-[inset_0_2px_12px_rgba(249,115,22,0.15)] dark:shadow-[inset_0_2px_12px_rgba(249,115,22,0.25)]">
-                                    <Link
-                                        href="/profile"
-                                        onClick={() => setMobileMenuOpen(false)}
-                                        className="flex flex-col items-center justify-center gap-1 py-3 px-1 hover:bg-orange-500/10 transition-all duration-300 text-orange-600 dark:text-orange-500"
-                                    >
-                                        <User className="w-5 h-5 text-orange-500" />
-                                        <span className="text-[10px] sm:text-xs font-bold leading-tight">Profile</span>
-                                    </Link>
+                                <div className="flex flex-col gap-2.5 w-full">
+                                    <div className="grid grid-cols-2 gap-2.5 w-full">
+                                        <Link
+                                            href="/profile"
+                                            onClick={() => setMobileMenuOpen(false)}
+                                            className="group flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-background/80 dark:bg-white/[0.04] border border-border/80 shadow-[0_1px_2px_rgba(34,28,23,0.05)] hover:border-orange-500/35 hover:bg-orange-500/[0.04] transition-all duration-200 active:scale-[0.98]"
+                                        >
+                                            <span className="w-8 h-8 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center transition-colors group-hover:bg-orange-500/15">
+                                                <User className="w-4 h-4" />
+                                            </span>
+                                            <span className="text-xs font-semibold text-foreground leading-tight">Profile</span>
+                                        </Link>
 
-                                    <Link
-                                        href="/shop-manager"
-                                        onClick={() => setMobileMenuOpen(false)}
-                                        className="flex flex-col items-center justify-center gap-1 py-3 px-1 hover:bg-orange-500/10 transition-all duration-300 text-orange-600 dark:text-orange-500"
-                                    >
-                                        {hasShop ? (
-                                            <>
-                                                <LayoutDashboard className="w-5 h-5 text-orange-500" />
-                                                <span className="text-[10px] sm:text-xs font-bold text-center leading-tight">Shop</span>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <PlusCircle className="w-5 h-5 text-orange-500" />
-                                                <span className="text-[10px] sm:text-xs font-bold text-center leading-tight">Add Shop</span>
-                                            </>
-                                        )}
-                                    </Link>
+                                        <Link
+                                            href="/shop-manager"
+                                            onClick={() => setMobileMenuOpen(false)}
+                                            className="group flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-background/80 dark:bg-white/[0.04] border border-border/80 shadow-[0_1px_2px_rgba(34,28,23,0.05)] hover:border-orange-500/35 hover:bg-orange-500/[0.04] transition-all duration-200 active:scale-[0.98]"
+                                        >
+                                            {hasShop ? (
+                                                <>
+                                                    <span className="w-8 h-8 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center transition-colors group-hover:bg-orange-500/15">
+                                                        <LayoutDashboard className="w-4 h-4" />
+                                                    </span>
+                                                    <span className="text-xs font-semibold text-foreground text-center leading-tight">Shop</span>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <span className="w-8 h-8 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center transition-colors group-hover:bg-orange-500/15">
+                                                        <PlusCircle className="w-4 h-4" />
+                                                    </span>
+                                                    <span className="text-xs font-semibold text-foreground text-center leading-tight">Add Shop</span>
+                                                </>
+                                            )}
+                                        </Link>
+                                    </div>
 
                                     <button
                                         onClick={handleLogout}
                                         disabled={isLoggingOut}
-                                        className="flex flex-col items-center justify-center gap-1 py-3 px-1 hover:bg-orange-500/10 transition-all duration-300 text-orange-600 dark:text-orange-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-xl bg-red-500/[0.08] dark:bg-red-500/10 border border-red-500/20 dark:border-red-500/25 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/15 dark:hover:bg-red-500/20 hover:border-red-500/35 transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         {isLoggingOut ? (
                                             <>
-                                                <Loader2 className="w-5 h-5 animate-spin text-orange-500" />
-                                                <span className="text-[10px] sm:text-xs font-bold text-center leading-tight">Wait...</span>
+                                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                                <span>Signing out...</span>
                                             </>
                                         ) : (
                                             <>
-                                                <LogIn className="w-5 h-5 text-orange-500" />
-                                                <span className="text-[10px] sm:text-xs font-bold text-center leading-tight">Log Out</span>
+                                                <LogOut className="w-3.5 h-3.5" />
+                                                <span>Log Out</span>
                                             </>
                                         )}
                                     </button>

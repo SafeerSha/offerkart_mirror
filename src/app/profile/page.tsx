@@ -33,7 +33,7 @@ export default async function ProfilePage() {
         className="absolute top-80 right-1/4 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[120px] pointer-events-none translate-y-1/3" 
       />
 
-      <div className="container mx-auto px-4 max-w-6xl relative z-10">
+      <div className="container mx-auto px-1.5 sm:px-3 md:px-4 max-w-6xl relative z-10">
         {!profileResponse.success || !profileResponse.data ? (
           <div className="bg-card/90 backdrop-blur-xl border border-destructive/20 rounded-3xl p-8 max-w-xl mx-auto flex flex-col items-center justify-center text-center space-y-4 shadow-card">
             <div className="w-14 h-14 rounded-2xl bg-destructive/10 text-destructive flex items-center justify-center">

@@ -28,7 +28,7 @@ export function ProfilePreferences({ profile }: ProfilePreferencesProps) {
       {/* Quick Shortcuts Card */}
       <div className={cn(
         "rounded-2xl sm:rounded-3xl p-4 sm:p-7",
-        "bg-card/90 backdrop-blur-xl border border-border/80 shadow-card",
+        "bg-card border border-border shadow-[0_2px_10px_-2px_rgba(34,28,23,0.06),0_1px_3px_rgba(34,28,23,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.3)]",
         "relative overflow-hidden"
       )}>
         <h3 className="text-base sm:text-lg font-bold text-foreground mb-3 flex items-center gap-2">
@@ -115,7 +115,7 @@ export function ProfilePreferences({ profile }: ProfilePreferencesProps) {
       {/* Notifications & Preferences Card */}
       <div className={cn(
         "rounded-2xl sm:rounded-3xl p-4 sm:p-7",
-        "bg-card/90 backdrop-blur-xl border border-border/80 shadow-card"
+        "bg-card border border-border shadow-[0_2px_10px_-2px_rgba(34,28,23,0.06),0_1px_3px_rgba(34,28,23,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
       )}>
         <h3 className="text-base sm:text-lg font-bold text-foreground mb-3 flex items-center gap-2">
           <span>Notifications & Legal</span>
@@ -159,7 +159,7 @@ export function ProfilePreferences({ profile }: ProfilePreferencesProps) {
       {/* Danger Zone: Sign Out */}
       <div className={cn(
         "rounded-2xl sm:rounded-3xl p-4 sm:p-7",
-        "bg-card/90 backdrop-blur-xl border border-destructive/20 shadow-xs"
+        "bg-card border border-destructive/25 shadow-[0_2px_10px_-2px_rgba(34,28,23,0.06)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.3)]"
       )}>
         <h3 className="text-base sm:text-lg font-bold text-foreground mb-1.5 flex items-center gap-2">
           <span>Account Session</span>

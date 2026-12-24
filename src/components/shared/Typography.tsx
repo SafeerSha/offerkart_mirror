@@ -7,9 +7,13 @@ interface TypographyProps {
     id?: string;
 }
 
-export const Heading = ({ children, className, id }: TypographyProps) => {
+interface HeadingProps extends TypographyProps {
+    as?: "h1" | "h2" | "h3" | "h4";
+}
+
+export const Heading = ({ children, className, id, as: Tag = "h1" }: HeadingProps) => {
     return (
-        <h1
+        <Tag
             id={id}
             className={cn(
                 "font-sans font-bold tracking-tight text-foreground",
@@ -18,7 +22,7 @@ export const Heading = ({ children, className, id }: TypographyProps) => {
             )}
         >
             {children}
-        </h1>
+        </Tag>
     );
 };
 

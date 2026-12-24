@@ -154,7 +154,7 @@ const FeaturedCarousel = ({ offers = [] }: FeaturedCarouselProps) => {
   }
 
   return (
-    <section className="py-8 md:py-10 overflow-hidden relative bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-850">
+    <section className="py-4 md:py-6 overflow-hidden relative rounded-2xl md:rounded-3xl bg-card border border-border shadow-[0_2px_10px_-2px_rgba(34,28,23,0.06),0_1px_3px_rgba(34,28,23,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.3)]">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5 pointer-events-none">
         <div className="absolute top-10 left-10 w-20 h-20 border border-primary rounded-full" />
@@ -162,7 +162,7 @@ const FeaturedCarousel = ({ offers = [] }: FeaturedCarouselProps) => {
         <div className="absolute bottom-10 left-1/3 w-12 h-12 border border-accent rounded-full" />
       </div>
 
-      <div className="container mx-auto px-3 sm:px-4 relative">
+      <div className="px-2.5 sm:px-4 md:px-6 relative">
         <div className="flex items-center justify-between mb-4 gap-4">
           <div className="flex items-center gap-3 sm:gap-4">
             <div className="p-2.5 sm:p-3 rounded-2xl bg-orange-500/10 border border-orange-500/20 shadow-sm shadow-orange-500/5">

@@ -124,9 +124,9 @@ const FeaturedShops = ({
     return (
       <section className={cn(
         "relative animate-pulse",
-        variant === "full" ? "py-6 md:py-8 bg-slate-50/70 dark:bg-slate-900/40 border-b border-slate-100 dark:border-slate-850" : "pt-1 pb-3 bg-background"
+        variant === "full" ? "py-4 md:py-6 rounded-2xl md:rounded-3xl bg-card border border-border overflow-hidden shadow-[0_2px_10px_-2px_rgba(34,28,23,0.06),0_1px_3px_rgba(34,28,23,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.3)]" : "pt-1 pb-3 bg-background"
       )}>
-        <div className={cn("mx-auto", variant === "full" && "container px-4")}>
+        <div className={cn("mx-auto", variant === "full" && "px-2.5 sm:px-4 md:px-6")}>
           {variant === "full" && (
             <div className="flex sm:flex-row items-center justify-between mb-4 gap-1">
               <div className="h-8 w-48 bg-slate-200 rounded-lg" />
@@ -158,7 +158,7 @@ const FeaturedShops = ({
     <TooltipProvider>
       <section className={cn(
         "relative",
-        variant === "full" ? "py-6 md:py-8 bg-slate-50/70 dark:bg-slate-900/40 border-b border-slate-100 dark:border-slate-850" : "py-0 bg-background"
+        variant === "full" ? "py-4 md:py-6 rounded-2xl md:rounded-3xl bg-card border border-border overflow-hidden shadow-[0_2px_10px_-2px_rgba(34,28,23,0.06),0_1px_3px_rgba(34,28,23,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.3)]" : "py-0 bg-background"
       )}>
         {/* Scrollbar Hide Utility */}
         <style jsx global>{`
@@ -170,7 +170,7 @@ const FeaturedShops = ({
             scrollbar-width: none;
           }
         `}</style>
-        <div className={cn("mx-auto", variant === "full" && "container px-4")}>
+        <div className={cn("mx-auto", variant === "full" && "px-2.5 sm:px-4 md:px-6")}>
           {variant === "full" && (
             <div className="flex sm:flex-row items-center justify-between mb-4 gap-1">
               <div className="flex items-center gap-3 sm:gap-4">

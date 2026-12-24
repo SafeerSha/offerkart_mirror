@@ -95,7 +95,7 @@ const FeaturedProducts = ({ products, disableLocationFetch = false }: FeaturedPr
     if ((radius === null && isLoading && hasLocation) || (radius !== null && searching && sortedProducts.length === 0)) {
         return (
             <section className="py-8 md:py-12 relative bg-slate-50/50">
-                <div className="container mx-auto px-4">
+                <div className="px-2.5 sm:px-4 md:px-6">
                     <div className="h-8 w-48 bg-slate-200 rounded animate-pulse mb-6" />
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
                         {Array.from({ length: 6 }).map((_, i) => (
@@ -112,7 +112,7 @@ const FeaturedProducts = ({ products, disableLocationFetch = false }: FeaturedPr
             {/* Background elements */}
             <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-orange-500/5 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none" />
 
-            <div className="container mx-auto px-4 relative z-10">
+            <div className="px-2.5 sm:px-4 md:px-6 relative z-10">
                 {/* Header section */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-6">
                     <div className="flex items-center gap-3 sm:gap-4">

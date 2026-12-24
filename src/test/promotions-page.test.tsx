@@ -39,39 +39,33 @@ describe("Promotions Page Components", () => {
   });
 
   describe("PromoToolbar", () => {
-    it("handles platform filter selection and search callbacks", () => {
-      const onSearch = vi.fn();
-      const onPlatform = vi.fn();
+    it("renders industry filter, shop filter, and reset callback", () => {
       const onIndustry = vi.fn();
+      const onShop = vi.fn();
       const onReset = vi.fn();
 
       render(
         <PromoToolbar
-          searchQuery=""
-          onSearchChange={onSearch}
-          selectedPlatform="all"
-          onPlatformChange={onPlatform}
           industryId="all"
           onIndustryChange={onIndustry}
           industries={[{ id: 1, name: "Food & Dining" }]}
+          selectedShopId="all"
+          onShopChange={onShop}
+          shops={[{ id: 10, name: "Super Grocers" }]}
           hasActiveFilters={true}
           onResetFilters={onReset}
         />
       );
 
-      // Verify platforms exist
-      expect(screen.getByText("All Platforms")).toBeDefined();
-      expect(screen.getByText("YouTube")).toBeDefined();
-      expect(screen.getByText("Reels")).toBeDefined();
+      // Verify platform tabs and duplicate search input are removed
+      expect(screen.queryByText("All Platforms")).toBeNull();
+      expect(screen.queryByText("YouTube")).toBeNull();
+      expect(screen.queryByText("Reels")).toBeNull();
+      expect(screen.queryByPlaceholderText("Search commercials, shops, products...")).toBeNull();
 
-      // Click YouTube tab
-      fireEvent.click(screen.getByText("YouTube"));
-      expect(onPlatform).toHaveBeenCalledWith("youtube");
-
-      // Type in search
-      const input = screen.getByPlaceholderText("Search commercials, shops, products...");
-      fireEvent.change(input, { target: { value: "Grocers" } });
-      expect(onSearch).toHaveBeenCalledWith("Grocers");
+      // Verify both filter dropdowns render
+      expect(screen.getByLabelText("Filter by industry")).toBeDefined();
+      expect(screen.getByLabelText("Filter by shop")).toBeDefined();
 
       // Click reset
       const resetBtn = screen.getByText("Reset Filters");

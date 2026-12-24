@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useInfiniteSocialLinks, useIndustries, useFeaturedShops } from "@/hooks/useApi";
 import { useDistancePreference } from "@/hooks/useDistancePreference";
 import { isAllLocation } from "@/lib/distance";
-import FeaturedShops from "@/components/home/FeaturedShops";
 import type { StaticImageData } from "next/image";
 
 interface FeaturedShop {
@@ -23,7 +22,7 @@ import { OfferSocialLink } from "@/lib/types/socialLinks";
 import { useLocationContext } from "@/context/LocationContext";
 import VideoPlayerModal from "@/components/shared/VideoPlayerModal";
 import PromoHeader from "./PromoHeader";
-import { PromoToolbar, PlatformFilterType } from "./PromoToolbar";
+import { PromoToolbar } from "./PromoToolbar";
 import { PromoCard } from "./PromoCard";
 import { PromoSkeleton } from "./PromoSkeleton";
 import { PromoEmptyState } from "./PromoEmptyState";
@@ -32,17 +31,15 @@ export default function PromoGallery() {
   const { location: globalLocation } = useLocationContext();
   const { radius, locationReady } = useDistancePreference();
 
-  // Filters and search state
+  // Filters state
   const [industryId, setIndustryId] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [selectedPlatform, setSelectedPlatform] = useState<PlatformFilterType>("all");
   const [selectedShopId, setSelectedShopId] = useState<string | number | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<{ url: string; platform: string; item: OfferSocialLink } | null>(null);
 
   // Fetch featured shops for location and industry
   const isAll = isAllLocation(globalLocation.name);
   const hasLocation = isAll || (globalLocation.latitude !== null && globalLocation.longitude !== null);
-  const { data: dynamicShops, isLoading: shopsLoading } = useFeaturedShops(
+  const { data: dynamicShops } = useFeaturedShops(
     isAll ? undefined : globalLocation.latitude,
     isAll ? undefined : globalLocation.longitude,
     industryId === "all" ? undefined : industryId,
@@ -154,40 +151,24 @@ export default function PromoGallery() {
     return result;
   }, [shopsFromVideos, featuredShops]);
 
-  const handleShopSelect = (shopId: number | string) => {
-    setSelectedShopId((prev) => (String(prev) === String(shopId) ? null : shopId));
-  };
-
   const handleIndustryChange = (val: string) => {
     setIndustryId(val);
     setSelectedShopId(null);
   };
 
-  // Filter items based on video platform, search query, and selected shop
+  const handleShopDropdownChange = (val: string) => {
+    setSelectedShopId(val === "all" ? null : val);
+  };
+
+  // Filter items based on supported video platforms and selected shop
   const filteredItems = useMemo(() => {
     return allItems.filter((item: OfferSocialLink) => {
       if (!item.socialLinks || !Array.isArray(item.socialLinks)) return false;
 
-      // Filter by platform
-      if (selectedPlatform === "all") {
-        const hasSupported = item.socialLinks.some((l) =>
-          ["youtube", "instagram", "facebook"].includes(l.platform?.toLowerCase())
-        );
-        if (!hasSupported) return false;
-      } else {
-        const hasMatchingPlatform = item.socialLinks.some(
-          (l) => l.platform?.toLowerCase() === selectedPlatform
-        );
-        if (!hasMatchingPlatform) return false;
-      }
-
-      // Search query filter
-      if (searchQuery.trim()) {
-        const query = searchQuery.toLowerCase().trim();
-        const titleMatch = item.title?.toLowerCase().includes(query);
-        const shopMatch = item.shop_name?.toLowerCase().includes(query);
-        if (!titleMatch && !shopMatch) return false;
-      }
+      const hasSupported = item.socialLinks.some((l) =>
+        ["youtube", "instagram", "facebook"].includes(l.platform?.toLowerCase())
+      );
+      if (!hasSupported) return false;
 
       // Shop filter
       if (selectedShopId !== null && selectedShopId !== undefined) {
@@ -204,17 +185,14 @@ export default function PromoGallery() {
 
       return true;
     });
-  }, [allItems, selectedPlatform, searchQuery, selectedShopId, visibleShops]);
+  }, [allItems, selectedShopId, visibleShops]);
 
   // Open Video Player Modal Popup
   const handleVideoClick = (item: OfferSocialLink) => {
     if (!item.socialLinks || item.socialLinks.length === 0) return;
-    const video = item.socialLinks.find((link) => {
-      if (selectedPlatform === "all") {
-        return ["youtube", "instagram", "facebook"].includes(link.platform.toLowerCase());
-      }
-      return link.platform.toLowerCase() === selectedPlatform;
-    }) || item.socialLinks[0];
+    const video = item.socialLinks.find((link) =>
+      ["youtube", "instagram", "facebook"].includes(link.platform.toLowerCase())
+    ) || item.socialLinks[0];
 
     if (video) {
       setSelectedVideo({ url: video.url, platform: video.platform, item });
@@ -225,13 +203,11 @@ export default function PromoGallery() {
 
   const handleResetFilters = () => {
     setIndustryId("all");
-    setSearchQuery("");
-    setSelectedPlatform("all");
     setSelectedShopId(null);
   };
 
   const hasActiveFilters = Boolean(
-    industryId !== "all" || searchQuery.trim() || selectedPlatform !== "all" || selectedShopId !== null
+    industryId !== "all" || selectedShopId !== null
   );
 
   const selectedShopObj = selectedShopId !== null 
@@ -246,50 +222,36 @@ export default function PromoGallery() {
         totalShopsCount={visibleShops.length}
       />
 
-      {/* 2. Unified Toolbar: Search, Platform Tabs, Industry Selector */}
+      {/* 2. Unified Toolbar: Industry & Shop Selectors */}
       <PromoToolbar
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        selectedPlatform={selectedPlatform}
-        onPlatformChange={setSelectedPlatform}
         industryId={industryId}
         onIndustryChange={handleIndustryChange}
         industries={industries}
+        selectedShopId={selectedShopId !== null ? String(selectedShopId) : "all"}
+        onShopChange={handleShopDropdownChange}
+        shops={visibleShops}
         hasActiveFilters={hasActiveFilters}
         onResetFilters={handleResetFilters}
       />
 
-      {/* 3. Featured Shops Carousel Filter */}
-      {(visibleShops.length > 0 || (radius === null && shopsLoading)) && (
-        <section className="mb-2.5 sm:mb-3">
-          <FeaturedShops
-            shops={visibleShops}
-            variant="minimal"
-            activeShopId={selectedShopId || undefined}
-            onShopClick={handleShopSelect}
-            isLoading={radius === null && shopsLoading}
-            disableDynamicFetch={true}
-          />
-
-          {selectedShopId && (
-            <div className="flex items-center gap-2 pt-1">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20 shadow-xs animate-in fade-in duration-200">
-                <span>
-                  Filtering by: {selectedShopObj?.name || `Shop #${selectedShopId}`}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setSelectedShopId(null)}
-                  className="w-4 h-4 rounded-full bg-primary/20 hover:bg-primary/30 flex items-center justify-center text-xs font-bold transition-colors cursor-pointer text-primary"
-                  title="Clear shop filter"
-                  aria-label="Clear shop filter"
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              </span>
-            </div>
-          )}
-        </section>
+      {/* 3. Active Shop Filter Chip */}
+      {selectedShopId && (
+        <div className="flex items-center gap-2 mb-2.5 sm:mb-3">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20 shadow-xs animate-in fade-in duration-200">
+            <span>
+              Filtering by: {selectedShopObj?.name || `Shop #${selectedShopId}`}
+            </span>
+            <button
+              type="button"
+              onClick={() => setSelectedShopId(null)}
+              className="w-4 h-4 rounded-full bg-primary/20 hover:bg-primary/30 flex items-center justify-center text-xs font-bold transition-colors cursor-pointer text-primary"
+              title="Clear shop filter"
+              aria-label="Clear shop filter"
+            >
+              <X className="w-3 h-3" />
+            </button>
+          </span>
+        </div>
       )}
 
       {/* 4. Video Grid Showcase */}
@@ -319,7 +281,6 @@ export default function PromoGallery() {
         ) : filteredItems.length === 0 ? (
           <PromoEmptyState
             type={hasActiveFilters ? "filtered" : "global"}
-            searchQuery={searchQuery}
             selectedShopName={selectedShopObj?.name}
             onResetFilters={handleResetFilters}
           />
@@ -354,6 +315,7 @@ export default function PromoGallery() {
         platform={selectedVideo?.platform}
         title={selectedVideo?.item.title}
         subtitle={selectedVideo?.item.shop_name}
+        posterUrl={selectedVideo?.item.defaultPoster}
       />
     </div>
   );

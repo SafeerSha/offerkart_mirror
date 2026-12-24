@@ -95,7 +95,7 @@ export function PasswordForm({ initialData }: PasswordFormProps) {
   return (
     <div className={cn(
       "relative rounded-2xl sm:rounded-3xl p-4 sm:p-7",
-      "bg-card/90 backdrop-blur-xl border border-border/80 shadow-card",
+      "bg-card border border-border shadow-[0_2px_10px_-2px_rgba(34,28,23,0.06),0_1px_3px_rgba(34,28,23,0.04)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.3)]",
       "overflow-hidden animate-fade-in"
     )}>
       {/* Decorative ambient background orb */}
@@ -107,7 +107,7 @@ export function PasswordForm({ initialData }: PasswordFormProps) {
           <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-primary/10 text-primary flex items-center justify-center border border-primary/20">
             <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <h2 className="text-lg sm:text-2xl font-black text-foreground tracking-tight font-sans">
+          <h2 className="text-lg sm:text-2xl font-bold text-foreground tracking-tight font-sans">
             Security & Password
           </h2>
         </div>
