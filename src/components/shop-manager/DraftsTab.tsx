@@ -66,19 +66,19 @@ export function DraftsTab({
                         editTitle={`Edit ${draft._draftType}`}
                         deleteTitle={`Delete ${draft._draftType}`}
                     >
-                        <div className="group relative flex items-start gap-3 p-3 rounded-xl bg-gray-50/50 border border-gray-100 hover:border-primary/20 hover:bg-white hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 overflow-hidden">
-                            <div className="relative w-16 h-16 rounded-lg bg-white overflow-hidden shrink-0 border border-gray-100 shadow-sm z-10 transition-all duration-300">
+                        <div className="group relative flex items-start gap-3 p-3 rounded-xl bg-card border border-border hover:border-primary/30 hover:bg-secondary/50 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 overflow-hidden">
+                            <div className="relative w-16 h-16 rounded-lg bg-background overflow-hidden shrink-0 border border-border shadow-sm z-10 transition-all duration-300">
                                 {image ? (
                                     <Image src={image} alt={title || ""} fill unoptimized className="object-cover" />
                                 ) : (
-                                    <div className="absolute inset-0 flex items-center justify-center bg-gray-50">
+                                    <div className="absolute inset-0 flex items-center justify-center bg-muted/50">
                                         {typeIcon}
                                     </div>
                                 )}
                                 <div className="absolute top-1 left-1"><div className="px-1 py-0.5 rounded bg-amber-100/90 backdrop-blur-sm shadow-sm border border-amber-200"><p className="text-[8px] font-black text-amber-600 uppercase tracking-tighter">{badgeText}</p></div></div>
                             </div>
                             <div className="min-w-0 flex-1 z-10 flex flex-col justify-center self-stretch py-0.5">
-                                <h4 className="font-bold text-xs text-gray-900 truncate">{title}</h4>
+                                <h4 className="font-bold text-xs text-foreground truncate">{title}</h4>
                                 <div className="flex items-center gap-1.5 mt-1">
                                     <span className="text-[10px] font-semibold text-primary tracking-wider">
                                         {isOffer ? `Offer Draft ${draft.type ? `• ${formatOfferType(draft.type)}` : ''}` : 'Product Draft'}
@@ -110,8 +110,8 @@ export function DraftsTab({
                                         } else {
                                             handleEditProduct(draft);
                                         }
-                                    }} className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all shadow-sm"><Pencil className="w-3 h-3" /></button>
-                                    <button onClick={() => isOffer ? setOfferToDelete(draft) : setProductToDelete(draft)} className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-all shadow-sm"><Trash2 className="w-3 h-3" /></button>
+                                    }} className="flex items-center justify-center p-1.5 rounded-lg bg-background border border-border text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/10 transition-all shadow-sm"><Pencil className="w-3 h-3" /></button>
+                                    <button onClick={() => isOffer ? setOfferToDelete(draft) : setProductToDelete(draft)} className="flex items-center justify-center p-1.5 rounded-lg bg-background border border-border text-muted-foreground hover:text-rose-500 hover:border-rose-500/40 hover:bg-rose-500/10 transition-all shadow-sm"><Trash2 className="w-3 h-3" /></button>
                                 </div>
                             </div>
                         </div>

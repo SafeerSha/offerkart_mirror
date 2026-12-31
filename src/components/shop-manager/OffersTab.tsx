@@ -38,7 +38,7 @@ export function OffersTab({
         return (
             <div className="space-y-4">
                 {[1, 2, 3].map((i) => (
-                    <div key={i} className="relative rounded-2xl bg-white border border-gray-100 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5 animate-pulse">
+                    <div key={i} className="relative rounded-2xl bg-card border border-border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5 animate-pulse">
                         <div className="flex items-center gap-4 min-w-0 flex-1">
                             <Skeleton className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl shrink-0" />
                             <div className="min-w-0 flex-1 space-y-2">
@@ -97,9 +97,9 @@ export function OffersTab({
                                 deleteTitle="Delete offer"
                                 editDisabled={isVerified}
                             >
-                                <div className="group relative flex items-start gap-2 p-3 rounded-xl bg-white shadow-md border border-gray-100 hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 overflow-hidden">
+                                <div className="group relative flex items-start gap-2 p-3 rounded-xl bg-card shadow-sm border border-border hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 overflow-hidden">
                                     <div
-                                        className={`group/img relative w-16 h-16 rounded-lg bg-white overflow-hidden shrink-0 border border-gray-100 shadow-sm z-10 transition-all duration-300 ${offerImage ? 'cursor-pointer active:scale-95' : ''}`}
+                                        className={`group/img relative w-16 h-16 rounded-lg bg-background overflow-hidden shrink-0 border border-border shadow-sm z-10 transition-all duration-300 ${offerImage ? 'cursor-pointer active:scale-95' : ''}`}
                                         onClick={(e) => {
                                             if (offerImage) {
                                                 e.preventDefault();
@@ -120,7 +120,7 @@ export function OffersTab({
                                             </>
                                         ) : (
                                             <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-primary/5 group-hover/img:from-orange-500/15 group-hover/img:via-amber-500/10 transition-all duration-300">
-                                                <div className="relative flex items-center justify-center w-10 h-10 rounded-full bg-white/80 shadow-[0_4px_12px_rgba(249,115,22,0.08)] border border-orange-100/50 group-hover/img:scale-110 group-hover/img:shadow-[0_6px_16px_rgba(249,115,22,0.12)] transition-all duration-300">
+                                                <div className="relative flex items-center justify-center w-10 h-10 rounded-full bg-card/90 shadow-[0_4px_12px_rgba(249,115,22,0.08)] border border-orange-500/20 group-hover/img:scale-110 group-hover/img:shadow-[0_6px_16px_rgba(249,115,22,0.12)] transition-all duration-300">
                                                     <Tag className="w-4.5 h-4.5 text-orange-500/85 group-hover:text-primary transition-colors rotate-12 group-hover/img:rotate-0 transition-transform duration-300" />
                                                 </div>
                                             </div>
@@ -137,7 +137,7 @@ export function OffersTab({
                                     </div>
 
                                     <div className="min-w-0 flex-1 z-10 flex flex-col justify-center self-stretch py-0.5">
-                                        <h4 className="font-bold text-xs text-gray-900 truncate group-hover:text-primary transition-colors leading-tight">
+                                        <h4 className="font-bold text-xs text-foreground truncate group-hover:text-primary transition-colors leading-tight">
                                             {offer.title || "Untitled Offer"}
                                         </h4>
 
@@ -154,7 +154,7 @@ export function OffersTab({
                                                 today.setHours(0, 0, 0, 0);
                                                 if (expiryDate < today) {
                                                     return (
-                                                        <span className="bg-rose-50 text-rose-600 border border-rose-200 px-0.5 py-0.5 rounded font-bold text-[7px] tracking-wider shrink-0">
+                                                        <span className="bg-rose-500/15 text-rose-500 dark:text-rose-400 border border-rose-500/25 px-0.5 py-0.5 rounded font-bold text-[7px] tracking-wider shrink-0">
                                                             Expired
                                                         </span>
                                                     );
@@ -166,8 +166,8 @@ export function OffersTab({
                                         {(offer.validFrom || offer.validTo || (offer.branches && offer.branches.length > 0) || offer.branchNames || offer.branchName) && (
                                             <div className="flex flex-wrap items-center gap-1 text-[8px] text-gray-500 mt-1">
                                                 {(offer.validFrom || offer.validTo) && (
-                                                    <span className="bg-gray-50 border border-gray-100/80 text-gray-600 px-1.5 py-0.5 rounded flex items-center gap-1 font-medium">
-                                                        <Calendar className="w-2.5 h-2.5 text-gray-400 shrink-0" />
+                                                    <span className="bg-secondary/70 border border-border text-muted-foreground px-1.5 py-0.5 rounded flex items-center gap-1 font-medium">
+                                                        <Calendar className="w-2.5 h-2.5 text-muted-foreground shrink-0" />
                                                         <span>
                                                             {offer.validFrom ? new Date(offer.validFrom).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' }) : "n/a"}{offer.validTo ? ` - ${new Date(offer.validTo).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' })}` : ""}
                                                         </span>
@@ -213,7 +213,7 @@ export function OffersTab({
                                                 <Link
                                                     href={`/shop-manager/offers/${offer.offerId || offer.id}/products`}
                                                     onClick={(e) => e.stopPropagation()}
-                                                    className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-orange-600 hover:border-orange-300 hover:bg-orange-50 transition-all shadow-sm"
+                                                    className="flex items-center justify-center p-1.5 rounded-lg bg-background border border-border text-muted-foreground hover:text-orange-500 hover:border-orange-500/40 hover:bg-orange-500/10 transition-all shadow-sm"
                                                     title="Manage offer products"
                                                     aria-label="Manage offer products"
                                                 >
@@ -233,7 +233,7 @@ export function OffersTab({
                                                                 <button
                                                                     type="button"
                                                                     disabled
-                                                                    className="flex items-center justify-center p-1.5 rounded-lg bg-gray-50 border border-gray-200 text-gray-400 opacity-50 pointer-events-none shadow-sm"
+                                                                    className="flex items-center justify-center p-1.5 rounded-lg bg-muted border border-border text-muted-foreground opacity-50 pointer-events-none shadow-sm"
                                                                     aria-label="Verified offers cannot be edited"
                                                                 >
                                                                     <Pencil className="w-3 h-3" />
@@ -246,9 +246,9 @@ export function OffersTab({
                                                     </Tooltip>
                                                 </TooltipProvider>
                                             ) : (
-                                                <button onClick={() => openEditModal(offer)} className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all shadow-sm" title="Edit offer"><Pencil className="w-3 h-3" /></button>
+                                                <button onClick={() => openEditModal(offer)} className="flex items-center justify-center p-1.5 rounded-lg bg-background border border-border text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/10 transition-all shadow-sm" title="Edit offer"><Pencil className="w-3 h-3" /></button>
                                             )}
-                                            <button onClick={() => setOfferToDelete(offer)} className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-all shadow-sm" title="Delete offer"><Trash2 className="w-3 h-3" /></button>
+                                            <button onClick={() => setOfferToDelete(offer)} className="flex items-center justify-center p-1.5 rounded-lg bg-background border border-border text-muted-foreground hover:text-rose-500 hover:border-rose-500/40 hover:bg-rose-500/10 transition-all shadow-sm" title="Delete offer"><Trash2 className="w-3 h-3" /></button>
                                         </div>
                                     </div>
                                 </div>
@@ -256,7 +256,7 @@ export function OffersTab({
                         );
                     })
                 ) : (
-                    <div className="col-span-full p-6 flex flex-col items-center justify-center bg-gray-50/50 rounded-2xl border-2 border-dashed border-gray-100 text-center">
+                    <div className="col-span-full p-6 flex flex-col items-center justify-center bg-background/50 rounded-2xl border-2 border-dashed border-border text-center">
                         <div className="w-16 h-16 rounded-full bg-primary/5 flex items-center justify-center mb-4">
                             <Tag className="w-8 h-8 text-primary/20" />
                         </div>

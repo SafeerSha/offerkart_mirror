@@ -529,17 +529,17 @@ function ShopProductsContent() {
                     ]}
                 />
 
-                <div className="mb-3 mt-4 p-2 rounded-xl border border-gray-100 bg-white/80 backdrop-blur-sm flex flex-col md:flex-row gap-2.5 md:items-center md:justify-between shadow-sm min-w-0 overflow-hidden">
+                <div className="mb-3 mt-4 p-2 rounded-xl border border-border bg-card/90 backdrop-blur-sm flex flex-col md:flex-row gap-2.5 md:items-center md:justify-between shadow-sm min-w-0 overflow-hidden">
                     <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center flex-1 min-w-0">
                         <div className="flex items-center gap-2 w-full sm:w-auto min-w-0">
-                            <div className="relative flex-1 sm:w-48 md:w-56 sm:flex-none flex items-center bg-gray-50 rounded-lg px-2.5 py-1 focus-within:bg-white focus-within:border-gray-300 transition-all border border-gray-100">
-                                <Search className="w-3.5 h-3.5 text-gray-400 shrink-0 mr-1.5" />
+                            <div className="relative flex-1 sm:w-48 md:w-56 sm:flex-none flex items-center bg-background rounded-lg px-2.5 py-1 focus-within:border-primary/50 transition-all border border-border">
+                                <Search className="w-3.5 h-3.5 text-muted-foreground shrink-0 mr-1.5" />
                                 <input
                                     type="text"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     placeholder="Search products..."
-                                    className="bg-transparent w-full text-xs font-semibold text-gray-700 outline-none placeholder-gray-400 h-6"
+                                    className="bg-transparent w-full text-xs font-semibold text-foreground outline-none placeholder:text-muted-foreground h-6"
                                 />
                                 {searchQuery && (
                                     <button onClick={() => setSearchQuery("")} className="text-gray-400 hover:text-gray-600 text-xs font-bold cursor-pointer border-0 bg-transparent px-1">×</button>
@@ -580,7 +580,7 @@ function ShopProductsContent() {
                             </PremiumButton>
                         </div>
 
-                        <div className="flex bg-gray-50 p-0.5 rounded-lg gap-0.5 self-start sm:self-auto shrink-0 border border-gray-100 max-w-full overflow-x-auto no-scrollbar">
+                        <div className="flex bg-background p-0.5 rounded-lg gap-0.5 self-start sm:self-auto shrink-0 border border-border max-w-full overflow-x-auto no-scrollbar">
                             {(["all", "active", "paused", "drafted", "expired"] as const).map((filter) => (
                                 <button
                                     key={filter}
@@ -588,8 +588,8 @@ function ShopProductsContent() {
                                     className={cn(
                                         "px-3 py-1 text-[9px] font-bold uppercase tracking-wider rounded-md transition-all cursor-pointer border-0 bg-transparent whitespace-nowrap h-6 flex items-center justify-center shrink-0",
                                         statusFilter === filter
-                                            ? "bg-white text-orange-600 shadow-xs font-black border border-gray-100"
-                                            : "text-gray-400 hover:text-gray-700"
+                                            ? "bg-card text-orange-500 shadow-xs font-black border border-border"
+                                            : "text-muted-foreground hover:text-foreground"
                                     )}
                                 >
                                     {filter}
@@ -610,7 +610,7 @@ function ShopProductsContent() {
                                 "rounded-lg h-7 px-3 text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer border shrink-0",
                                 isBulkMode
                                     ? "bg-red-500 text-white border-red-500 shadow-sm shadow-red-500/10"
-                                    : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
+                                    : "bg-card text-foreground border-border hover:bg-secondary"
                             )}
                         >
                             <ListChecks className="w-3.5 h-3.5 shrink-0" />
@@ -631,7 +631,7 @@ function ShopProductsContent() {
                     </div>
                 </div>
 
-                <div className="flex items-center justify-between text-xs font-semibold text-gray-500 mb-1 px-1">
+                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground mb-1 px-1">
                     <span className="flex items-center gap-1.5">
                         <span>Showing</span>
                         <span className="px-1 py-0.5 rounded-md bg-orange-500/10 text-orange-600 font-extrabold text-xs inline-flex items-center justify-center min-w-[24px] min-h-[22px]">
@@ -650,11 +650,11 @@ function ShopProductsContent() {
                 {(isLoadingProducts || isLoadingShops || (isFetchingProducts && allProductsList.length === 0)) && currentPage === 1 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
                         {[1, 2, 3, 4, 5, 6].map((i) => (
-                            <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-white border border-gray-50 animate-pulse shadow-sm">
-                                <div className="w-16 h-16 rounded-lg bg-gray-100 shrink-0" />
+                            <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-card border border-border animate-pulse shadow-sm">
+                                <div className="w-16 h-16 rounded-lg bg-muted shrink-0" />
                                 <div className="min-w-0 flex-1 space-y-2">
-                                    <div className="h-3.5 w-1/3 bg-gray-100 rounded" />
-                                    <div className="h-2.5 w-3/4 bg-gray-100 rounded" />
+                                    <div className="h-3.5 w-1/3 bg-muted rounded" />
+                                    <div className="h-2.5 w-3/4 bg-muted rounded" />
                                 </div>
                             </div>
                         ))}
@@ -758,9 +758,9 @@ function ShopProductsContent() {
                                                     editTitle="Edit"
                                                     deleteTitle="Delete"
                                                 >
-                                                    <div className="group relative flex items-start gap-3 p-3 rounded-xl bg-white border border-gray-100 hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 overflow-hidden shadow-sm">
+                                                    <div className="group relative flex items-start gap-3 p-3 rounded-xl bg-card border border-border hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 overflow-hidden shadow-sm">
                                                         <div
-                                                            className={`group/img relative w-16 h-16 rounded-lg bg-white overflow-hidden shrink-0 border border-gray-100 shadow-sm z-10 transition-all duration-300 ${productImage ? 'cursor-pointer active:scale-95' : ''}`}
+                                                            className={`group/img relative w-16 h-16 rounded-lg bg-background overflow-hidden shrink-0 border border-border shadow-sm z-10 transition-all duration-300 ${productImage ? 'cursor-pointer active:scale-95' : ''}`}
                                                             onClick={(e) => {
                                                                 if (productImage) {
                                                                     e.preventDefault();
@@ -790,7 +790,7 @@ function ShopProductsContent() {
 
                                                         <div className="min-w-0 flex-1 z-10 flex flex-col justify-center gap-1 self-stretch py-0.5">
                                                             <div>
-                                                                <h4 className="font-black text-sm text-gray-900 truncate group-hover:text-primary transition-colors leading-tight">
+                                                                <h4 className="font-black text-sm text-foreground truncate group-hover:text-primary transition-colors leading-tight">
                                                                     {product.name || "Untitled Product"}
                                                                 </h4>
                                                                 <div className="flex items-center gap-1.5 mt-0.5">
@@ -822,8 +822,8 @@ function ShopProductsContent() {
                                                             {(product.validFrom || (product.branchIds && product.branchIds.length > 0)) && (
                                                                 <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
                                                                     {product.validFrom && (
-                                                                        <span className="bg-gray-50 border border-gray-100 text-gray-600 px-2 py-0.5 rounded-md flex items-center gap-1 font-bold text-[9px] uppercase tracking-wide">
-                                                                            <Calendar className="w-3 h-3 text-gray-400 shrink-0" />
+                                                                        <span className="bg-secondary/70 border border-border text-muted-foreground px-2 py-0.5 rounded-md flex items-center gap-1 font-bold text-[9px] uppercase tracking-wide">
+                                                                            <Calendar className="w-3 h-3 text-muted-foreground shrink-0" />
                                                                             <span>
                                                                                 {new Date(product.validFrom).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' })}{product.validTo ? ` - ${new Date(product.validTo).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' })}` : " onwards"}
                                                                             </span>
@@ -850,7 +850,7 @@ function ShopProductsContent() {
                                                             </div>
 
                                                             <div className="flex items-baseline gap-1 my-1">
-                                                                <span className="text-sm font-black text-gray-900 tracking-tighter leading-none">
+                                                                <span className="text-sm font-black text-foreground tracking-tighter leading-none">
                                                                     ₹{product.price}
                                                                 </span>
                                                                 {product.originalPrice && (
@@ -861,8 +861,8 @@ function ShopProductsContent() {
                                                             </div>
 
                                                             <div className="hidden sm:flex flex-row gap-1 items-center">
-                                                                <button onClick={() => handleEditProduct(product)} className="flex items-center justify-center px-2 py-1 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all shadow-sm cursor-pointer" title="Edit product"><Pencil className="w-3 h-3" /></button>
-                                                                <button onClick={() => setProductToDelete(product)} className="flex items-center justify-center px-2 py-1 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-all shadow-sm cursor-pointer" title="Delete product"><Trash2 className="w-3 h-3" /></button>
+                                                                <button onClick={() => handleEditProduct(product)} className="flex items-center justify-center px-2 py-1 rounded-lg bg-background border border-border text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/10 transition-all shadow-sm cursor-pointer" title="Edit product"><Pencil className="w-3 h-3" /></button>
+                                                                <button onClick={() => setProductToDelete(product)} className="flex items-center justify-center px-2 py-1 rounded-lg bg-background border border-border text-muted-foreground hover:text-rose-500 hover:border-rose-500/40 hover:bg-rose-500/10 transition-all shadow-sm cursor-pointer" title="Delete product"><Trash2 className="w-3 h-3" /></button>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -908,11 +908,11 @@ function ShopProductsContent() {
                                 </div>
                             </>
                         ) : (
-                            <div className="p-12 flex flex-col items-center justify-center bg-white border border-gray-100 rounded-3xl text-center shadow-sm max-w-xl mx-auto">
-                                <div className="w-16 h-16 rounded-full bg-primary/5 flex items-center justify-center mb-4">
-                                    <Package className="w-8 h-8 text-primary/20" />
+                            <div className="p-12 flex flex-col items-center justify-center bg-card border border-border rounded-3xl text-center shadow-sm max-w-xl mx-auto">
+                                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                                    <Package className="w-8 h-8 text-primary/40" />
                                 </div>
-                                <p className="text-lg font-black text-gray-900">
+                                <p className="text-lg font-black text-foreground">
                                     {searchQuery ? (
                                         "No matching products"
                                     ) : statusFilter === "active" ? (
@@ -927,7 +927,7 @@ function ShopProductsContent() {
                                         "No products found"
                                     )}
                                 </p>
-                                <p className="text-xs text-gray-500 max-w-xs mt-1 mb-6">
+                                <p className="text-xs text-muted-foreground max-w-xs mt-1 mb-6">
                                     {searchQuery ? (
                                         "Try adjusting your search terms or filters to find your product."
                                     ) : statusFilter === "active" ? (

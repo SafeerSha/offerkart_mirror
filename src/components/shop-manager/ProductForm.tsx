@@ -422,11 +422,11 @@ export const ProductForm = ({
 
                 {/* Form fields */}
                 <form onSubmit={handleFormSubmit} className="lg:col-span-2 space-y-3">
-                    <div className="bg-white border border-gray-100 rounded-3xl p-6 sm:p-8 shadow-xl shadow-gray-100/50 space-y-6">
+                    <div className="bg-card border border-border rounded-3xl p-6 sm:p-8 shadow-xl shadow-black/5 space-y-6">
 
                         {/* Inline Image Uploader zone */}
                         <div className="space-y-2">
-                            <label className="text-sm font-bold text-gray-700 block pl-1">
+                            <label className="text-sm font-bold text-foreground block pl-1">
                                 Product Image <span className="text-red-500">*</span>
                             </label>                            <div
                                 onDragOver={handleDragOver}
@@ -434,10 +434,10 @@ export const ProductForm = ({
                                 onDrop={handleDrop}
                                 onClick={() => fileInputRef.current?.click()}
                                 className={`relative w-full rounded-2xl border-2 border-dashed transition-all duration-300 overflow-hidden flex flex-col items-center justify-center min-h-[220px] cursor-pointer ${image
-                                    ? "border-transparent bg-gray-55 hover:opacity-90"
+                                    ? "border-transparent bg-muted/50 hover:opacity-90"
                                     : isDragging
-                                        ? "border-orange-500 bg-orange-50/30"
-                                        : "border-gray-200 bg-gray-50/30 hover:border-orange-400/50 hover:bg-orange-50/10"
+                                        ? "border-orange-500 bg-orange-500/10"
+                                        : "border-border bg-background/50 hover:border-orange-500/50 hover:bg-orange-500/5"
                                     }`}
                             >
                                 {isUploadingImage ? (
@@ -487,10 +487,10 @@ export const ProductForm = ({
                                             <UploadCloud className="w-6 h-6" />
                                         </div>
                                         <div className="space-y-1">
-                                            <p className="font-bold text-sm text-gray-800">
+                                            <p className="font-bold text-sm text-foreground">
                                                 Drag & drop your product image here, or <span className="text-orange-500 hover:underline">browse</span>
                                             </p>
-                                            <p className="text-xs text-gray-400">
+                                            <p className="text-xs text-muted-foreground">
                                                 Supports PNG, JPG, JPEG (Max 5MB)
                                             </p>
                                         </div>
@@ -520,7 +520,7 @@ export const ProductForm = ({
                         {/* Category Dropdowns */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-1.5">
-                                <label className="text-sm font-bold text-gray-700 pl-1 block">Main Category *</label>
+                                <label className="text-sm font-bold text-foreground pl-1 block">Main Category *</label>
                                 <SearchableSelect
                                     options={mainCategories}
                                     value={category}
@@ -536,7 +536,7 @@ export const ProductForm = ({
                             </div>
 
                             <div className="space-y-1.5">
-                                <label className="text-sm font-bold text-gray-700 pl-1 block">Sub Category *</label>
+                                <label className="text-sm font-bold text-foreground pl-1 block">Sub Category *</label>
                                 <SearchableSelect
                                     options={dynamicSubcategories.map((sub: any) => sub.name)}
                                     value={subcategory}
@@ -593,7 +593,7 @@ export const ProductForm = ({
 
                         {/* Branches Select */}
                         <div className="space-y-1.5">
-                            <label className="text-sm font-bold text-gray-700 pl-1 block">Applicable Branches *</label>
+                            <label className="text-sm font-bold text-foreground pl-1 block">Applicable Branches *</label>
                             <MultiSearchableSelect
                                 options={branchOptions}
                                 selectedValues={selectedBranchIds}
@@ -644,9 +644,9 @@ export const ProductForm = ({
 
                         {/* Description */}
                         <div className="space-y-1.5">
-                            <label className="text-sm font-bold text-gray-700 pl-1 block">Product Description</label>
+                            <label className="text-sm font-bold text-foreground pl-1 block">Product Description</label>
                             <textarea
-                                className="w-full px-4 py-3 bg-white border border-gray-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-50/50 focus:outline-none transition-all rounded-xl text-sm min-h-[110px]"
+                                className="w-full px-4 py-3 bg-background border border-border text-foreground placeholder:text-muted-foreground focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none transition-all rounded-xl text-sm min-h-[110px]"
                                 placeholder="Describe product details, sizes, colors, material, features..."
                                 value={productDescription}
                                 onChange={(e) => { setProductDescription(e.target.value); setIsDirty(true); }}
@@ -654,14 +654,14 @@ export const ProductForm = ({
                         </div>
 
                         {/* Status Select */}
-                        <div className="flex items-center justify-between py-4 border-t border-gray-100 flex-wrap gap-4">
+                        <div className="flex items-center justify-between py-4 border-t border-border flex-wrap gap-4">
                             <div className="flex flex-col">
-                                <label className="text-sm font-bold text-gray-800 block">Product Status</label>
-                                <span className="text-xs text-gray-400">Specify whether this product is active in shop catalog</span>
+                                <label className="text-sm font-bold text-foreground block">Product Status</label>
+                                <span className="text-xs text-muted-foreground">Specify whether this product is active in shop catalog</span>
                             </div>
 
                             <div className="flex items-center gap-3">
-                                <div className="flex items-center h-8 bg-gray-50 px-2 rounded-xl">
+                                <div className="flex items-center h-8 bg-secondary px-2 rounded-xl">
                                     <StatusToggleButton
                                         status={status === "active" ? "active" : "paused"}
                                         onChange={(s) => { setStatus(s === "active" ? "active" : "inactive"); setIsDirty(true); }}
@@ -676,7 +676,7 @@ export const ProductForm = ({
                     </div>
 
                     {/* Footer Actions */}
-                    <div className="flex justify-end items-center gap-2 bg-white border border-gray-100 rounded-2xl p-4 shadow-sm">
+                    <div className="flex justify-end items-center gap-2 bg-card border border-border rounded-2xl p-4 shadow-sm">
                         <PremiumButton
                             type="button"
                             variant="outline"
@@ -700,16 +700,16 @@ export const ProductForm = ({
 
                 {/* Sticky Right Preview column */}
                 <div className="hidden lg:block lg:col-span-1 space-y-6 lg:sticky lg:top-32">
-                    <div className="bg-white border border-gray-100 rounded-3xl p-6 shadow-xl shadow-gray-100/50 space-y-5">
+                    <div className="bg-card border border-border rounded-3xl p-6 shadow-xl shadow-black/5 space-y-5">
                         <div>
-                            <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider mb-1">
+                            <h3 className="text-sm font-bold text-foreground uppercase tracking-wider mb-1">
                                 Live card Preview
                             </h3>
                         </div>
 
                         {/* Consumer Card Mock Container */}
-                        <div className="border border-gray-50 rounded-2xl p-4 bg-gray-50/50 flex justify-center">
-                            <div className="w-[230px] shadow-lg rounded-2xl bg-white overflow-hidden shrink-0">
+                        <div className="border border-border rounded-2xl p-4 bg-background/60 flex justify-center">
+                            <div className="w-[230px] shadow-lg rounded-2xl bg-card overflow-hidden shrink-0">
                                 <ProductCard
                                     id={0}
                                     name={name || "Premium Wireless Headphones"}
@@ -726,12 +726,12 @@ export const ProductForm = ({
                         </div>
 
                         {/* Real-time Summary Card details */}
-                        <div className="border-t border-gray-100 pt-4 space-y-3">
-                            <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest pl-1">
+                        <div className="border-t border-border pt-4 space-y-3">
+                            <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-widest pl-1">
                                 Summary details
                             </h4>
 
-                            <div className="grid grid-cols-3 text-xs gap-y-2.5">
+                            <div className="grid grid-cols-3 text-xs gap-y-2.5 text-foreground">
                                 <div className="text-gray-450 font-medium">Status:</div>
                                 <div className="col-span-2 font-bold flex items-center gap-1.5">
                                     <div className={`w-1.5 h-1.5 rounded-full ${status === 'active' ? 'bg-emerald-500 animate-pulse' : 'bg-gray-300'}`} />

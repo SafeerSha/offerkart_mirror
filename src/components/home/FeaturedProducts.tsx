@@ -94,12 +94,12 @@ const FeaturedProducts = ({ products, disableLocationFetch = false }: FeaturedPr
 
     if ((radius === null && isLoading && hasLocation) || (radius !== null && searching && sortedProducts.length === 0)) {
         return (
-            <section className="py-8 md:py-12 relative bg-slate-50/50">
+            <section className="py-8 md:py-12 relative bg-background">
                 <div className="px-2.5 sm:px-4 md:px-6">
-                    <div className="h-8 w-48 bg-slate-200 rounded animate-pulse mb-6" />
+                    <div className="h-8 w-48 bg-muted rounded animate-pulse mb-6" />
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
                         {Array.from({ length: 6 }).map((_, i) => (
-                            <div key={i} className="h-64 bg-slate-200 rounded-2xl animate-pulse" />
+                            <div key={i} className="h-64 bg-muted rounded-2xl animate-pulse" />
                         ))}
                     </div>
                 </div>
@@ -108,7 +108,7 @@ const FeaturedProducts = ({ products, disableLocationFetch = false }: FeaturedPr
     }
 
     return (
-        <section className="py-8 md:py-12 relative bg-slate-50/50">
+        <section className="py-8 md:py-12 relative bg-background">
             {/* Background elements */}
             <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-orange-500/5 rounded-full blur-[100px] -translate-y-1/2 pointer-events-none" />
 
@@ -133,7 +133,7 @@ const FeaturedProducts = ({ products, disableLocationFetch = false }: FeaturedPr
                         variant="outline"
                         data-loader-text="Loading products catalog..."
                         onClick={() => router.push("/products")}
-                        className="rounded-2xl px-6 h-12 bg-white hover:bg-orange-50 border-orange-500/30 hover:border-orange-500 text-slate-800 hover:text-orange-600 transition-all font-semibold flex items-center shrink-0 self-start md:self-end"
+                        className="rounded-2xl px-6 h-12 bg-card hover:bg-orange-500/10 border-orange-500/30 hover:border-orange-500 text-foreground hover:text-orange-500 transition-all font-semibold flex items-center shrink-0 self-start md:self-end"
                         rightIcon={ArrowRight}
                     >
                         Explore All Products
@@ -143,12 +143,12 @@ const FeaturedProducts = ({ products, disableLocationFetch = false }: FeaturedPr
                 {radius !== null && (nearbyQuery.error || !locationReady || sortedProducts.length === 0) ? (
                     <DistanceListingFeedback subject="products" error={Boolean(nearbyQuery.error)} onRetry={() => { void nearbyQuery.refetch(); }} />
                 ) : sortedProducts.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-20 bg-white rounded-3xl border border-dashed border-orange-500/20 animate-in fade-in duration-300">
+                    <div className="flex flex-col items-center justify-center py-20 bg-card rounded-3xl border border-dashed border-orange-500/20 animate-in fade-in duration-300">
                         <div className="w-16 h-16 bg-orange-500/10 rounded-full flex items-center justify-center mb-4">
                             <Search className="w-8 h-8 text-orange-400" />
                         </div>
-                        <h3 className="text-xl font-bold text-gray-900 mb-2">No products found</h3>
-                        <p className="text-gray-500">Try to change your location preferences</p>
+                        <h3 className="text-xl font-bold text-foreground mb-2">No products found</h3>
+                        <p className="text-muted-foreground">Try to change your location preferences</p>
                     </div>
                 ) : (
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-1 md:gap-2">

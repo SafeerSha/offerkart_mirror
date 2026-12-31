@@ -46,7 +46,7 @@ import {
 const BranchMapPreview = dynamic(() => import("@/components/shared/BranchMapPreview"), {
     ssr: false,
     loading: () => (
-        <div className="h-48 sm:h-52 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center text-xs text-gray-400 animate-pulse">
+        <div className="h-48 sm:h-52 rounded-2xl bg-muted border border-border flex items-center justify-center text-xs text-muted-foreground animate-pulse">
             Loading map...
         </div>
     ),
@@ -74,14 +74,14 @@ function BranchPreviewCard({
             {/* Banner gradient header */}
             <div className="p-5 bg-gradient-to-r from-orange-500/10 via-amber-500/5 to-transparent relative border-b border-primary/5 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-white border border-primary/15 flex items-center justify-center shadow-sm shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-card border border-primary/20 flex items-center justify-center shadow-sm shrink-0">
                         <GitBranch className="w-5 h-5 text-primary" />
                     </div>
                     <div className="min-w-0">
-                        <h3 className="font-black text-lg text-gray-900 leading-tight truncate">
+                        <h3 className="font-black text-lg text-foreground leading-tight truncate">
                             {selectedBranch.branch_name}
                         </h3>
-                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mt-0.5">
+                        <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider mt-0.5">
                             Branch details & actions
                         </p>
                     </div>
@@ -124,26 +124,26 @@ function BranchPreviewCard({
                     <SectionTitle className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Information</SectionTitle>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div className="flex items-start gap-2.5 bg-gray-50/60 p-3 rounded-xl border border-gray-100/80">
-                            <div className="w-7 h-7 rounded-lg bg-white border border-gray-100 flex items-center justify-center text-gray-500 shrink-0 shadow-xs">
+                        <div className="flex items-start gap-2.5 bg-background/60 p-3 rounded-xl border border-border">
+                            <div className="w-7 h-7 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground shrink-0 shadow-xs">
                                 <MapPin className="w-3.5 h-3.5 text-primary" />
                             </div>
                             <div className="min-w-0 flex-1">
-                                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide leading-none mb-1">Full Location</p>
-                                <p className="text-xs font-semibold text-gray-700 leading-snug break-words">
+                                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wide leading-none mb-1">Full Location</p>
+                                <p className="text-xs font-semibold text-foreground leading-snug break-words">
                                     {[selectedBranch.address, selectedBranch.city, selectedBranch.district, selectedBranch.state, selectedBranch.pincode].filter(Boolean).join(", ") || "No address provided"}
                                 </p>
                             </div>
                         </div>
 
                         {selectedBranch.phone && (
-                            <div className="flex items-start gap-2.5 bg-gray-50/60 p-3 rounded-xl border border-gray-100/80">
-                                <div className="w-7 h-7 rounded-lg bg-white border border-gray-100 flex items-center justify-center text-gray-500 shrink-0 shadow-xs">
+                            <div className="flex items-start gap-2.5 bg-background/60 p-3 rounded-xl border border-border">
+                                <div className="w-7 h-7 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground shrink-0 shadow-xs">
                                     <Phone className="w-3.5 h-3.5 text-primary" />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide leading-none mb-1">Contact Phone</p>
-                                    <p className="text-xs font-bold text-gray-700">
+                                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wide leading-none mb-1">Contact Phone</p>
+                                    <p className="text-xs font-bold text-foreground">
                                         {selectedBranch.phone}
                                     </p>
                                 </div>
@@ -151,13 +151,13 @@ function BranchPreviewCard({
                         )}
 
                         {selectedBranch.email && (
-                            <div className="flex items-start gap-2.5 bg-gray-50/60 p-3 rounded-xl border border-gray-100/80">
-                                <div className="w-7 h-7 rounded-lg bg-white border border-gray-100 flex items-center justify-center text-gray-500 shrink-0 shadow-xs">
+                            <div className="flex items-start gap-2.5 bg-background/60 p-3 rounded-xl border border-border">
+                                <div className="w-7 h-7 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground shrink-0 shadow-xs">
                                     <Mail className="w-3.5 h-3.5 text-primary" />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide leading-none mb-1">Email Address</p>
-                                    <p className="text-xs font-bold text-gray-700 truncate">
+                                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wide leading-none mb-1">Email Address</p>
+                                    <p className="text-xs font-bold text-foreground truncate">
                                         {selectedBranch.email}
                                     </p>
                                 </div>
@@ -169,14 +169,14 @@ function BranchPreviewCard({
                     {showActionsInCard && (
                         <div className="flex items-center gap-3 pt-2">
                             <Link href={`/shop-manager/${shopId}/add-branch?branchId=${selectedBranch.id}`} className="flex-1">
-                                <PremiumButton variant="outline" className="w-full rounded-xl py-2.5 border-gray-200 hover:border-primary/30 bg-primary/5 hover:bg-primary/10 text-primary gap-1.5 shadow-none text-xs font-bold uppercase tracking-wider">
+                                <PremiumButton variant="outline" className="w-full rounded-xl py-2.5 border-border hover:border-primary/40 bg-primary/10 hover:bg-primary/20 text-primary gap-1.5 shadow-none text-xs font-bold uppercase tracking-wider">
                                     <Pencil className="w-3.5 h-3.5" />
                                     Edit Location
                                 </PremiumButton>
                             </Link>
                             <PremiumButton
                                 variant="outline"
-                                className="flex-1 rounded-xl py-2.5 border-rose-100 hover:border-rose-200 bg-rose-50/20 hover:bg-rose-50 text-rose-600 gap-1.5 shadow-none text-xs font-bold uppercase tracking-wider"
+                                className="flex-1 rounded-xl py-2.5 border-rose-500/20 hover:border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 gap-1.5 shadow-none text-xs font-bold uppercase tracking-wider"
                                 onClick={() => onDeleteClick(selectedBranch)}
                                 disabled={deletingId === selectedBranch.id}
                             >
@@ -192,8 +192,8 @@ function BranchPreviewCard({
                 </div>
 
                 {/* Actual Map Canvas */}
-                <div className="space-y-2.5 pt-1 border-t border-gray-100">
-                    <SectionTitle className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Map View</SectionTitle>
+                <div className="space-y-2.5 pt-1 border-t border-border">
+                    <SectionTitle className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest">Map View</SectionTitle>
                     <BranchMapPreview
                         latitude={selectedBranch.latitude}
                         longitude={selectedBranch.longitude}
@@ -364,11 +364,11 @@ export default function BranchListPage({ shopId }: BranchListPageProps) {
                 />
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-3">
                     <div>
-                        <Heading className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900">
+                        <Heading className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
                             Branches
                         </Heading>
-                        <Text className="text-xs sm:text-sm text-gray-500 font-medium mt-1">
-                            Manage branches for <span className="text-gray-900 font-bold">{shopName}</span>
+                        <Text className="text-xs sm:text-sm text-muted-foreground font-medium mt-1">
+                            Manage branches for <span className="text-foreground font-bold">{shopName}</span>
                         </Text>
                     </div>
                     <PremiumButton asChild className="rounded-2xl shadow-lg shadow-primary/20 shrink-0">
@@ -421,8 +421,8 @@ export default function BranchListPage({ shopId }: BranchListPageProps) {
                                         className={cn(
                                             "group p-4 rounded-2xl cursor-pointer border-2 transition-all duration-200 relative overflow-hidden shadow-xs",
                                             isSelected
-                                                ? "bg-orange-50/30 border-orange-500 shadow-md shadow-orange-500/10 ring-4 ring-orange-500/15"
-                                                : "bg-white border-gray-100/90 hover:border-orange-200 hover:bg-orange-50/10 hover:shadow-sm"
+                                                ? "bg-orange-500/10 border-orange-500 shadow-md shadow-orange-500/10 ring-4 ring-orange-500/15"
+                                                : "bg-card border-border hover:border-orange-500/40 hover:bg-orange-500/5 hover:shadow-sm"
                                         )}
                                     >
                                         <div className="flex items-center gap-3.5">
@@ -430,15 +430,15 @@ export default function BranchListPage({ shopId }: BranchListPageProps) {
                                                 "w-10 h-10 rounded-xl flex items-center justify-center border transition-all duration-200 shrink-0",
                                                 isSelected
                                                     ? "bg-orange-500 text-white border-orange-500 shadow-sm shadow-orange-500/30"
-                                                    : "bg-gray-50 border-gray-200 text-gray-500 group-hover:bg-white group-hover:text-orange-500 group-hover:border-orange-200"
+                                                    : "bg-background border-border text-muted-foreground group-hover:bg-card group-hover:text-orange-500 group-hover:border-orange-500/30"
                                             )}>
-                                                <GitBranch className={cn("w-5 h-5", isSelected ? "text-white" : "text-gray-500 group-hover:text-orange-500")} />
+                                                <GitBranch className={cn("w-5 h-5", isSelected ? "text-white" : "text-muted-foreground group-hover:text-orange-500")} />
                                             </div>
                                             <div className="min-w-0 flex-1">
                                                 <div className="flex items-center justify-between gap-2">
                                                     <h4 className={cn(
                                                         "font-bold text-sm truncate leading-tight transition-colors",
-                                                        isSelected ? "text-orange-950" : "text-gray-900 group-hover:text-orange-600"
+                                                        isSelected ? "text-orange-600 dark:text-orange-400" : "text-foreground group-hover:text-orange-500"
                                                     )}>
                                                         {branch.branch_name}
                                                     </h4>
@@ -477,12 +477,12 @@ export default function BranchListPage({ shopId }: BranchListPageProps) {
                     </div>
                 </div>
             ) : (
-                <div className="py-16 flex flex-col items-center justify-center text-center bg-white border border-gray-100 rounded-3xl shadow-sm max-w-xl mx-auto">
-                    <div className="w-16 h-16 rounded-2xl bg-primary/5 flex items-center justify-center mb-6 border border-primary/10">
-                        <GitBranch className="w-8 h-8 text-primary/30" />
+                <div className="py-16 flex flex-col items-center justify-center text-center bg-card border border-border rounded-3xl shadow-sm max-w-xl mx-auto">
+                    <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 border border-primary/20">
+                        <GitBranch className="w-8 h-8 text-primary/40" />
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-2">No branches yet</h3>
-                    <p className="text-sm text-gray-500 mb-6 max-w-sm">
+                    <h3 className="text-lg font-bold text-foreground mb-2">No branches yet</h3>
+                    <p className="text-sm text-muted-foreground mb-6 max-w-sm">
                         Create your first branch to start managing multiple locations for this shop.
                     </p>
                     <PremiumButton asChild className="rounded-xl shadow-lg shadow-primary/20">
@@ -497,7 +497,7 @@ export default function BranchListPage({ shopId }: BranchListPageProps) {
             {/* Mobile Slide-Out Preview Modal (Drawer) - strictly hidden on desktop (lg:hidden) */}
             <div className="lg:hidden">
                 <Sheet open={isMobilePreviewOpen} onOpenChange={setIsMobilePreviewOpen}>
-                    <SheetContent side="right" className="w-full sm:max-w-md p-0 flex flex-col h-full bg-white border-l border-gray-100 z-50 [&>button]:hidden">
+                    <SheetContent side="right" className="w-full sm:max-w-md p-0 flex flex-col h-full bg-card border-l border-border z-50 [&>button]:hidden">
                         <SheetHeader className="sr-only">
                             <SheetTitle>Branch Details</SheetTitle>
                             <SheetDescription>Preview and actions for {selectedBranch?.branch_name}</SheetDescription>

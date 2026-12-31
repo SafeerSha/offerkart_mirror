@@ -356,12 +356,12 @@ function DashboardContent() {
 
     if (sessionStatus === "unauthenticated") {
         return (
-            <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50/50 p-4">
+            <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
                 <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 border border-primary/20">
                     <Loader2 className="w-8 h-8 text-primary animate-spin" />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-1">Redirecting</h3>
-                <p className="text-sm text-gray-500">You are logged out. Redirecting to login page...</p>
+                <h3 className="text-lg font-bold text-foreground mb-1">Redirecting</h3>
+                <p className="text-sm text-muted-foreground">You are logged out. Redirecting to login page...</p>
             </div>
         );
     }
@@ -445,8 +445,8 @@ function DashboardContent() {
                     <div className="mb-2 sm:mb-5">
                         <div className="md:hidden">
                             <div className="flex items-center justify-between mb-3">
-                                <h3 className="text-sm font-semibold text-gray-700">Quick Stats</h3>
-                                <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                                <h3 className="text-sm font-semibold text-foreground/80">Quick Stats</h3>
+                                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                                     <span>Swipe to view</span>
                                     <ChevronRight className="w-3.5 h-3.5 animate-pulse" />
                                 </div>
@@ -466,10 +466,10 @@ function DashboardContent() {
                                                     </h3>
                                                 </div>
                                                 <div className="flex items-baseline gap-2">
-                                                    <div className={cn("text-xl font-black text-gray-900 tracking-tight")}>
+                                                    <div className={cn("text-xl font-black text-foreground tracking-tight")}>
                                                         {isLoadingOffers ? 0 : publishedOffers.filter((o: any) => o.status === 'active').length}
                                                     </div>
-                                                    <span className="text-[10px] text-gray-400 font-medium truncate">
+                                                    <span className="text-[10px] text-muted-foreground font-medium truncate">
                                                         / {isLoadingOffers ? 0 : publishedOffers.filter((o: any) => o.status !== 'active').length} paused
                                                     </span>
                                                 </div>
@@ -488,10 +488,10 @@ function DashboardContent() {
                                                     <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest truncate">Products</h3>
                                                 </div>
                                                 <div className="flex items-baseline gap-2">
-                                                    <div className={cn("text-xl font-black text-gray-900 tracking-tight")}>
+                                                    <div className={cn("text-xl font-black text-foreground tracking-tight")}>
                                                         {isLoadingProducts ? 0 : products.filter((p: any) => p.status === 'active').length}
                                                     </div>
-                                                    <span className="text-[10px] text-gray-400 font-medium truncate">
+                                                    <span className="text-[10px] text-muted-foreground font-medium truncate">
                                                         / {isLoadingProducts ? 0 : products.filter((p: any) => p.status !== 'active').length} paused
                                                     </span>
                                                 </div>
@@ -519,10 +519,10 @@ function DashboardContent() {
                                             </h3>
                                         </div>
                                         <div className="flex items-baseline gap-2">
-                                            <div className={cn("text-2xl font-black text-gray-900 tracking-tighter")}>
+                                            <div className={cn("text-2xl font-black text-foreground tracking-tighter")}>
                                                 {isLoadingOffers ? 0 : publishedOffers.filter((o: any) => o.status === 'active').length}
                                             </div>
-                                            <span className="text-[11px] text-gray-400 font-medium truncate mt-1">
+                                            <span className="text-[11px] text-muted-foreground font-medium truncate mt-1">
                                                 / {isLoadingOffers ? 0 : publishedOffers.filter((o: any) => o.status !== 'active').length} paused
                                             </span>
                                         </div>
@@ -539,10 +539,10 @@ function DashboardContent() {
                                             <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest truncate">Products</h3>
                                         </div>
                                         <div className="flex items-baseline gap-2">
-                                            <div className={cn("text-2xl font-black text-gray-900 tracking-tighter")}>
+                                            <div className={cn("text-2xl font-black text-foreground tracking-tighter")}>
                                                 {isLoadingProducts ? 0 : products.filter((p: any) => p.status === 'active').length}
                                             </div>
-                                            <span className="text-[11px] text-gray-400 font-medium truncate mt-1">
+                                            <span className="text-[11px] text-muted-foreground font-medium truncate mt-1">
                                                 / {isLoadingProducts ? 0 : products.filter((p: any) => p.status !== 'active').length} paused
                                             </span>
                                         </div>
@@ -562,9 +562,9 @@ function DashboardContent() {
                             {/* Shop Profile Spotlight */}
                             {isLoadingShops && (
                                 <PremiumCard variant="glass" padding="none" className="overflow-hidden">
-                                    <div className="h-16 bg-gray-100/50 animate-pulse" />
+                                    <div className="h-16 bg-muted/50 animate-pulse" />
                                     <div className="px-5 pb-5 -mt-8 relative z-10 flex flex-col items-center">
-                                        <Skeleton className="w-16 h-16 rounded-2xl bg-white shadow-lg shadow-black/5" />
+                                        <Skeleton className="w-16 h-16 rounded-2xl bg-card shadow-lg shadow-black/5" />
                                         <Skeleton className="h-6 w-40 mt-3 rounded-lg" />
                                         <Skeleton className="h-4 w-24 mt-2 rounded-lg" />
                                         <div className="grid grid-cols-2 gap-4 w-full mt-4 py-2.5 border-y border-primary/5">
@@ -598,7 +598,7 @@ function DashboardContent() {
                                     <div className="px-5 pb-5 -mt-8 relative z-10">
                                         <div className="flex flex-col items-center text-center">
                                             <div
-                                                className="w-16 h-16 rounded-2xl bg-white p-1 shadow-xl shadow-black/5 ring-4 ring-white relative group/logo cursor-pointer"
+                                                className="w-16 h-16 rounded-2xl bg-card p-1 shadow-xl shadow-black/5 ring-4 ring-card relative group/logo cursor-pointer"
                                                 onClick={() => shops[0].logo_url && setPreviewLogo({ src: shops[0].logo_url, name: shops[0].shop_name })}
                                             >
                                                 <div className="w-full h-full rounded-xl bg-primary/5 flex items-center justify-center overflow-hidden relative">
@@ -619,26 +619,26 @@ function DashboardContent() {
                                             </div>
                                             <div className="mt-3 w-full">
                                                 <div className="flex items-center justify-center gap-2 mb-0.5">
-                                                    <h3 className="text-lg font-black text-gray-900 tracking-tight">{shops[0].shop_name}</h3>
-                                                    <div className={cn("w-1.5 h-1.5 rounded-full", isShopActive ? "bg-green-500 animate-pulse" : "bg-gray-300")} />
+                                                    <h3 className="text-lg font-black text-foreground tracking-tight">{shops[0].shop_name}</h3>
+                                                    <div className={cn("w-1.5 h-1.5 rounded-full", isShopActive ? "bg-green-500 animate-pulse" : "bg-muted-foreground/40")} />
                                                 </div>
-                                                <div className="flex items-center justify-center gap-1 text-[12px] text-gray-500 font-medium">
+                                                <div className="flex items-center justify-center gap-1 text-[12px] text-muted-foreground font-medium">
                                                     <MapPin className="w-3 h-3 text-primary/60" />
                                                     {shops[0].city}
                                                 </div>
                                             </div>
-                                            <div className="grid grid-cols-3 gap-2 w-full mt-4 py-2.5 border-y border-primary/5">
+                                            <div className="grid grid-cols-3 gap-2 w-full mt-4 py-2.5 border-y border-border">
                                                 <div className="text-center">
-                                                    <div className="text-xs font-bold text-gray-900">{publishedOffers.length}</div>
-                                                    <div className="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Offers</div>
+                                                    <div className="text-xs font-bold text-foreground">{publishedOffers.length}</div>
+                                                    <div className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Offers</div>
                                                 </div>
-                                                <div className="text-center border-x border-primary/5">
-                                                    <div className="text-xs font-bold text-gray-900">{branches.length}</div>
-                                                    <div className="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Branches</div>
+                                                <div className="text-center border-x border-border">
+                                                    <div className="text-xs font-bold text-foreground">{branches.length}</div>
+                                                    <div className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Branches</div>
                                                 </div>
                                                 <div className="text-center">
-                                                    <div className="text-xs font-bold text-gray-900">{products.length}</div>
-                                                    <div className="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Products</div>
+                                                    <div className="text-xs font-bold text-foreground">{products.length}</div>
+                                                    <div className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Products</div>
                                                 </div>
                                             </div>
                                             <div className="grid grid-cols-2 gap-2 w-full mt-4">
@@ -660,7 +660,7 @@ function DashboardContent() {
                                                 variant="outline"
                                                 glow={false}
                                                 size="sm"
-                                                className="w-full rounded-xl py-3.5 mt-2 border-rose-100 hover:border-rose-200 bg-rose-50/30 hover:bg-rose-50 text-rose-600 gap-1.5 transition-all duration-300 shadow-none cursor-pointer"
+                                                className="w-full rounded-xl py-3.5 mt-2 border-rose-500/20 hover:border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 gap-1.5 transition-all duration-300 shadow-none cursor-pointer"
                                             >
                                                 <LogOut className="w-3.5 h-3.5" />
                                                 <span className="text-[10px] font-bold uppercase tracking-wider">Logout</span>
@@ -965,7 +965,7 @@ function StatCard({ icon: Icon, label, value, trend, isLoading }: { icon: any, l
                         <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-widest truncate">{label}</h3>
                     </div>
                     <div className="flex items-end justify-between gap-2">
-                        <div className={cn("text-2xl font-black text-gray-900 tracking-tighter leading-none shrink-0")}>
+                        <div className={cn("text-2xl font-black text-foreground tracking-tighter leading-none shrink-0")}>
                             {displayValue}
                         </div>
                         <div className="text-[9px] font-black text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded-lg whitespace-nowrap mb-0.5">
@@ -998,13 +998,13 @@ function ViewsCard({ analytics, isLoading }: { analytics: any, isLoading?: boole
                         <div className="flex items-end gap-3.5 sm:gap-5">
                             <div className="flex items-end gap-1.5 sm:gap-2" title="Offers viewed">
                                 <Tag className="w-4 h-4 sm:hidden text-primary/70 shrink-0" />
-                                <span className="flex items-end text-xl sm:text-[24px] font-black text-gray-900 tracking-tighter leading-none">{isLoading ? 0 : offerViews}</span>
-                                <span className="hidden sm:inline text-[11px] font-semibold text-gray-500">Offers Clicked</span>
+                                <span className="flex items-end text-xl sm:text-[24px] font-black text-foreground tracking-tighter leading-none">{isLoading ? 0 : offerViews}</span>
+                                <span className="hidden sm:inline text-[11px] font-semibold text-muted-foreground">Offers Clicked</span>
                             </div>
                             <div className="flex items-end sm:items-end gap-1.5 sm:gap-2" title="Products viewed">
                                 <ShoppingBag className="w-4 h-4 sm:hidden text-primary/70 shrink-0" />
-                                <span className="flex items-end text-xl sm:text-[24px] font-black text-gray-900 tracking-tighter leading-none">{isLoading ? 0 : productViews}</span>
-                                <span className="hidden sm:inline text-[11px] font-semibold text-gray-500">Products Clicked</span>
+                                <span className="flex items-end text-xl sm:text-[24px] font-black text-foreground tracking-tighter leading-none">{isLoading ? 0 : productViews}</span>
+                                <span className="hidden sm:inline text-[11px] font-semibold text-muted-foreground">Products Clicked</span>
                             </div>
                         </div>
                     </div>
@@ -1018,11 +1018,11 @@ function ActionButton({ icon: Icon, label, href, className, variant = "default",
     const isGrid = variant === "grid";
     const content = (
         <>
-            <div className={cn("p-2 rounded-lg transition-all duration-300", isGrid ? "bg-orange-100/50 text-orange-600 group-hover:bg-primary group-hover:text-white" : "bg-primary/10 text-primary group-hover:scale-110")}><Icon className={cn(isGrid ? "w-4 h-4" : "w-5 h-5", className && "text-inherit")} /></div>
-            <span className={cn("font-bold transition-colors", isGrid ? "text-[11px] sm:text-xs text-gray-500 group-hover:text-primary mt-1" : "font-medium")}>{label}</span>
+            <div className={cn("p-2 rounded-lg transition-all duration-300", isGrid ? "bg-orange-500/15 text-orange-500 group-hover:bg-primary group-hover:text-white" : "bg-primary/10 text-primary group-hover:scale-110")}><Icon className={cn(isGrid ? "w-4 h-4" : "w-5 h-5", className && "text-inherit")} /></div>
+            <span className={cn("font-bold transition-colors", isGrid ? "text-[11px] sm:text-xs text-muted-foreground group-hover:text-primary mt-1" : "font-medium")}>{label}</span>
         </>
     );
-    const baseStyles = cn("flex transition-all duration-300 w-full text-left group", isGrid ? "flex-col items-center justify-center p-4 rounded-2xl bg-gray-50/50 border border-gray-100 hover:border-primary/20 hover:bg-white hover:shadow-lg hover:shadow-primary/5" : "items-center gap-3 p-4 rounded-xl bg-background/40 border border-primary/5 hover:border-primary/30 hover:bg-primary/5", className);
+    const baseStyles = cn("flex transition-all duration-300 w-full text-left group", isGrid ? "flex-col items-center justify-center p-4 rounded-2xl bg-background/60 border border-border hover:border-primary/30 hover:bg-secondary/70 hover:shadow-lg hover:shadow-primary/5" : "items-center gap-3 p-4 rounded-xl bg-background/40 border border-primary/5 hover:border-primary/30 hover:bg-primary/5", className);
     if (href) return <Link href={href} className={baseStyles}>{content}</Link>;
     return <button onClick={onClick} className={baseStyles}>{content}</button>;
 }

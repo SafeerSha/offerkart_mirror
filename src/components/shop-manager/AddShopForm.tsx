@@ -579,54 +579,54 @@ export default function AddShopForm() {
                 {/* Form Cards Skeleton */}
                 <div className="space-y-6">
                     {/* Basic Info Card */}
-                    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-                        <div className="px-8 py-6 border-b border-gray-100">
+                    <div className="bg-card rounded-2xl border border-border overflow-hidden">
+                        <div className="px-8 py-6 border-b border-border">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-gray-200"></div>
+                                <div className="w-10 h-10 rounded-xl bg-muted"></div>
                                 <div>
-                                    <div className="h-5 w-32 bg-gray-200 rounded mb-1"></div>
-                                    <div className="h-3 w-48 bg-gray-200 rounded"></div>
+                                    <div className="h-5 w-32 bg-muted rounded mb-1"></div>
+                                    <div className="h-3 w-48 bg-muted rounded"></div>
                                 </div>
                             </div>
                         </div>
                         <div className="p-8 space-y-6">
-                            <div className="h-20 bg-gray-100 rounded-xl"></div>
-                            <div className="h-20 bg-gray-100 rounded-xl"></div>
+                            <div className="h-20 bg-muted/60 rounded-xl"></div>
+                            <div className="h-20 bg-muted/60 rounded-xl"></div>
                         </div>
                     </div>
 
                     {/* Contact Info Card */}
-                    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-                        <div className="px-8 py-6 border-b border-gray-100">
+                    <div className="bg-card rounded-2xl border border-border overflow-hidden">
+                        <div className="px-8 py-6 border-b border-border">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-gray-200"></div>
+                                <div className="w-10 h-10 rounded-xl bg-muted"></div>
                                 <div>
-                                    <div className="h-5 w-32 bg-gray-200 rounded mb-1"></div>
-                                    <div className="h-3 w-48 bg-gray-200 rounded"></div>
+                                    <div className="h-5 w-32 bg-muted rounded mb-1"></div>
+                                    <div className="h-3 w-48 bg-muted rounded"></div>
                                 </div>
                             </div>
                         </div>
                         <div className="p-8 space-y-6">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="h-20 bg-gray-100 rounded-xl"></div>
-                                <div className="h-20 bg-gray-100 rounded-xl"></div>
+                                <div className="h-20 bg-muted/60 rounded-xl"></div>
+                                <div className="h-20 bg-muted/60 rounded-xl"></div>
                             </div>
                         </div>
                     </div>
 
                     {/* Location Card */}
-                    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
-                        <div className="px-8 py-6 border-b border-gray-100">
+                    <div className="bg-card rounded-2xl border border-border overflow-hidden">
+                        <div className="px-8 py-6 border-b border-border">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-gray-200"></div>
+                                <div className="w-10 h-10 rounded-xl bg-muted"></div>
                                 <div>
-                                    <div className="h-5 w-32 bg-gray-200 rounded mb-1"></div>
-                                    <div className="h-3 w-48 bg-gray-200 rounded"></div>
+                                    <div className="h-5 w-32 bg-muted rounded mb-1"></div>
+                                    <div className="h-3 w-48 bg-muted rounded"></div>
                                 </div>
                             </div>
                         </div>
                         <div className="p-8 space-y-6">
-                            <div className="h-[450px] bg-gray-100 rounded-xl"></div>
+                            <div className="h-[450px] bg-muted/60 rounded-xl"></div>
                         </div>
                     </div>
                 </div>
@@ -646,14 +646,14 @@ export default function AddShopForm() {
 
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-white border border-gray-200 flex items-center justify-center shadow-sm">
-                            <Building2 className="w-6 h-6 text-gray-700" />
+                        <div className="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center shadow-sm">
+                            <Building2 className="w-6 h-6 text-foreground" />
                         </div>
                         <div>
-                            <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
+                            <h1 className="text-3xl md:text-4xl font-bold text-foreground">
                                 {isEditMode ? "Edit Shop" : "Add New Shop"}
                             </h1>
-                            <p className="text-gray-600 mt-1">
+                            <p className="text-muted-foreground mt-1">
                                 {isEditMode ? "Update your shop information" : "Register a new business branch or location"}
                             </p>
                         </div>
@@ -662,20 +662,20 @@ export default function AddShopForm() {
             </div>
 
             <Tabs value={activeTab} onValueChange={(val) => handleTabChange(val as "details" | "verification")} className="w-full">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 pb-3 mb-6">
-                    <TabsList className="bg-gray-100/90 p-1.5 rounded-2xl gap-1 w-full sm:w-auto h-auto inline-flex border border-gray-200/80">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-3 mb-6">
+                    <TabsList className="bg-secondary/80 p-1.5 rounded-2xl gap-1 w-full sm:w-auto h-auto inline-flex border border-border">
                         <TabsTrigger
                             value="details"
-                            className="flex-1 sm:flex-none data-[state=active]:bg-white data-[state=active]:text-gray-900 data-[state=active]:shadow-sm rounded-xl px-5 py-2.5 text-sm font-bold gap-2 transition-all cursor-pointer"
+                            className="flex-1 sm:flex-none data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm rounded-xl px-5 py-2.5 text-sm font-bold gap-2 transition-all cursor-pointer"
                         >
-                            <Store className="w-4 h-4 text-blue-600" />
+                            <Store className="w-4 h-4 text-blue-500" />
                             <span>Shop Details</span>
                         </TabsTrigger>
                         <TabsTrigger
                             value="verification"
-                            className="flex-1 sm:flex-none data-[state=active]:bg-white data-[state=active]:text-gray-900 data-[state=active]:shadow-sm rounded-xl px-5 py-2.5 text-sm font-bold gap-2 transition-all cursor-pointer"
+                            className="flex-1 sm:flex-none data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm rounded-xl px-5 py-2.5 text-sm font-bold gap-2 transition-all cursor-pointer"
                         >
-                            <ShieldCheck className="w-4 h-4 text-orange-600" />
+                            <ShieldCheck className="w-4 h-4 text-orange-500" />
                             <span>Shop Verification</span>
                         </TabsTrigger>
                     </TabsList>
@@ -687,23 +687,23 @@ export default function AddShopForm() {
                             <div className="flex flex-col gap-6">
                     {/* General Information Section */}
                     <PremiumCard padding="none" className="w-full overflow-hidden">
-                        <div className="px-4 md:px-8 py-6 border-b border-gray-100 bg-white">
+                        <div className="px-4 md:px-8 py-6 border-b border-border bg-card">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
-                                    <Store className="w-5 h-5 text-blue-600" />
+                                <div className="w-10 h-10 rounded-xl bg-blue-500/15 flex items-center justify-center">
+                                    <Store className="w-5 h-5 text-blue-500" />
                                 </div>
                                 <div>
-                                    <h2 className="text-xl font-semibold text-gray-900">General Information</h2>
-                                    <p className="text-sm text-gray-600">Tell us about your shop and what you offer</p>
+                                    <h2 className="text-xl font-semibold text-foreground">General Information</h2>
+                                    <p className="text-sm text-muted-foreground">Tell us about your shop and what you offer</p>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="p-4 md:p-8 space-y-6 bg-white">
+                        <div className="p-4 md:p-8 space-y-6 bg-card">
                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-2 m-0">
                                 {/* Shop Logo Section */}
                                 <div className="lg:col-span-5 flex items-center gap-4">
-                                    <div className="relative w-16 h-16 rounded-full border border-gray-200 overflow-hidden bg-white shadow-sm shrink-0 flex items-center justify-center">
+                                    <div className="relative w-16 h-16 rounded-full border border-border overflow-hidden bg-background shadow-sm shrink-0 flex items-center justify-center">
                                         {logoPreview ? (
                                             <Image
                                                 src={logoPreview}
@@ -713,11 +713,11 @@ export default function AddShopForm() {
                                                 unoptimized
                                             />
                                         ) : (
-                                            <Store className="w-6 h-6 text-gray-300" />
+                                            <Store className="w-6 h-6 text-muted-foreground/60" />
                                         )}
                                     </div>
                                     <div className="flex flex-col gap-1">
-                                        <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Shop Logo</span>
+                                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Shop Logo</span>
                                         <div className="flex items-center gap-3">
                                             <label htmlFor="logo-upload" className="cursor-pointer text-xs font-bold text-blue-600 hover:text-blue-700 transition-colors">
                                                 {logoPreview ? "Change Logo" : "Add Logo"}
@@ -763,10 +763,10 @@ export default function AddShopForm() {
                                                     />
                                                 </FormControl>
                                                 <div className="space-y-0.5 leading-none">
-                                                    <FormLabel className="text-xs font-bold text-gray-800">
+                                                    <FormLabel className="text-xs font-bold text-foreground">
                                                         Active Status
                                                     </FormLabel>
-                                                    <FormDescription className="text-[10px] text-gray-400">
+                                                    <FormDescription className="text-[10px] text-muted-foreground">
                                                         Visible to customers on platform
                                                     </FormDescription>
                                                 </div>
@@ -777,16 +777,16 @@ export default function AddShopForm() {
                                     <button
                                         type="button"
                                         onClick={() => handleTabChange("verification")}
-                                        className="flex items-start gap-2.5 mt-1 p-1.5 -ml-1.5 rounded-xl hover:bg-orange-50 border border-transparent hover:border-orange-200 transition-all text-left group cursor-pointer"
+                                        className="flex items-start gap-2.5 mt-1 p-1.5 -ml-1.5 rounded-xl hover:bg-orange-500/10 border border-transparent hover:border-orange-500/30 transition-all text-left group cursor-pointer"
                                         title="Go to Shop Verification Tab"
                                     >
-                                        <ShieldCheck className="w-4 h-4 text-orange-600 mt-0.5 shrink-0 group-hover:scale-110 transition-transform" />
+                                        <ShieldCheck className="w-4 h-4 text-orange-500 mt-0.5 shrink-0 group-hover:scale-110 transition-transform" />
                                         <div className="flex flex-col gap-0.5">
                                             <div className="flex items-center gap-1.5 leading-none">
-                                                <span className="text-xs font-bold text-gray-800 group-hover:text-orange-600 transition-colors">Shop Verification</span>
-                                                <span className="text-[8px] font-black text-orange-600 bg-orange-100 px-1.5 py-0.2 rounded uppercase">Open Tab</span>
+                                                <span className="text-xs font-bold text-foreground group-hover:text-orange-500 transition-colors">Shop Verification</span>
+                                                <span className="text-[8px] font-black text-orange-500 bg-orange-500/15 px-1.5 py-0.2 rounded uppercase">Open Tab</span>
                                             </div>
-                                            <span className="text-[10px] text-gray-400">
+                                            <span className="text-[10px] text-muted-foreground">
                                                 Verification documents & geotags →
                                             </span>
                                         </div>
@@ -794,7 +794,7 @@ export default function AddShopForm() {
                                 </div>
                             </div>
 
-                            <hr className="border-gray-100 my-6" />
+                            <hr className="border-border my-6" />
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <FormField
@@ -802,7 +802,7 @@ export default function AddShopForm() {
                                     name="shop_name"
                                     render={({ field }) => (
                                         <FormItem className="space-y-2">
-                                            <FormLabel className="text-sm font-medium text-gray-700">Shop Name</FormLabel>
+                                            <FormLabel className="text-sm font-medium text-foreground">Shop Name</FormLabel>
                                             <FormControl>
                                                 <PremiumInput
                                                     placeholder="Enter shop name"
@@ -823,7 +823,7 @@ export default function AddShopForm() {
 
                                         return (
                                             <FormItem className="space-y-2">
-                                                <FormLabel className="text-sm font-medium text-gray-700">Business Industry</FormLabel>
+                                                <FormLabel className="text-sm font-medium text-foreground">Business Industry</FormLabel>
                                                 <FormControl>
                                                     <SearchableSelect
                                                         options={industries.map(ind => ind.name)}
@@ -849,7 +849,7 @@ export default function AddShopForm() {
                                     render={({ field }) => (
                                         <FormItem className="space-y-2">
                                             <div className="flex items-center justify-between">
-                                                <FormLabel className="text-sm font-medium text-gray-700">Shop Email</FormLabel>
+                                                <FormLabel className="text-sm font-medium text-foreground">Shop Email</FormLabel>
                                                 <button
                                                     type="button"
                                                     onClick={() => {
@@ -883,7 +883,7 @@ export default function AddShopForm() {
                                     render={({ field }) => (
                                         <FormItem className="space-y-2">
                                             <div className="flex items-center justify-between">
-                                                <FormLabel className="text-sm font-medium text-gray-700">Phone Number</FormLabel>
+                                                <FormLabel className="text-sm font-medium text-foreground">Phone Number</FormLabel>
                                                 <button
                                                     type="button"
                                                     onClick={() => {
@@ -918,7 +918,7 @@ export default function AddShopForm() {
                                 name="website_url"
                                 render={({ field }) => (
                                     <FormItem className="space-y-2">
-                                        <FormLabel className="text-sm font-medium text-gray-700">Website URL (If any)</FormLabel>
+                                        <FormLabel className="text-sm font-medium text-foreground">Website URL (If any)</FormLabel>
                                         <FormControl>
                                             <PremiumInput
                                                 placeholder="https://example.com"
@@ -936,11 +936,11 @@ export default function AddShopForm() {
                                 name="description"
                                 render={({ field }) => (
                                     <FormItem className="space-y-2">
-                                        <FormLabel className="text-sm font-medium text-gray-700">Tell us what you list</FormLabel>
+                                        <FormLabel className="text-sm font-medium text-foreground">Tell us what you list</FormLabel>
                                         <FormControl>
                                             <textarea
                                                 placeholder="Describe the items or services you provide..."
-                                                className="w-full min-h-[100px] px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all resize-none text-gray-900 placeholder-gray-500"
+                                                className="w-full min-h-[100px] px-4 py-3 bg-background border border-border rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all resize-none text-foreground placeholder:text-muted-foreground"
                                                 {...field}
                                             />
                                         </FormControl>
@@ -954,29 +954,29 @@ export default function AddShopForm() {
 
                     {/* Location Details Section */}
                     <PremiumCard padding="none" className="w-full overflow-hidden">
-                        <div className="px-4 md:px-8 py-6 border-b border-gray-100 bg-white">
+                        <div className="px-4 md:px-8 py-6 border-b border-border bg-card">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center">
-                                    <MapPin className="w-5 h-5 text-green-600" />
+                                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center">
+                                    <MapPin className="w-5 h-5 text-emerald-500" />
                                 </div>
                                 <div>
-                                    <h2 className="text-xl font-semibold text-gray-900">Location Details</h2>
-                                    <p className="text-sm text-gray-600">Where can customers find your business?</p>
+                                    <h2 className="text-xl font-semibold text-foreground">Location Details</h2>
+                                    <p className="text-sm text-muted-foreground">Where can customers find your business?</p>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="p-4 md:p-8 space-y-6 bg-white">
+                        <div className="p-4 md:p-8 space-y-6 bg-card">
                             <FormField
                                 control={form.control}
                                 name="address"
                                 render={({ field }) => (
                                     <FormItem className="space-y-2">
-                                        <FormLabel className="text-sm font-medium text-gray-700">Full Address</FormLabel>
+                                        <FormLabel className="text-sm font-medium text-foreground">Full Address</FormLabel>
                                         <FormControl>
                                             <textarea
                                                 placeholder="Shop no, Building, Street..."
-                                                className="w-full min-h-[100px] px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all resize-none text-gray-900 placeholder-gray-500"
+                                                className="w-full min-h-[100px] px-4 py-3 bg-background border border-border rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all resize-none text-foreground placeholder:text-muted-foreground"
                                                 {...field}
                                                 onBlur={(e) => {
                                                     field.onBlur();
@@ -996,7 +996,7 @@ export default function AddShopForm() {
                                     name="state"
                                     render={({ field }) => (
                                         <FormItem className="space-y-2">
-                                            <FormLabel className="text-sm font-medium text-gray-700">State</FormLabel>
+                                            <FormLabel className="text-sm font-medium text-foreground">State</FormLabel>
                                             <FormControl>
                                                 <SearchableSelect
                                                     options={locations.states}
@@ -1014,7 +1014,7 @@ export default function AddShopForm() {
                                     name="district"
                                     render={({ field }) => (
                                         <FormItem className="space-y-2">
-                                            <FormLabel className="text-sm font-medium text-gray-700">District</FormLabel>
+                                            <FormLabel className="text-sm font-medium text-foreground">District</FormLabel>
                                             <FormControl>
                                                 <SearchableSelect
                                                     options={locations.districts}
@@ -1036,7 +1036,7 @@ export default function AddShopForm() {
                                     name="city"
                                     render={({ field }) => (
                                         <FormItem className="space-y-2">
-                                            <FormLabel className="text-sm font-medium text-gray-700">City</FormLabel>
+                                            <FormLabel className="text-sm font-medium text-foreground">City</FormLabel>
                                             <FormControl>
                                                 <SearchableSelect
                                                     options={locations.cities.map(c => c.name)}
@@ -1055,7 +1055,7 @@ export default function AddShopForm() {
                                     name="pincode"
                                     render={({ field }) => (
                                         <FormItem className="space-y-2">
-                                            <FormLabel className="text-sm font-medium text-gray-700">Pincode</FormLabel>
+                                            <FormLabel className="text-sm font-medium text-foreground">Pincode</FormLabel>
                                             <FormControl>
                                                 <PremiumInput
                                                     placeholder="Auto-filled or enter manually"
@@ -1069,8 +1069,8 @@ export default function AddShopForm() {
                                 />
                             </div>
 
-                            <div className="p-4 rounded-xl bg-gray-50 border border-gray-200">
-                                <div className="h-[350px] sm:h-[450px] bg-white rounded-lg overflow-hidden border border-gray-100 shadow-inner">
+                            <div className="p-4 rounded-xl bg-background/60 border border-border">
+                                <div className="h-[350px] sm:h-[450px] bg-card rounded-lg overflow-hidden border border-border shadow-inner">
                                     <FormField
                                         control={form.control}
                                         name="latitude"

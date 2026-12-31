@@ -32,10 +32,11 @@ import { cn } from "@/lib/utils";
 import { config } from "@/lib/config";
 import { getPlacesByPin, getStates } from "indian_places";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { useTranslation } from "@/hooks/useTranslation";
 import { DistanceControl, DistanceEmptyState } from "@/components/shared/DistanceControl";
-import { useDistancePreference } from "@/hooks/useDistancePreference";
-import { withinRadius } from "@/lib/distance";
+import { useDistancePreference, consumeRadiusFocusRequest } from "@/hooks/useDistancePreference";
+import { withinRadius, DEFAULT_RADIUS, isAllLocation } from "@/lib/distance";
 import { ShopSearchResults } from "./ShopSearchResults";
 import { SearchResultData, SearchProductItem } from "@/lib/types/search";
 import { useCategoryHierarchy } from "@/hooks/useCategoryHierarchy";
@@ -108,14 +109,52 @@ const LocationModal = ({
     handleSearch
 }: LocationModalProps) => {
     const { location: globalLocation, isLocationSet, setLocation } = useLocationContext();
+    const { radius, setRadius, locationReady } = useDistancePreference();
     const selectedLocation = globalLocation.name;
+    const isAllSelected = isAllLocation(selectedLocation);
     const [detectingLocation, setDetectingLocation] = useState(false);
+    const sliderRef = useRef<HTMLInputElement>(null);
+
+    const formatDisplayCity = (loc: string) => {
+        const primary = loc.split(",")[0]?.trim() || loc;
+        if (primary.toLowerCase() === "all") return "All Kerala";
+        if (primary.toLowerCase() === "thiruvananthapuram") return "Trivandrum";
+        return primary;
+    };
+
+    const subtitleCity = isLocationSet ? formatDisplayCity(selectedLocation) : "Select city";
+    const radiusSummary = isAllSelected
+        ? "All Kerala"
+        : radius === null
+            ? "No limit"
+            : `Within ${radius} km`;
 
     useEffect(() => {
         if (open) {
             setLocationSearch("");
             handleSearch("");
         }
+    }, [open]);
+
+    useEffect(() => {
+        if (open && consumeRadiusFocusRequest() && sliderRef.current) {
+            const timer = setTimeout(() => {
+                sliderRef.current?.focus();
+            }, 100);
+            return () => clearTimeout(timer);
+        }
+    }, [open]);
+
+    useEffect(() => {
+        const handleFocusRadius = () => {
+            if (open && sliderRef.current) {
+                setTimeout(() => {
+                    sliderRef.current?.focus();
+                }, 50);
+            }
+        };
+        window.addEventListener("offernearu-focus-radius", handleFocusRadius);
+        return () => window.removeEventListener("offernearu-focus-radius", handleFocusRadius);
     }, [open]);
 
     const handleDetectLocation = () => {
@@ -171,150 +210,230 @@ const LocationModal = ({
         );
     };
 
+    const isSearchingLocations = locationSearch.trim().length > 0;
+    const visibleLocations = isSearchingLocations ? dropdownLocations : dropdownLocations.slice(0, 7);
+
     return (
         <Dialog open={open} modal={true} onOpenChange={onOpenChange}>
             <DialogContent
-                className="p-0 max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white/95 backdrop-blur-md border border-primary/10 rounded-2xl sm:rounded-2xl shadow-2xl max-w-md w-[calc(100vw-2rem)] gap-0"
+                className="p-0 max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl sm:rounded-2xl shadow-2xl max-w-[390px] w-[calc(100vw-2rem)] gap-0 overflow-x-hidden [&>button]:top-3.5 [&>button]:right-3.5 [&>button]:w-8 [&>button]:h-8 [&>button]:rounded-full [&>button]:bg-white/85 [&>button]:dark:bg-slate-800/85 [&>button]:flex [&>button]:items-center [&>button]:justify-center [&>button]:shadow-sm [&>button]:opacity-100 [&>button]:text-slate-500 [&>button:hover]:bg-white [&>button:hover]:text-slate-800"
             >
-                <DialogHeader className="px-4 py-2 border-b border-primary/5 bg-primary/5 text-left shrink-0 relative z-20">
-                    <DialogTitle className="font-sans font-bold text-lg text-slate-800">
-                        Select Location
-                    </DialogTitle>
-                    {/* Combined Search & KM Filter Unified Row Field */}
-                    <div className="mt-1.5 w-full flex items-center bg-white dark:bg-slate-900 border border-primary/15 dark:border-slate-800 rounded-xl shadow-2xs focus-within:ring-2 focus-within:ring-primary/25 focus-within:border-primary transition-all overflow-visible h-11 relative">
-                        {/* Search Input */}
-                        <div className="relative flex-1 flex items-center h-full min-w-0">
-                            <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
-                                {loading ? (
-                                    <div className="w-4 h-4 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
-                                ) : (
-                                    <Search className="w-4 h-4 text-primary opacity-60" />
-                                )}
-                            </div>
-                            <input
-                                type="text"
-                                placeholder="Search location, city, or district..."
-                                value={locationSearch}
-                                onChange={(e) => {
-                                    const value = e.target.value;
-                                    setLocationSearch(value);
-                                    handleSearch(value);
-                                }}
-                                className="w-full h-full pl-9 pr-7 text-xs sm:text-sm bg-transparent border-0 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-0"
-                            />
-                            {locationSearch && (
-                                <button
-                                    type="button"
-                                    onClick={() => { setLocationSearch(""); handleSearch(""); }}
-                                    className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 hover:bg-primary/10 rounded-full transition-colors cursor-pointer"
-                                    aria-label="Clear location search"
-                                >
-                                    <X className="w-3.5 h-3.5 text-muted-foreground" />
-                                </button>
-                            )}
+                {/* Map-accent top banner */}
+                <DialogHeader
+                    className="relative px-5 pt-5 pb-4 border-b border-orange-100 dark:border-slate-800 text-left shrink-0 space-y-0 bg-[#fff7ed] dark:bg-slate-900"
+                    style={{
+                        backgroundImage:
+                            "linear-gradient(to right, rgba(249, 115, 22, 0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(249, 115, 22, 0.12) 1px, transparent 1px)",
+                        backgroundSize: "20px 20px",
+                    }}
+                >
+                    <div className="flex items-center gap-3 pr-9">
+                        <div className="w-11 h-11 rounded-2xl bg-orange-500 text-white flex items-center justify-center shadow-md shadow-orange-500/25 shrink-0">
+                            <MapPin className="w-5 h-5" />
                         </div>
-
-                        {/* Divider */}
-                        <div className="h-5 w-[1px] bg-border/70 dark:bg-slate-700 shrink-0" />
-
-                        {/* Embedded KM Radius Filter */}
-                        <DistanceControl inLocationModal loading={detectingLocation} embedded />
+                        <div className="min-w-0">
+                            <DialogTitle className="font-sans font-bold text-base text-slate-900 dark:text-slate-100 leading-tight">
+                                Select Location
+                            </DialogTitle>
+                            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 truncate">
+                                {subtitleCity} · {radiusSummary}
+                            </p>
+                        </div>
                     </div>
-
-                    <p className="text-[10px] text-muted-foreground mt-1 px-1 font-medium italic">
-                        {!isLocationSet ? "Please select a location to see deals near you" : "Search for your city or town to see local deals"}
-                    </p>
                 </DialogHeader>
-                <div className="max-h-72 overflow-y-auto py-1 scrollbar-thin scrollbar-thumb-primary/10 scrollbar-track-transparent">
-                    <button
-                        onClick={handleDetectLocation}
-                        disabled={detectingLocation}
-                        className="mx-2 rounded-xl cursor-pointer py-1.5 px-2.5 flex items-center w-[calc(100%-1rem)] text-left border border-orange-500/20 bg-orange-500/5 hover:bg-orange-500/10 transition-all duration-200 outline-none mb-1.5 shrink-0"
-                    >
-                        <div className="w-6 h-6 rounded-md flex items-center justify-center mr-2.5 bg-orange-500/20 shrink-0">
-                            {detectingLocation ? (
-                                <Loader2 className="w-3.5 h-3.5 animate-spin text-orange-600" />
+
+                <div className="px-5 py-4 space-y-4">
+                    {/* Search Input */}
+                    <div className="relative">
+                        <div className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                            {loading ? (
+                                <div className="w-4 h-4 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin" />
                             ) : (
-                                <Locate className="w-3.5 h-3.5 text-orange-600" />
+                                <Search className="w-4 h-4 text-orange-500" />
                             )}
                         </div>
-                        <div className="flex flex-col min-w-0">
-                            <span className="text-xs sm:text-sm font-bold text-orange-600 leading-none">
-                                {detectingLocation ? "Detecting location..." : "Use current location"}
-                            </span>
-                        </div>
-                    </button>
-
-                    <div className="flex items-center justify-between px-3 py-0.5 mb-0.5">
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-                            {locationSearch ? "Search Results" : "Suggested Locations"}
-                        </span>
+                        <input
+                            type="text"
+                            placeholder="Search location, city, or district..."
+                            value={locationSearch}
+                            onChange={(e) => {
+                                const value = e.target.value;
+                                setLocationSearch(value);
+                                handleSearch(value);
+                            }}
+                            className="w-full h-11 pl-10 pr-9 text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/25 focus:border-orange-500 transition-all"
+                        />
+                        {locationSearch && (
+                            <button
+                                type="button"
+                                onClick={() => { setLocationSearch(""); handleSearch(""); }}
+                                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors cursor-pointer"
+                                aria-label="Clear location search"
+                            >
+                                <X className="w-3.5 h-3.5 text-slate-400" />
+                            </button>
+                        )}
                     </div>
+
+                    {/* Section Header + Quick GPS Link */}
+                    <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                            {isSearchingLocations ? "Search Results" : "Suggested"}
+                        </span>
+                        <button
+                            type="button"
+                            onClick={handleDetectLocation}
+                            disabled={detectingLocation}
+                            aria-label="Use current location"
+                            className="text-xs font-semibold text-orange-600 hover:text-orange-700 disabled:opacity-60 flex items-center gap-1 transition-colors cursor-pointer"
+                        >
+                            {detectingLocation ? (
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                            ) : (
+                                <Locate className="w-3.5 h-3.5" />
+                            )}
+                            <span>{detectingLocation ? "Detecting..." : "Use GPS"}</span>
+                        </button>
+                    </div>
+
+                    {/* Suggested City Pills / Search Results */}
                     {loading ? (
-                        <div className="px-4 py-8 text-center animate-pulse">
-                            <div className="w-8 h-8 border-2 border-primary/30 border-t-primary rounded-full animate-spin mx-auto mb-3" />
-                            <p className="text-sm text-muted-foreground font-medium">Searching...</p>
+                        <div className="px-4 py-6 text-center animate-pulse">
+                            <div className="w-6 h-6 border-2 border-orange-500/30 border-t-orange-500 rounded-full animate-spin mx-auto mb-2" />
+                            <p className="text-xs text-slate-400 font-medium">Searching...</p>
                         </div>
                     ) : dropdownLocations.length === 0 ? (
-                        <div className="px-4 py-8 text-center animate-in fade-in slide-in-from-bottom-2 duration-300">
-                            <MapPin className="w-8 h-8 text-muted-foreground/20 mx-auto mb-2" />
-                            <p className="text-sm text-muted-foreground">No locations found</p>
+                        <div className="px-4 py-6 text-center">
+                            <MapPin className="w-6 h-6 text-slate-300 mx-auto mb-1.5" />
+                            <p className="text-xs text-slate-400">No locations found</p>
+                        </div>
+                    ) : isSearchingLocations ? (
+                        <div className="max-h-48 overflow-y-auto -mx-1 px-1 space-y-0.5 scrollbar-thin">
+                            {dropdownLocations.map((loc) => {
+                                const parts = loc.split(',');
+                                const mainName = parts[0].trim();
+                                const subtitle = parts.length > 1
+                                    ? parts.slice(1).map(p => p.trim()).filter(p => p !== "India" && !/^\d+$/.test(p)).slice(0, 2).join(", ")
+                                    : "Kerala";
+                                const isSelected = isLocationSelected(loc, selectedLocation);
+
+                                return (
+                                    <button
+                                        key={loc}
+                                        type="button"
+                                        onClick={() => {
+                                            const coords = locationCoordsMap[loc] || { lat: null, lon: null };
+                                            setLocation(loc, coords.lat, coords.lon);
+                                            setLocationSearch("");
+                                            handleSearch("");
+                                        }}
+                                        className={cn(
+                                            "w-full rounded-xl cursor-pointer py-2 px-2.5 transition-all duration-150 flex items-center gap-2 text-left border",
+                                            isSelected
+                                                ? "bg-slate-900 border-slate-900 text-white font-semibold"
+                                                : "bg-white dark:bg-slate-900 border-transparent hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200"
+                                        )}
+                                    >
+                                        <MapPin className={cn("w-3.5 h-3.5 shrink-0", isSelected ? "text-orange-400" : "text-slate-400")} />
+                                        <span className="text-xs font-semibold truncate">{mainName}</span>
+                                        {subtitle && (
+                                            <span className={cn("text-xs truncate flex-1", isSelected ? "text-slate-300" : "text-slate-400")}>
+                                                {subtitle}
+                                            </span>
+                                        )}
+                                    </button>
+                                );
+                            })}
                         </div>
                     ) : (
-                        dropdownLocations.map((loc) => {
-                            const parts = loc.split(',');
-                            const mainName = parts[0].trim();
-                            const subtitle = parts.length > 1
-                                ? parts.slice(1).map(p => p.trim()).filter(p => p !== "India" && !/^\d+$/.test(p)).slice(0, 2).join(", ")
-                                : "Kerala";
-                            const isSelected = isLocationSelected(loc, selectedLocation);
+                        <div className="flex flex-wrap gap-2">
+                            {visibleLocations.map((loc) => {
+                                const isSelected = isLocationSelected(loc, selectedLocation);
+                                const label = formatDisplayCity(loc);
+                                return (
+                                    <button
+                                        key={loc}
+                                        type="button"
+                                        onClick={() => {
+                                            const coords = locationCoordsMap[loc] || { lat: null, lon: null };
+                                            setLocation(loc, coords.lat, coords.lon);
+                                            setLocationSearch("");
+                                            handleSearch("");
+                                        }}
+                                        className={cn(
+                                            "px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all duration-150 cursor-pointer",
+                                            isSelected
+                                                ? "bg-slate-900 border-slate-900 text-white shadow-sm dark:bg-orange-500 dark:border-orange-500"
+                                                : "bg-white border-slate-200 text-slate-700 hover:border-orange-300 hover:bg-orange-50/40 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-200"
+                                        )}
+                                    >
+                                        {label}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    )}
 
-                            return (
+                    {/* Distance Radius Slider */}
+                    <div
+                        className={cn(
+                            "rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 p-3 space-y-2 transition-opacity",
+                            !locationReady && "opacity-55"
+                        )}
+                    >
+                        <div className="flex items-center justify-between gap-2">
+                            <label htmlFor="location-radius-slider" className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                                Distance radius
+                            </label>
+                            <div className="flex items-center gap-1.5">
                                 <button
-                                    key={loc}
-                                    onClick={() => {
-                                        const coords = locationCoordsMap[loc] || { lat: null, lon: null };
-                                        setLocation(loc, coords.lat, coords.lon);
-                                        setLocationSearch("");
-                                        handleSearch("");
-                                    }}
+                                    type="button"
+                                    disabled={!locationReady || isAllSelected}
+                                    onClick={() => setRadius(radius === null ? DEFAULT_RADIUS : null)}
                                     className={cn(
-                                        "rounded-lg cursor-pointer py-1.5 px-2.5 transition-all duration-150 flex items-center justify-between w-[calc(100%-1rem)] text-left border-0 outline-none bg-transparent mx-2 my-0.5",
-                                        isSelected
-                                            ? "bg-primary/10 text-primary font-semibold shadow-2xs"
-                                            : "hover:bg-primary/5 focus:bg-primary/5 text-slate-800 dark:text-slate-200"
+                                        "text-xs font-semibold px-2 py-0.5 rounded-full border transition-colors cursor-pointer disabled:cursor-not-allowed",
+                                        radius === null
+                                            ? "bg-slate-900 border-slate-900 text-white dark:bg-slate-100 dark:text-slate-900"
+                                            : "bg-white border-slate-200 text-slate-500 hover:border-orange-300 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300"
                                     )}
                                 >
-                                    <div className="flex items-center w-full min-w-0">
-                                        <div className={cn(
-                                            "w-6 h-6 rounded-md flex items-center justify-center transition-colors shrink-0 mr-2",
-                                            isSelected ? "bg-primary/20 text-primary" : "bg-secondary/70 text-muted-foreground"
-                                        )}>
-                                            <MapPin className={cn("w-3.5 h-3.5", isSelected ? "text-primary" : "text-muted-foreground")} />
-                                        </div>
-                                        <div className="flex items-baseline min-w-0 text-left gap-1.5 flex-1 leading-snug">
-                                            <span className={cn(
-                                                "text-xs sm:text-sm font-semibold truncate max-w-[65%]",
-                                                isSelected ? "text-primary font-bold" : "text-slate-800 dark:text-slate-200"
-                                            )} title={loc}>
-                                                {mainName}
-                                            </span>
-                                            {subtitle && (
-                                                <span className="text-[11px] sm:text-xs text-slate-400 dark:text-slate-500 truncate flex-1">
-                                                    {subtitle}
-                                                </span>
-                                            )}
-                                        </div>
-                                        {isSelected && (
-                                            <div className="ml-auto w-1.5 h-1.5 rounded-full bg-primary animate-pulse shrink-0 ml-1.5" />
-                                        )}
-                                    </div>
+                                    All
                                 </button>
-                            );
-                        })
-                    )}
+                                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300 tabular-nums">
+                                    {radius === null ? "No limit" : `${radius} km`}
+                                </span>
+                            </div>
+                        </div>
+                        <input
+                            ref={sliderRef}
+                            id="location-radius-slider"
+                            type="range"
+                            aria-label="Search radius"
+                            min={1}
+                            max={100}
+                            step={1}
+                            disabled={!locationReady}
+                            value={radius ?? 100}
+                            onChange={(e) => setRadius(Number(e.target.value))}
+                            className="w-full accent-orange-500 cursor-pointer disabled:cursor-not-allowed"
+                        />
+                        <div className="flex justify-between text-xs text-slate-400">
+                            <span>1 km</span>
+                            <span>50 km</span>
+                            <span>100 km</span>
+                        </div>
+                    </div>
+
+                    {/* Primary CTA */}
+                    <button
+                        type="button"
+                        disabled={!isLocationSet}
+                        onClick={() => onOpenChange(false)}
+                        className="w-full h-11 rounded-xl bg-orange-500 px-4 text-sm font-semibold text-white hover:bg-orange-600 shadow-md shadow-orange-500/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 transition-all cursor-pointer"
+                    >
+                        {isLocationSet ? `Explore deals in ${subtitleCity}` : "Explore deals"}
+                    </button>
                 </div>
-                <div className="border-t border-primary/10 px-4 py-3"><button type="button" disabled={!isLocationSet} onClick={() => onOpenChange(false)} className="w-full rounded-xl bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2">Done</button></div>
             </DialogContent>
         </Dialog>
     );
@@ -672,6 +791,10 @@ const Header = () => {
                         <div className="flex items-center justify-between px-2 py-1 mb-1 border-b border-primary/5 pb-2.5">
                             <span className="text-sm font-bold uppercase tracking-wider text-orange-500">{currentLanguageName}</span>
                             <LanguageSwitcher className="[&>button]:py-1.5 [&>button]:px-3.5 [&>button]:rounded-xl" />
+                        </div>
+                        <div className="flex items-center justify-between px-2 py-1 mb-1 border-b border-primary/5 pb-2.5">
+                            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Appearance</span>
+                            <ThemeToggle variant="segmented" />
                         </div>
 
                         <div className="w-full flex flex-col gap-2.5">
@@ -1048,6 +1171,7 @@ const Header = () => {
                                         )}
 
                                         <LanguageSwitcher className="[&>button]:h-9 [&>button]:rounded-2xl" />
+                                        <ThemeToggle />
                                     </div>
 
                                     <button
@@ -1081,8 +1205,8 @@ const Header = () => {
                                         className={cn(
                                             "absolute inset-0 rounded-2xl border transition-all duration-[600ms] overflow-hidden",
                                             searchOpen || searchQuery
-                                                ? "bg-white border-primary shadow-xl shadow-primary/10 cursor-default"
-                                                : "bg-white/80 backdrop-blur-sm border-primary/20 shadow-md hover:border-primary/40 hover:bg-white cursor-pointer"
+                                                ? "bg-card border-primary shadow-xl shadow-primary/10 cursor-default"
+                                                : "bg-card/85 backdrop-blur-sm border-primary/20 shadow-md hover:border-primary/40 hover:bg-card cursor-pointer"
                                         )}
                                     >
                                         <div className={cn(

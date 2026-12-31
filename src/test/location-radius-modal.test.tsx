@@ -24,16 +24,16 @@ describe("location popup distance setting", () => {
     it("lets a user select location, set radius, and finish without reopening", async () => {
         render(<LocationProvider><Header /></LocationProvider>);
         const dialog = await screen.findByRole("dialog");
-        expect((within(dialog).getByRole("combobox", { name: "Search radius" }) as HTMLSelectElement).disabled).toBe(true);
+        expect((within(dialog).getByRole("slider", { name: "Search radius" }) as HTMLInputElement).disabled).toBe(true);
         fireEvent.click(within(dialog).getByRole("button", { name: /Kochi/ }));
         expect(screen.getByRole("dialog")).toBeDefined();
-        const radius = within(dialog).getByRole("combobox", { name: "Search radius" });
-        expect((radius as HTMLSelectElement).disabled).toBe(false);
+        const radius = within(dialog).getByRole("slider", { name: "Search radius" });
+        expect((radius as HTMLInputElement).disabled).toBe(false);
         fireEvent.change(radius, { target: { value: "5" } });
         expect(storage.get("offernearu_search_radius")).toBe("5");
         fireEvent.change(radius, { target: { value: "12" } });
         expect(storage.get("offernearu_search_radius")).toBe("12");
-        fireEvent.click(within(dialog).getByRole("button", { name: "Done" }));
+        fireEvent.click(within(dialog).getByRole("button", { name: /Explore deals/i }));
         expect(screen.queryByRole("dialog")).toBeNull();
     });
     it("applies the saved radius to global shop search and expands empty results", async () => {
@@ -57,9 +57,9 @@ describe("location popup distance setting", () => {
         fireEvent.click(screen.getAllByRole("button", { name: "Expand the range" })[0]);
         const dialog = await screen.findByRole("dialog");
         expect(dialog).toBeDefined();
-        const radiusInput = within(dialog).getByRole("combobox", { name: "Search radius" });
+        const radiusInput = within(dialog).getByRole("slider", { name: "Search radius" });
         fireEvent.change(radiusInput, { target: { value: "5" } });
-        fireEvent.click(within(dialog).getByRole("button", { name: "Done" }));
+        fireEvent.click(within(dialog).getByRole("button", { name: /Explore deals/i }));
         await waitFor(() => expect(screen.getAllByText("Nearby")).toHaveLength(2));
         expect(screen.queryByText("Boundary")).toBeNull();
         expect(screen.queryByText("Unknown")).toBeNull();
@@ -72,7 +72,7 @@ describe("location popup distance setting", () => {
         const dialog = await screen.findByRole("dialog");
         fireEvent.click(within(dialog).getByRole("button", { name: "Use current location" }));
         expect(window.alert).toHaveBeenCalledWith(expect.stringContaining("denied"));
-        expect((within(dialog).getByRole("combobox") as HTMLSelectElement).disabled).toBe(true);
+        expect((within(dialog).getByRole("slider", { name: "Search radius" }) as HTMLInputElement).disabled).toBe(true);
         expect(storage.has("offernearu_search_radius")).toBe(false);
     });
     it("closes the modal when the close button is clicked", async () => {
