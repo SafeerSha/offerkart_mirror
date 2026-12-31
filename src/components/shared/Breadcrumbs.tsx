@@ -28,7 +28,7 @@ const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => {
                 <li className="flex items-center">
                     <Link
                         href="/"
-                        className="flex items-center text-xs sm:text-sm font-bold text-gray-900 hover:text-orange-500 transition-colors py-1 group"
+                        className="flex items-center text-xs sm:text-sm font-bold text-foreground hover:text-orange-500 transition-colors py-1 group"
                     >
                         <Home className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1 sm:mr-1.5 group-hover:scale-110 transition-transform text-orange-500" />
                         <span className="hidden sm:inline">Home</span>
@@ -52,7 +52,7 @@ const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => {
                                         onClick={item.onClick}
                                         className={cn(
                                             "text-xs sm:text-sm font-bold py-1 truncate",
-                                            isLast ? "text-orange-500" : "text-gray-900",
+                                            isLast ? "text-orange-500" : "text-foreground",
                                             item.onClick && "cursor-pointer hover:text-orange-500"
                                         )}
                                         aria-current={isLast ? "page" : undefined}
@@ -64,7 +64,7 @@ const Breadcrumbs = ({ items, className }: BreadcrumbsProps) => {
                                     <Link
                                         href={item.href}
                                         onClick={item.onClick}
-                                        className="flex items-center text-xs sm:text-sm font-bold text-gray-900 hover:text-orange-500 transition-colors py-1 truncate"
+                                        className="flex items-center text-xs sm:text-sm font-bold text-foreground hover:text-orange-500 transition-colors py-1 truncate"
                                     >
                                         {Icon && <Icon className="w-4 h-4 sm:w-4.5 sm:h-4.5 mr-1 sm:mr-1.5" />}
                                         {displayLabel}

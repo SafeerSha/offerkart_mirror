@@ -483,14 +483,14 @@ export default function AddBranchForm({ shopId }: AddBranchFormProps) {
 
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mt-4">
                         <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 rounded-xl bg-white border border-gray-200 flex items-center justify-center shadow-sm">
-                                <GitBranch className="w-6 h-6 text-gray-700" />
+                            <div className="w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center shadow-sm">
+                                <GitBranch className="w-6 h-6 text-foreground" />
                             </div>
                             <div>
-                                <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
+                                <h1 className="text-3xl md:text-4xl font-bold text-foreground">
                                     {isEditMode ? "Edit Branch" : "Add New Branch"}
                                 </h1>
-                                <p className="text-gray-600 mt-1">
+                                <p className="text-muted-foreground mt-1">
                                     {isEditMode ? "Update branch information" : `Create a new branch for ${shopName || "your shop"}`}
                                 </p>
                             </div>
@@ -501,25 +501,25 @@ export default function AddBranchForm({ shopId }: AddBranchFormProps) {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     {/* Branch Info */}
                     <PremiumCard padding="none" className="lg:col-span-12 overflow-hidden">
-                        <div className="px-4 md:px-8 py-6 border-b border-gray-100 bg-white">
+                        <div className="px-4 md:px-8 py-6 border-b border-border bg-card">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center">
-                                    <Store className="w-5 h-5 text-orange-600" />
+                                <div className="w-10 h-10 rounded-xl bg-orange-500/15 flex items-center justify-center">
+                                    <Store className="w-5 h-5 text-orange-500" />
                                 </div>
                                 <div>
-                                    <h2 className="text-xl font-semibold text-gray-900">Branch Information</h2>
-                                    <p className="text-sm text-gray-600">Basic details about this branch</p>
+                                    <h2 className="text-xl font-semibold text-foreground">Branch Information</h2>
+                                    <p className="text-sm text-muted-foreground">Basic details about this branch</p>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="p-4 md:p-8 space-y-6 bg-white">
+                        <div className="p-4 md:p-8 space-y-6 bg-card">
                             <FormField
                                 control={form.control}
                                 name="branch_name"
                                 render={({ field }) => (
                                     <FormItem className="space-y-2">
-                                        <FormLabel className="text-sm font-medium text-gray-700">Branch Name</FormLabel>
+                                        <FormLabel className="text-sm font-medium text-foreground">Branch Name</FormLabel>
                                         <FormControl>
                                             <PremiumInput
                                                 placeholder="e.g. Downtown Branch, Mall Outlet"
@@ -539,7 +539,7 @@ export default function AddBranchForm({ shopId }: AddBranchFormProps) {
                                     render={({ field }) => (
                                         <FormItem className="space-y-2">
                                             <div className="flex items-center justify-between">
-                                                <FormLabel className="text-sm font-medium text-gray-700">Branch Email <span className="text-gray-400 font-normal">(optional)</span></FormLabel>
+                                                <FormLabel className="text-sm font-medium text-foreground">Branch Email <span className="text-gray-400 font-normal">(optional)</span></FormLabel>
                                                 <button
                                                     type="button"
                                                     onClick={() => {
@@ -573,7 +573,7 @@ export default function AddBranchForm({ shopId }: AddBranchFormProps) {
                                     render={({ field }) => (
                                         <FormItem className="space-y-2">
                                             <div className="flex items-center justify-between">
-                                                <FormLabel className="text-sm font-medium text-gray-700">Phone Number <span className="text-gray-400 font-normal">(optional)</span></FormLabel>
+                                                <FormLabel className="text-sm font-medium text-foreground">Phone Number <span className="text-gray-400 font-normal">(optional)</span></FormLabel>
                                                 <button
                                                     type="button"
                                                     onClick={() => {
@@ -629,20 +629,20 @@ export default function AddBranchForm({ shopId }: AddBranchFormProps) {
                                     control={form.control}
                                     name="isActive"
                                     render={({ field }) => (
-                                        <FormItem className="flex flex-row items-center space-x-3 space-y-0 p-4 rounded-xl border border-gray-100 bg-orange-50/50">
+                                        <FormItem className="flex flex-row items-center space-x-3 space-y-0 p-4 rounded-xl border border-orange-500/20 bg-orange-500/10">
                                             <FormControl>
                                                 <input
                                                     type="checkbox"
-                                                    className="w-4 h-4 rounded border-gray-300 text-orange-600 focus:ring-orange-500"
+                                                    className="w-4 h-4 rounded border-border text-orange-600 focus:ring-orange-500"
                                                     checked={field.value}
                                                     onChange={field.onChange}
                                                 />
                                             </FormControl>
                                             <div className="space-y-1 leading-none">
-                                                <FormLabel className="text-sm font-semibold text-gray-900">
+                                                <FormLabel className="text-sm font-semibold text-foreground">
                                                     Active Branch
                                                 </FormLabel>
-                                                <FormDescription className="text-[10px] text-gray-500">
+                                                <FormDescription className="text-[10px] text-muted-foreground">
                                                     Make this branch visible to customers.
                                                 </FormDescription>
                                             </div>
@@ -650,9 +650,9 @@ export default function AddBranchForm({ shopId }: AddBranchFormProps) {
                                     )}
                                 />
 
-                                <div className="p-4 rounded-xl bg-gray-50 border border-gray-100 flex items-center">
-                                    <p className="text-xs text-gray-500 leading-relaxed">
-                                        <span className="font-semibold text-gray-700">Tip:</span> Each branch operates independently. You can activate or deactivate branches without affecting the parent shop.
+                                <div className="p-4 rounded-xl bg-background/60 border border-border flex items-center">
+                                    <p className="text-xs text-muted-foreground leading-relaxed">
+                                        <span className="font-semibold text-foreground">Tip:</span> Each branch operates independently. You can activate or deactivate branches without affecting the parent shop.
                                     </p>
                                 </div>
                             </div>
@@ -661,29 +661,29 @@ export default function AddBranchForm({ shopId }: AddBranchFormProps) {
 
                     {/* Location Details */}
                     <PremiumCard padding="none" className="lg:col-span-12 overflow-hidden">
-                        <div className="px-4 md:px-8 py-6 border-b border-gray-100 bg-white">
+                        <div className="px-4 md:px-8 py-6 border-b border-border bg-card">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center">
-                                    <MapPin className="w-5 h-5 text-green-600" />
+                                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center">
+                                    <MapPin className="w-5 h-5 text-emerald-500" />
                                 </div>
                                 <div>
-                                    <h2 className="text-xl font-semibold text-gray-900">Branch Location</h2>
-                                    <p className="text-sm text-gray-600">Where is this branch located?</p>
+                                    <h2 className="text-xl font-semibold text-foreground">Branch Location</h2>
+                                    <p className="text-sm text-muted-foreground">Where is this branch located?</p>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="p-4 md:p-8 space-y-6 bg-white">
+                        <div className="p-4 md:p-8 space-y-6 bg-card">
                             <FormField
                                 control={form.control}
                                 name="address"
                                 render={({ field }) => (
                                     <FormItem className="space-y-2">
-                                        <FormLabel className="text-sm font-medium text-gray-700">Full Address</FormLabel>
+                                        <FormLabel className="text-sm font-medium text-foreground">Full Address</FormLabel>
                                         <FormControl>
                                             <textarea
                                                 placeholder="Shop no, Building, Street..."
-                                                className="w-full min-h-[100px] px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-orange-500 focus:ring-2 focus:ring-orange-100 transition-all resize-none text-gray-900 placeholder-gray-500"
+                                                className="w-full min-h-[100px] px-4 py-3 bg-background border border-border rounded-xl focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 transition-all resize-none text-foreground placeholder:text-muted-foreground"
                                                 {...field}
                                                 onBlur={(e) => {
                                                     field.onBlur();
@@ -703,7 +703,7 @@ export default function AddBranchForm({ shopId }: AddBranchFormProps) {
                                     name="state"
                                     render={({ field }) => (
                                         <FormItem className="space-y-2">
-                                            <FormLabel className="text-sm font-medium text-gray-700">State</FormLabel>
+                                            <FormLabel className="text-sm font-medium text-foreground">State</FormLabel>
                                             <FormControl>
                                                 <SearchableSelect
                                                     options={locations.states}
@@ -721,7 +721,7 @@ export default function AddBranchForm({ shopId }: AddBranchFormProps) {
                                     name="district"
                                     render={({ field }) => (
                                         <FormItem className="space-y-2">
-                                            <FormLabel className="text-sm font-medium text-gray-700">District</FormLabel>
+                                            <FormLabel className="text-sm font-medium text-foreground">District</FormLabel>
                                             <FormControl>
                                                 <SearchableSelect
                                                     options={locations.districts}
@@ -743,7 +743,7 @@ export default function AddBranchForm({ shopId }: AddBranchFormProps) {
                                     name="city"
                                     render={({ field }) => (
                                         <FormItem className="space-y-2">
-                                            <FormLabel className="text-sm font-medium text-gray-700">City</FormLabel>
+                                            <FormLabel className="text-sm font-medium text-foreground">City</FormLabel>
                                             <FormControl>
                                                 <SearchableSelect
                                                     options={locations.cities.map(c => c.name)}
@@ -762,7 +762,7 @@ export default function AddBranchForm({ shopId }: AddBranchFormProps) {
                                     name="pincode"
                                     render={({ field }) => (
                                         <FormItem className="space-y-2">
-                                            <FormLabel className="text-sm font-medium text-gray-700">Pincode</FormLabel>
+                                            <FormLabel className="text-sm font-medium text-foreground">Pincode</FormLabel>
                                             <FormControl>
                                                 <PremiumInput
                                                     placeholder="Auto-filled or enter manually"
@@ -776,12 +776,12 @@ export default function AddBranchForm({ shopId }: AddBranchFormProps) {
                                 />
                             </div>
 
-                            <div className="p-4 rounded-xl bg-gray-50 border border-gray-200">
+                            <div className="p-4 rounded-xl bg-background/60 border border-border">
 
                                 {/* Leaflet Map */}
                                 {/* <div className="space-y-2">
                                         <label className="text-xs font-bold text-gray-400 uppercase tracking-widest block">Leaflet Map (Voyager tiles)</label>
-                                        <div className="h-[350px] sm:h-[400px] bg-white rounded-lg overflow-hidden border border-gray-100 shadow-inner">
+                                        <div className="h-[350px] sm:h-[400px] bg-card rounded-lg overflow-hidden border border-border shadow-inner">
                                             <FormField
                                                 control={form.control}
                                                 name="latitude"
@@ -805,7 +805,7 @@ export default function AddBranchForm({ shopId }: AddBranchFormProps) {
 
                                 {/* Pigeon Maps */}
                                 <div className="space-y-2">
-                                    <div className="h-[350px] sm:h-[400px] bg-white rounded-lg overflow-hidden border border-gray-100 shadow-inner">
+                                    <div className="h-[350px] sm:h-[400px] bg-card rounded-lg overflow-hidden border border-border shadow-inner">
                                         <FormField
                                             control={form.control}
                                             name="latitude"

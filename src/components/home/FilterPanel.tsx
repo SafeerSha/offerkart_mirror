@@ -155,7 +155,7 @@ const FilterPanel = ({
       <div className={cn("space-y-8", className)}>
         {/* Sort Section */}
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-gray-900 font-semibold">
+          <div className="flex items-center gap-2 text-foreground font-semibold">
             <TrendingUp className="w-5 h-5 text-orange-500" />
             <span>
               {pathname.includes("/products")
@@ -164,10 +164,10 @@ const FilterPanel = ({
             </span>
           </div>
           <Select value={sort} onValueChange={handleSortChange}>
-            <SelectTrigger className="w-full bg-white border-gray-200 rounded-xl h-11">
+            <SelectTrigger className="w-full bg-background border-border text-foreground rounded-xl h-11">
               <SelectValue placeholder={t("catalog.sortBy")} />
             </SelectTrigger>
-            <SelectContent className="bg-white border-gray-200 shadow-xl">
+            <SelectContent className="bg-popover border-border text-popover-foreground shadow-xl">
               {sortOptions.map((option) => (
                 <SelectItem key={option.value} value={option.value} data-loader-text="Sorting...">
                   {option.label}
@@ -180,7 +180,7 @@ const FilterPanel = ({
         {/* Category Section */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-gray-900 font-semibold">
+            <div className="flex items-center gap-2 text-foreground font-semibold">
               <Tag className="w-5 h-5 text-orange-500" />
               <span>{categoryLabel || t("catalog.categories")}</span>
             </div>
@@ -203,8 +203,8 @@ const FilterPanel = ({
                   className={cn(
                     "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-all text-left",
                     category === cat
-                      ? "bg-orange-50 text-orange-600 font-bold"
-                      : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                      ? "bg-orange-500/15 text-orange-600 dark:text-orange-400 font-bold"
+                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                   )}
                 >
                   {cat === "All" ? t("catalog.all") : cat}
@@ -220,14 +220,14 @@ const FilterPanel = ({
                       className={cn(
                         "px-3 py-1.5 rounded-lg text-[13px] text-left transition-all",
                         subcategory.length === 0
-                          ? "text-orange-600 font-semibold"
-                          : "text-gray-500 hover:text-gray-700 hover:bg-gray-50"
+                          ? "text-orange-600 dark:text-orange-400 font-semibold"
+                          : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
                       )}
                     >
                       • {t("catalog.allPrefix")}{cat}
                     </button>
                     {isLoadingSubcategories ? (
-                        <div className="px-3 py-1 text-[13px] text-gray-400">{t("buttons.loading")}</div>
+                        <div className="px-3 py-1 text-[13px] text-muted-foreground">{t("buttons.loading")}</div>
                     ) : (
                         dynamicSubcategories.map((sub: any) => (
                           <button
@@ -237,8 +237,8 @@ const FilterPanel = ({
                             className={cn(
                               "px-3 py-1.5 rounded-lg text-[13px] text-left transition-all flex items-center justify-between group",
                               subcategory.includes(sub.name)
-                                ? "text-orange-600 font-semibold"
-                                : "text-gray-500 hover:text-gray-700 hover:bg-gray-50"
+                                ? "text-orange-600 dark:text-orange-400 font-semibold"
+                                : "text-muted-foreground hover:text-foreground hover:bg-secondary/70"
                             )}
                           >
                             <span>• {sub.name}</span>
@@ -284,10 +284,10 @@ const FilterPanel = ({
             </div>
             <div className="flex items-center gap-2">
               <Select value={sort} onValueChange={handleSortChange}>
-                <SelectTrigger className="w-40 bg-white/50 border-gray-200 rounded-xl">
+                <SelectTrigger className="w-40 bg-background/80 border-border text-foreground rounded-xl">
                   <SelectValue placeholder={t("catalog.sortBy")} />
                 </SelectTrigger>
-                <SelectContent className="bg-white border-gray-200 shadow-xl">
+                <SelectContent className="bg-popover border-border text-popover-foreground shadow-xl">
                   {sortOptions.map((option) => (
                     <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
                   ))}

@@ -67,14 +67,14 @@ const OfferGrid = ({
         className
       )}>
         {[...Array(6)].map((_, i) => (
-          <div key={i} className="bg-white rounded-3xl border border-gray-100 overflow-hidden shadow-sm animate-pulse">
-            <div className="aspect-[4/3] bg-gray-200" />
+          <div key={i} className="bg-card rounded-3xl border border-border overflow-hidden shadow-sm animate-pulse">
+            <div className="aspect-[4/3] bg-muted" />
             <div className="p-5 space-y-3">
-              <div className="h-4 bg-gray-200 rounded-full w-2/3" />
-              <div className="h-6 bg-gray-200 rounded-full w-full" />
+              <div className="h-4 bg-muted rounded-full w-2/3" />
+              <div className="h-6 bg-muted rounded-full w-full" />
               <div className="flex justify-between items-center pt-2">
-                <div className="h-4 bg-gray-200 rounded-full w-1/4" />
-                <div className="h-4 bg-gray-200 rounded-full w-1/4" />
+                <div className="h-4 bg-muted rounded-full w-1/4" />
+                <div className="h-4 bg-muted rounded-full w-1/4" />
               </div>
             </div>
           </div>
@@ -85,12 +85,12 @@ const OfferGrid = ({
 
   if (offers.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 bg-white rounded-3xl border border-dashed border-gray-200">
-        <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4">
-          <Search className="w-8 h-8 text-gray-300" />
+      <div className="flex flex-col items-center justify-center py-20 bg-card rounded-3xl border border-dashed border-border">
+        <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-4">
+          <Search className="w-8 h-8 text-muted-foreground" />
         </div>
-        <h3 className="text-xl font-bold text-gray-900 mb-2">No offers found</h3>
-        <p className="text-gray-500">Try adjusting your filters.</p>
+        <h3 className="text-xl font-bold text-foreground mb-2">No offers found</h3>
+        <p className="text-muted-foreground">Try adjusting your filters.</p>
       </div>
     )
   }

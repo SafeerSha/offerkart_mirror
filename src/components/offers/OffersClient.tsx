@@ -260,7 +260,7 @@ export default function OffersClient({
     }, [fetchNextPage, hasNextPage, isFetchingNextPage, error]);
 
     return (
-        <div className="min-h-screen bg-gray-50/50">
+        <div className="min-h-screen bg-background">
             <div className="pt-37 lg:pt-22"></div>
 
             <main className="container mx-auto px-4 pt-2 pb-24 lg:pb-8">
@@ -270,11 +270,11 @@ export default function OffersClient({
                     {/* Left Sidebar - Desktop */}
                     <aside className="hidden lg:block w-60 flex-shrink-0">
                         <div className="sticky top-32">
-                            <h2 className="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
+                            <h2 className="text-lg font-bold text-foreground mb-6 flex items-center gap-2">
                                 <Filter className="w-5 h-5 text-orange-500" />
                                 {t("catalog.refineResults")}
                             </h2>
-                            <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm">
+                            <div className="bg-card rounded-3xl p-6 border border-border shadow-sm">
                                 <FilterPanel
                                     variant="sidebar"
                                     activeCategory={activeFilters.industry}
@@ -294,16 +294,16 @@ export default function OffersClient({
                     <div className="flex-1 w-full overflow-hidden">
                         {/* Mobile Filter Button */}
                         <div className="lg:hidden">
-                            <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 h-12 bg-white/90 backdrop-blur-md border border-orange-500/20 rounded-full flex items-center shadow-lg shadow-orange-500/10 transition-all duration-300">
+                            <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 h-12 bg-card/90 backdrop-blur-md border border-orange-500/20 rounded-full flex items-center shadow-lg shadow-orange-500/10 transition-all duration-300">
                                 {/* Left: Filter Trigger */}
                                 <Sheet open={mobileFilterOpen} onOpenChange={setMobileFilterOpen}>
                                     <SheetTrigger asChild>
-                                        <button className="h-full px-5 flex items-center gap-2 text-gray-800 font-bold hover:text-orange-500 active:scale-95 transition-all">
+                                        <button className="h-full px-5 flex items-center gap-2 text-foreground font-bold hover:text-orange-500 active:scale-95 transition-all">
                                             <Filter className="w-3.5 h-3.5 text-orange-500 animate-pulse" />
                                             <span className="text-[11px] font-black uppercase tracking-wider">{t("catalog.filters")}</span>
                                         </button>
                                     </SheetTrigger>
-                                    <SheetContent side="left" className="w-[300px] border-r-0 bg-white">
+                                    <SheetContent side="left" className="w-[300px] border-r-0 bg-card">
                                         <SheetHeader className="mb-4">
                                             <SheetTitle className="text-2xl font-bold flex items-center gap-2">
                                                 <Filter className="w-6 h-6 text-orange-500" />
@@ -332,14 +332,14 @@ export default function OffersClient({
                                 {/* Right: Sort Trigger (using DropdownMenu) */}
                                 <DropdownMenu modal={false}>
                                     <DropdownMenuTrigger asChild>
-                                        <button className="h-full px-5 flex items-center gap-2 text-gray-800 font-bold hover:text-orange-500 active:scale-95 transition-all outline-none">
+                                        <button className="h-full px-5 flex items-center gap-2 text-foreground font-bold hover:text-orange-500 active:scale-95 transition-all outline-none">
                                             <SlidersHorizontal className="w-3.5 h-3.5 text-orange-500 shrink-0" />
                                             <span className="text-[11px] font-black uppercase tracking-wider whitespace-nowrap truncate max-w-[100px] sm:max-w-[120px]" title={sortOptions.find(o => o.value === activeFilters.sort)?.label || t("catalog.sortBy")}>
                                                 {sortOptions.find(o => o.value === activeFilters.sort)?.label || t("catalog.sortBy")}
                                             </span>
                                         </button>
                                     </DropdownMenuTrigger>
-                                    <DropdownMenuContent align="end" className="bg-white/95 backdrop-blur-md border border-orange-500/10 rounded-2xl p-1.5 shadow-2xl w-48 mb-2">
+                                    <DropdownMenuContent align="end" className="bg-popover/95 backdrop-blur-md border border-orange-500/15 rounded-2xl p-1.5 shadow-2xl w-48 mb-2">
                                         {sortOptions.map((option) => (
                                             <DropdownMenuItem
                                                 key={option.value}
@@ -374,7 +374,7 @@ export default function OffersClient({
                             <div>
                                 <div className="flex flex-col gap-0">
                                     <h3
-                                        className="text-2xl font-bold text-gray-900 truncate max-w-full flex items-center gap-2"
+                                        className="text-2xl font-bold text-foreground truncate max-w-full flex items-center gap-2"
                                         title={activeFilters.industry === "All" ? t("catalog.allOffers") : activeFilters.industry}
                                     >
                                         <Tag className="w-5 h-5 text-orange-500 shrink-0" />
@@ -421,7 +421,7 @@ export default function OffersClient({
                                         )}
                                     </div>
                                 </div>
-                                <p className="text-gray-500 text-sm mt-1">
+                                <p className="text-muted-foreground text-sm mt-1">
                                     {t("catalog.showingVerifiedDeals").replace("{count}", totalCount.toString())}
                                     {` ${t("catalog.forYou")}`}
                                 </p>
@@ -467,8 +467,8 @@ export default function OffersClient({
                             )}
                             {!hasMore && !isLoading && offers.length > 0 && (
                                 <div className="text-center py-8">
-                                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 text-gray-500 text-sm font-medium">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-gray-400" />
+                                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-muted-foreground text-sm font-medium border border-border">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground" />
                                         {t("catalog.caughtUpDeals")}
                                     </div>
                                 </div>

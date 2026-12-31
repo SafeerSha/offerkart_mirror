@@ -8,7 +8,7 @@ import AddShopForm from "@/components/shop-manager/AddShopForm";
 
 export default function AddShopPage() {
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-background">
             {/* Spacer for Fixed Header */}
             <div className="h-20 lg:h-24" />
 

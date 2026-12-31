@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { LogOut, User, Menu, X, Loader2, LayoutDashboard, Tags, Package } from "lucide-react";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { PremiumButton } from "@/components/shared/PremiumButton";
 import { cn } from "@/lib/utils";
 import {
@@ -81,7 +82,7 @@ export default function ShopHeader() {
                         scrolled
                             ? (scrolled && !islandExpanded)
                                 ? "top-4 w-[min(520px,calc(100vw-1.5rem))] h-12 rounded-full border shadow-xl bg-background/55 backdrop-blur-xl backdrop-saturate-150 border-border/50"
-                                : "top-0 w-full h-full rounded-none border-transparent bg-white/80 backdrop-blur-md shadow-md border-b border-gray-200/50"
+                                : "top-0 w-full h-full rounded-none border-transparent bg-card/85 backdrop-blur-md shadow-md border-b border-border"
                             : "top-0 w-full h-full rounded-none border-transparent bg-transparent shadow-none"
                     )}
                 />
@@ -124,7 +125,7 @@ export default function ShopHeader() {
                                     {status === "authenticated" && (
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild>
-                                                <button className="flex items-center gap-2 px-2 py-1.5 sm:px-3 rounded-full border border-gray-200 bg-white hover:bg-gray-50 transition-colors shadow-sm outline-none">
+                                                <button className="flex items-center gap-2 px-2 py-1.5 sm:px-3 rounded-full border border-border bg-card hover:bg-secondary transition-colors shadow-sm outline-none">
                                                     <div className="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center bg-primary/10 shrink-0">
                                                         {shopLogo ? (
                                                             <Image src={shopLogo} alt="Shop Logo" width={28} height={28} className="w-full h-full object-cover" unoptimized />
@@ -132,24 +133,26 @@ export default function ShopHeader() {
                                                             <User className="w-4 h-4 text-primary" />
                                                         )}
                                                     </div>
-                                                    <span className="text-sm font-semibold text-gray-700 hidden sm:block max-w-[120px] truncate">
+                                                    <span className="text-sm font-semibold text-foreground hidden sm:block max-w-[120px] truncate">
                                                         {user?.business_name || user?.full_name || "Shop Owner"}
                                                     </span>
                                                 </button>
                                             </DropdownMenuTrigger>
-                                            <DropdownMenuContent align="end" className="w-56 p-2 rounded-2xl mt-2 shadow-xl border-gray-100/50 bg-white/95 backdrop-blur-md">
-                                                <div className="px-2 py-2 mb-2 border-b border-gray-100">
-                                                    <p className="text-sm font-bold text-gray-900 truncate">{user?.business_name || user?.full_name}</p>
-                                                    <p className="text-xs text-gray-500 font-medium">Shop Manager</p>
+                                            <DropdownMenuContent align="end" className="w-56 p-2 rounded-2xl mt-2 shadow-xl border-border bg-popover/95 backdrop-blur-md">
+                                                <div className="px-2 py-2 mb-2 border-b border-border">
+                                                    <p className="text-sm font-bold text-foreground truncate">{user?.business_name || user?.full_name}</p>
+                                                    <p className="text-xs text-muted-foreground font-medium">Shop Manager</p>
                                                 </div>
 
-                                                <DropdownMenuItem onClick={handleLogout} className="text-red-600 rounded-xl cursor-pointer font-medium hover:bg-red-50 hover:text-red-700 focus:bg-red-50 focus:text-red-700">
+                                                <DropdownMenuItem onClick={handleLogout} className="text-rose-600 dark:text-rose-400 rounded-xl cursor-pointer font-medium hover:bg-rose-500/10 hover:text-rose-600 focus:bg-rose-500/10 focus:text-rose-600">
                                                     {isLoggingOut ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <LogOut className="w-4 h-4 mr-2" />}
                                                     Logout
                                                 </DropdownMenuItem>
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     )}
+
+                                    <ThemeToggle />
                                 </div>
                             </div>
                         </div>

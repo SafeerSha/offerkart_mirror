@@ -39,7 +39,7 @@ export function ProductsTab({
                 {isLoadingProducts ? (
                     <>
                         {[1, 2, 3, 4].map((i) => (
-                            <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-gray-50/50 border border-gray-100 animate-pulse">
+                            <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-background/50 border border-border animate-pulse">
                                 <Skeleton className="w-16 h-16 rounded-lg shrink-0" />
                                 <div className="min-w-0 flex-1 space-y-2">
                                     <Skeleton className="h-2 w-16" />
@@ -58,10 +58,10 @@ export function ProductsTab({
                             editTitle="Edit product"
                             deleteTitle="Delete product"
                         >
-                            <div className="group relative flex items-start gap-2 p-2 rounded-xl bg-white shadow-xs border border-gray-100 hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 overflow-hidden">
+                            <div className="group relative flex items-start gap-2 p-2 rounded-xl bg-card shadow-xs border border-border hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 overflow-hidden">
 
                                 <div
-                                    className={`group/img relative w-16 h-16 rounded-lg bg-white overflow-hidden shrink-0 border border-gray-100 shadow-sm z-10 transition-all duration-300 ${product.image ? 'cursor-pointer active:scale-95' : ''}`}
+                                    className={`group/img relative w-16 h-16 rounded-lg bg-background overflow-hidden shrink-0 border border-border shadow-sm z-10 transition-all duration-300 ${product.image ? 'cursor-pointer active:scale-95' : ''}`}
                                     onClick={(e) => {
                                         if (product.image) {
                                             e.preventDefault();
@@ -82,7 +82,7 @@ export function ProductsTab({
                                         </>
                                     ) : (
                                         <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-primary/5 group-hover/img:from-orange-500/15 group-hover/img:via-amber-500/10 transition-all duration-300">
-                                            <div className="relative flex items-center justify-center w-10 h-10 rounded-full bg-white/80 shadow-[0_4px_12px_rgba(249,115,22,0.08)] border border-orange-100/50 group-hover/img:scale-110 group-hover/img:shadow-[0_6px_16px_rgba(249,115,22,0.12)] transition-all duration-300">
+                                            <div className="relative flex items-center justify-center w-10 h-10 rounded-full bg-card/90 shadow-[0_4px_12px_rgba(249,115,22,0.08)] border border-orange-500/20 group-hover/img:scale-110 group-hover/img:shadow-[0_6px_16px_rgba(249,115,22,0.12)] transition-all duration-300">
                                                 <ShoppingBag className="w-4.5 h-4.5 text-orange-500/85 group-hover:text-primary transition-colors group-hover/img:scale-110 transition-transform duration-300" />
                                             </div>
                                         </div>
@@ -90,7 +90,7 @@ export function ProductsTab({
                                 </div>
 
                                 <div className="min-w-0 flex-1 z-10 flex flex-col justify-center self-stretch py-0.5">
-                                    <h4 className="font-bold text-xs text-gray-900 truncate group-hover:text-primary transition-colors leading-tight">
+                                    <h4 className="font-bold text-xs text-foreground truncate group-hover:text-primary transition-colors leading-tight">
                                         {product.name}
                                     </h4>
 
@@ -117,8 +117,8 @@ export function ProductsTab({
                                     {(product.validFrom || (product.branchIds && product.branchIds.length > 0)) && (
                                         <div className="flex flex-wrap items-center gap-1 text-[8px] text-gray-500 mt-1">
                                             {product.validFrom && (
-                                                <span className="bg-gray-50 border border-gray-100/80 text-gray-600 px-1.5 py-0.5 rounded flex items-center gap-1 font-medium">
-                                                    <Calendar className="w-2.5 h-2.5 text-gray-400 shrink-0" />
+                                                <span className="bg-secondary/70 border border-border text-muted-foreground px-1.5 py-0.5 rounded flex items-center gap-1 font-medium">
+                                                    <Calendar className="w-2.5 h-2.5 text-muted-foreground shrink-0" />
                                                     <span>
                                                         {new Date(product.validFrom).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' })}{product.validTo ? ` - ${new Date(product.validTo).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' })}` : " onwards"}
                                                     </span>
@@ -141,11 +141,11 @@ export function ProductsTab({
                                                                     <span>{product.branchIds.length} branches</span>
                                                                 </span>
                                                             </TooltipTrigger>
-                                                            <TooltipContent side="top" className="bg-white p-2 rounded-xl shadow-xl border border-gray-100 z-[100] max-w-[200px]">
+                                                            <TooltipContent side="top" className="bg-popover p-2 rounded-xl shadow-xl border border-border z-[100] max-w-[200px]">
                                                                 <div className="space-y-1">
-                                                                    <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider border-b pb-1 mb-1 border-gray-50">Active Branches</p>
+                                                                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider border-b pb-1 mb-1 border-border">Active Branches</p>
                                                                     {product.branchIds.map((bid: any, idx: number) => (
-                                                                        <p key={idx} className="text-[11px] font-semibold text-gray-700 truncate">
+                                                                        <p key={idx} className="text-[11px] font-semibold text-foreground truncate">
                                                                             • {branchNameMap[String(bid)] || `Branch ${bid}`}
                                                                         </p>
                                                                     ))}
@@ -170,7 +170,7 @@ export function ProductsTab({
                                     </div>
 
                                     <div className="flex items-baseline gap-1 my-1">
-                                        <span className="text-xs font-black text-gray-900 tracking-tighter leading-none">
+                                        <span className="text-xs font-black text-foreground tracking-tighter leading-none">
                                             ₹{product.price}
                                         </span>
                                         {!!product.originalPrice && (
@@ -181,15 +181,15 @@ export function ProductsTab({
                                     </div>
 
                                     <div className="hidden sm:flex flex-row gap-1 items-center">
-                                        <button onClick={() => handleEditProduct(product)} className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all shadow-sm" title="Edit product"><Pencil className="w-3 h-3" /></button>
-                                        <button onClick={() => setProductToDelete(product)} className="flex items-center justify-center p-1.5 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-all shadow-sm" title="Delete product"><Trash2 className="w-3 h-3" /></button>
+                                        <button onClick={() => handleEditProduct(product)} className="flex items-center justify-center p-1.5 rounded-lg bg-background border border-border text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/10 transition-all shadow-sm" title="Edit product"><Pencil className="w-3 h-3" /></button>
+                                        <button onClick={() => setProductToDelete(product)} className="flex items-center justify-center p-1.5 rounded-lg bg-background border border-border text-muted-foreground hover:text-rose-500 hover:border-rose-500/40 hover:bg-rose-500/10 transition-all shadow-sm" title="Delete product"><Trash2 className="w-3 h-3" /></button>
                                     </div>
                                 </div>
                             </div>
                         </SwipeableCard>
                     ))
                 ) : (
-                    <div className="col-span-full p-6 flex flex-col items-center justify-center bg-gray-50/50 rounded-2xl border-2 border-dashed border-gray-100 text-center"><div className="w-16 h-16 rounded-full bg-primary/5 flex items-center justify-center mb-4"><ShoppingBag className="w-8 h-8 text-primary/20" /></div><p className="text-base font-bold text-gray-900">Your Catalog is Empty</p><p className="text-sm text-gray-500 max-w-xs mt-1 mb-4">Start adding products to showcase them to your customers.</p><PremiumButton onClick={onAddProduct} className="rounded-xl shadow-lg shadow-primary/20">Add Product<Plus className="w-4 h-4" /></PremiumButton></div>
+                    <div className="col-span-full p-6 flex flex-col items-center justify-center bg-background/50 rounded-2xl border-2 border-dashed border-border text-center"><div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4"><ShoppingBag className="w-8 h-8 text-primary/40" /></div><p className="text-base font-bold text-foreground">Your Catalog is Empty</p><p className="text-sm text-muted-foreground max-w-xs mt-1 mb-4">Start adding products to showcase them to your customers.</p><PremiumButton onClick={onAddProduct} className="rounded-xl shadow-lg shadow-primary/20">Add Product<Plus className="w-4 h-4" /></PremiumButton></div>
                 )}
             </div>
 

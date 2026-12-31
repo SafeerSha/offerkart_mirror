@@ -575,17 +575,17 @@ function ShopOffersContent() {
 
                 </div>
 
-                <div className="mb-2 mt-1 p-2 rounded-xl border border-gray-100 bg-white/80 backdrop-blur-sm flex flex-col md:flex-row gap-2.5 md:items-center md:justify-between shadow-sm min-w-0 overflow-hidden">
+                <div className="mb-2 mt-1 p-2 rounded-xl border border-border bg-card/90 backdrop-blur-sm flex flex-col md:flex-row gap-2.5 md:items-center md:justify-between shadow-sm min-w-0 overflow-hidden">
                     <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center flex-1 min-w-0">
                         <div className="flex items-center gap-2 w-full sm:w-auto min-w-0">
-                            <div className="relative flex-1 sm:w-48 md:w-56 sm:flex-none flex items-center bg-gray-50 rounded-lg px-2.5 py-1 focus-within:bg-white focus-within:border-gray-300 transition-all border border-gray-100">
-                                <Search className="w-3.5 h-3.5 text-gray-400 shrink-0 mr-1.5" />
+                            <div className="relative flex-1 sm:w-48 md:w-56 sm:flex-none flex items-center bg-background rounded-lg px-2.5 py-1 focus-within:border-primary/50 transition-all border border-border">
+                                <Search className="w-3.5 h-3.5 text-muted-foreground shrink-0 mr-1.5" />
                                 <input
                                     type="text"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     placeholder="Search offers..."
-                                    className="bg-transparent w-full text-xs font-semibold text-gray-700 outline-none placeholder-gray-400 h-6"
+                                    className="bg-transparent w-full text-xs font-semibold text-foreground outline-none placeholder:text-muted-foreground h-6"
                                 />
                                 {searchQuery && (
                                     <button onClick={() => setSearchQuery("")} className="text-gray-400 hover:text-gray-600 text-xs font-bold cursor-pointer border-0 bg-transparent px-1">×</button>
@@ -625,7 +625,7 @@ function ShopOffersContent() {
                             </PremiumButton>
                         </div>
 
-                        <div className="flex bg-gray-50 p-0.5 rounded-lg gap-0.5 self-start sm:self-auto shrink-0 border border-gray-100 max-w-full overflow-x-auto no-scrollbar">
+                        <div className="flex bg-background p-0.5 rounded-lg gap-0.5 self-start sm:self-auto shrink-0 border border-border max-w-full overflow-x-auto no-scrollbar">
                             {(["all", "active", "paused", "drafted", "expired"] as const).map((filter) => (
                                 <button
                                     key={filter}
@@ -633,8 +633,8 @@ function ShopOffersContent() {
                                     className={cn(
                                         "px-3 py-1 text-[9px] font-bold uppercase tracking-wider rounded-md transition-all cursor-pointer border-0 bg-transparent whitespace-nowrap h-6 flex items-center justify-center shrink-0",
                                         statusFilter === filter
-                                            ? "bg-white text-orange-600 shadow-xs font-black border border-gray-100"
-                                            : "text-gray-400 hover:text-gray-700"
+                                            ? "bg-card text-orange-500 shadow-xs font-black border border-border"
+                                            : "text-muted-foreground hover:text-foreground"
                                     )}
                                 >
                                     {filter}
@@ -655,7 +655,7 @@ function ShopOffersContent() {
                                 "rounded-lg h-7 px-3 text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer border shrink-0",
                                 isBulkMode
                                     ? "bg-red-500 text-white border-red-500 shadow-sm shadow-red-500/10"
-                                    : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"
+                                    : "bg-card text-foreground border-border hover:bg-secondary"
                             )}
                         >
                             <ListChecks className="w-3.5 h-3.5 shrink-0" />
@@ -676,7 +676,7 @@ function ShopOffersContent() {
                     </div>
                 </div>
 
-                <div className="flex items-center justify-between text-xs font-semibold text-gray-500 mb-1 px-1">
+                <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground mb-1 px-1">
                     <span className="flex items-center gap-1">
                         <span>Showing</span>
                         <span className="px-1 py-0.5 rounded-md bg-orange-500/10 text-orange-600 font-extrabold text-xs inline-flex items-center justify-center min-w-[24px] min-h-[22px]">
@@ -695,11 +695,11 @@ function ShopOffersContent() {
                 {(isLoadingOffers || isLoadingShops || (isFetchingOffers && allOffersList.length === 0)) && currentPage === 1 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
                         {[1, 2, 3, 4, 5, 6].map((i) => (
-                            <div key={i} className="flex items-center gap-2 p-2 rounded-xl bg-white border border-gray-50 animate-pulse shadow-sm">
-                                <div className="w-16 h-16 rounded-lg bg-gray-100 shrink-0" />
+                            <div key={i} className="flex items-center gap-2 p-2 rounded-xl bg-card border border-border animate-pulse shadow-sm">
+                                <div className="w-16 h-16 rounded-lg bg-muted shrink-0" />
                                 <div className="min-w-0 flex-1 space-y-2">
-                                    <div className="h-3.5 w-1/3 bg-gray-100 rounded" />
-                                    <div className="h-2.5 w-3/4 bg-gray-100 rounded" />
+                                    <div className="h-3.5 w-1/3 bg-muted rounded" />
+                                    <div className="h-2.5 w-3/4 bg-muted rounded" />
                                 </div>
                             </div>
                         ))}
@@ -814,9 +814,9 @@ function ShopOffersContent() {
                                                     deleteTitle="Delete"
                                                     editDisabled={offer.isVerified === true}
                                                 >
-                                                    <div className="group relative flex items-start gap-2 p-3 sm:p-2 rounded-xl bg-white border border-gray-100 hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 overflow-hidden shadow-sm">
+                                                    <div className="group relative flex items-start gap-2 p-3 sm:p-2 rounded-xl bg-card border border-border hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 overflow-hidden shadow-sm">
                                                         <div
-                                                            className="group/img relative w-16 h-16 rounded-lg bg-white overflow-hidden shrink-0 border border-gray-100 shadow-sm z-10 transition-all duration-300"
+                                                            className="group/img relative w-16 h-16 rounded-lg bg-background overflow-hidden shrink-0 border border-border shadow-sm z-10 transition-all duration-300"
                                                         >
                                                             {offerImage ? (
                                                                 <>
@@ -836,7 +836,7 @@ function ShopOffersContent() {
                                                                 </>
                                                             ) : (
                                                                 <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-orange-500/10 via-amber-500/5 to-primary/5 group-hover/img:from-orange-500/15 group-hover/img:via-amber-500/10 transition-all duration-300">
-                                                                    <div className="relative flex items-center justify-center w-10 h-10 rounded-full bg-white/80 shadow-[0_4px_12px_rgba(249,115,22,0.08)] border border-orange-100/50 group-hover/img:scale-110 group-hover/img:shadow-[0_6px_16px_rgba(249,115,22,0.12)] transition-all duration-300">
+                                                                    <div className="relative flex items-center justify-center w-10 h-10 rounded-full bg-card/90 shadow-[0_4px_12px_rgba(249,115,22,0.08)] border border-orange-500/20 group-hover/img:scale-110 group-hover/img:shadow-[0_6px_16px_rgba(249,115,22,0.12)] transition-all duration-300">
                                                                         <Tag className="w-5 h-5 text-orange-500/85 group-hover:text-primary transition-colors rotate-12 group-hover/img:rotate-0 transition-transform duration-300" />
                                                                     </div>
                                                                 </div>
@@ -845,7 +845,7 @@ function ShopOffersContent() {
 
                                                         <div className="min-w-0 flex-1 z-10 flex flex-col justify-center gap-1 self-stretch py-0.5">
                                                             <div>
-                                                                <h4 className="font-black text-sm text-gray-900 truncate group-hover:text-primary transition-colors leading-tight">
+                                                                <h4 className="font-black text-sm text-foreground truncate group-hover:text-primary transition-colors leading-tight">
                                                                     {offer.title || "Untitled Offer"}
                                                                 </h4>
                                                                 <div className="flex items-center gap-1.5 mt-0.5">
@@ -877,8 +877,8 @@ function ShopOffersContent() {
                                                             {(offer.validFrom || offer.validTo || (offer.branches && offer.branches.length > 0) || offer.branchNames || offer.branchName) && (
                                                                 <div className="flex flex-wrap items-center gap-1 mt-0.5">
                                                                     {(offer.validFrom || offer.validTo) && (
-                                                                        <span className="bg-gray-50 border border-gray-100 text-gray-600 px-1 py-0.5 rounded-md flex items-center gap-1 font-bold text-[9px] tracking-wide">
-                                                                            <Calendar className="w-2.5 h-2.5 text-gray-400 shrink-0" />
+                                                                        <span className="bg-secondary/70 border border-border text-muted-foreground px-1 py-0.5 rounded-md flex items-center gap-1 font-bold text-[9px] tracking-wide">
+                                                                            <Calendar className="w-2.5 h-2.5 text-muted-foreground shrink-0" />
                                                                             <span>
                                                                                 {offer.validFrom ? new Date(offer.validFrom).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' }) : "n/a"}{offer.validTo ? ` - ${new Date(offer.validTo).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' })}` : ""}
                                                                             </span>
@@ -922,7 +922,7 @@ function ShopOffersContent() {
                                                                     <Link
                                                                         href={`/shop-manager/offers/${offer.offerId || offer.id}/products`}
                                                                         onClick={(e) => e.stopPropagation()}
-                                                                        className="flex items-center justify-center px-2 py-1 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-orange-600 hover:border-orange-300 hover:bg-orange-50 transition-all shadow-sm cursor-pointer"
+                                                                        className="flex items-center justify-center px-2 py-1 rounded-lg bg-background border border-border text-muted-foreground hover:text-orange-500 hover:border-orange-500/40 hover:bg-orange-500/10 transition-all shadow-sm cursor-pointer"
                                                                         title="Manage offer products"
                                                                         aria-label="Manage offer products"
                                                                     >
@@ -942,7 +942,7 @@ function ShopOffersContent() {
                                                                                     <button
                                                                                         type="button"
                                                                                         disabled
-                                                                                        className="flex items-center justify-center px-2 py-1 rounded-lg bg-gray-50 border border-gray-200 text-gray-400 opacity-50 pointer-events-none shadow-sm"
+                                                                                        className="flex items-center justify-center px-2 py-1 rounded-lg bg-muted border border-border text-muted-foreground opacity-50 pointer-events-none shadow-sm"
                                                                                         aria-label="Verified offers cannot be edited"
                                                                                     >
                                                                                         <Pencil className="w-3 h-3" />
@@ -955,9 +955,9 @@ function ShopOffersContent() {
                                                                         </Tooltip>
                                                                     </TooltipProvider>
                                                                 ) : (
-                                                                    <button onClick={() => openEditModal(offer)} className="flex items-center justify-center px-2 py-1 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all shadow-sm cursor-pointer" title="Edit offer"><Pencil className="w-3 h-3" /></button>
+                                                                    <button onClick={() => openEditModal(offer)} className="flex items-center justify-center px-2 py-1 rounded-lg bg-background border border-border text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/10 transition-all shadow-sm cursor-pointer" title="Edit offer"><Pencil className="w-3 h-3" /></button>
                                                                 )}
-                                                                <button onClick={() => setOfferToDelete(offer)} className="flex items-center justify-center px-2 py-1 rounded-lg bg-white border border-gray-100 text-gray-500 hover:text-rose-600 hover:border-rose-200 hover:bg-rose-50 transition-all shadow-sm cursor-pointer" title="Delete offer"><Trash2 className="w-3 h-3" /></button>
+                                                                <button onClick={() => setOfferToDelete(offer)} className="flex items-center justify-center px-2 py-1 rounded-lg bg-background border border-border text-muted-foreground hover:text-rose-500 hover:border-rose-500/40 hover:bg-rose-500/10 transition-all shadow-sm cursor-pointer" title="Delete offer"><Trash2 className="w-3 h-3" /></button>
                                                             </div>
                                                         </div>
                                                     </div>
